@@ -1,0 +1,107 @@
+name: Déploiement automatique vers LWS (SFTP)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-lws-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build Vite & Déploiement SFTP LWS
+    runs-on: ubuntu-latest
+
+    steps:
+      # Étape A : Récupérer le code source
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      # Étape B : Installer Node.js 22 et Bun avec cache des dépendances
+      - name: Configurer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Configurer Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Mettre en cache les dépendances Bun
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      # Étape C : Installer exactement les dépendances verrouillées (bun.lock)
+      - name: Installer les dépendances
+        run: bun install --frozen-lockfile
+
+      # Étape D : Vérification TypeScript et compilation Vite vers dist/
+      - name: Vérifier les types TypeScript
+        run: npm run lint
+
+      - name: Compiler le projet avec Vite
+        run: npm run build
+
+      - name: Vérifier le dossier dist/
+        run: |
+          if [ ! -f "dist/index.html" ]; then
+            echo "Erreur : dist/index.html introuvable après la compilation Vite."
+            exit 1
+          fi
+          ls -lh dist/
+
+      # Étape E : Vérifier la présence des secrets SFTP LWS avant transfert
+      - name: Vérifier les secrets GitHub requis pour LWS
+        env:
+          LWS_HOST: ${{ secrets.LWS_HOST }}
+          LWS_USERNAME: ${{ secrets.LWS_USERNAME }}
+          LWS_PASSWORD: ${{ secrets.LWS_PASSWORD }}
+          LWS_PORT: ${{ secrets.LWS_PORT }}
+          LWS_REMOTE_PATH: ${{ secrets.LWS_REMOTE_PATH }}
+        run: |
+          missing=""
+          [ -z "$LWS_HOST" ] && missing="$missing LWS_HOST"
+          [ -z "$LWS_USERNAME" ] && missing="$missing LWS_USERNAME"
+          [ -z "$LWS_PASSWORD" ] && missing="$missing LWS_PASSWORD"
+          [ -z "$LWS_PORT" ] && missing="$missing LWS_PORT"
+          [ -z "$LWS_REMOTE_PATH" ] && missing="$missing LWS_REMOTE_PATH"
+          if [ -n "$missing" ]; then
+            echo "Déploiement SFTP interrompu : secret(s) GitHub manquant(s) ->$missing"
+            echo "Ajoutez-les dans Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Installer le client SFTP (lftp)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # Transfert SFTP sécurisé de ./dist/ uniquement (sans supprimer les fichiers existants sur LWS)
+      - name: Transférer dist/ vers LWS via SFTP
+        env:
+          LWS_HOST: ${{ secrets.LWS_HOST }}
+          LWS_USERNAME: ${{ secrets.LWS_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.LWS_PASSWORD }}
+          LWS_PORT: ${{ secrets.LWS_PORT }}
+          LWS_REMOTE_PATH: ${{ secrets.LWS_REMOTE_PATH }}
+        run: |
+          set -euo pipefail
+          remote_dir="${LWS_REMOTE_PATH%/}/"
+          lftp <<EOF
+          set cmd:fail-exit yes
+          set sftp:auto-confirm yes
+          set net:max-retries 3
+          set net:reconnect-interval-base 5
+          open --env-password -u "${LWS_USERNAME}" -p "${LWS_PORT}" "sftp://${LWS_HOST}"
+          mirror --reverse --verbose=1 --overwrite --no-perms --no-umask --parallel=4 ./dist/ "${remote_dir}"
+          bye
+          EOF
