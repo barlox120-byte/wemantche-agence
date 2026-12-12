@@ -85,7 +85,7 @@ jobs:
       - name: Installer le client SFTP (lftp)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      # Transfert SFTP sécurisé de ./dist/ uniquement (sans supprimer les fichiers existants sur LWS)
+      # Transfert sécurisé de ./dist/ uniquement (SFTP par défaut, ou FTPS explicite si port FTP 21 détecté)
       - name: Transférer dist/ vers LWS via SFTP
         env:
           LWS_HOST: ${{ secrets.LWS_HOST }}
@@ -109,19 +109,44 @@ jobs:
             exit 1
           fi
 
+          banner=""
+          if banner="$(timeout 6 bash -c 'exec 3<>"/dev/tcp/$1/$2" && IFS= read -r -t 5 -n 4 line <&3 && printf "%s" "$line"' _ "$host" "$port" 2>/dev/null || true)"; then
+            :
+          fi
+
+          proto="sftp"
+          if [[ "$banner" == 220* ]]; then
+            proto="ftp"
+            echo "Serveur FTP/FTPS détecté sur le port configuré : transfert via FTPS sécurisé (TLS explicite)."
+          elif [[ "$banner" == SSH-* ]]; then
+            echo "Serveur SFTP (SSH) détecté : transfert via SFTP sécurisé."
+          elif [ -z "$banner" ]; then
+            echo "Aucune bannière reçue en 5s sur LWS_HOST:LWS_PORT — tentative SFTP avec timeout strict (20s)."
+          fi
+
           script_file="$(mktemp)"
           chmod 600 "$script_file"
           trap 'rm -f "$script_file"' EXIT
 
           {
             printf 'set cmd:fail-exit yes\n'
-            printf 'set sftp:auto-confirm yes\n'
-            printf 'set net:max-retries 3\n'
-            printf 'set net:reconnect-interval-base 5\n'
-            printf 'open --env-password -u "%s" -p "%s" "sftp://%s"\n' "$user" "$port" "$host"
+            printf 'set net:timeout 20\n'
+            printf 'set net:max-retries 2\n'
+            printf 'set net:reconnect-interval-base 3\n'
+            if [ "$proto" = "ftp" ]; then
+              printf 'set ftp:ssl-allow true\n'
+              printf 'set ftp:ssl-force true\n'
+              printf 'set ftp:ssl-protect-data true\n'
+              printf 'set ssl:verify-certificate no\n'
+            else
+              printf 'set sftp:auto-confirm yes\n'
+              printf 'set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15"\n'
+            fi
+            printf 'open --env-password -u "%s" -p "%s" "%s://%s"\n' "$user" "$port" "$proto" "$host"
             printf 'mirror --reverse --verbose=1 --overwrite --no-perms --no-umask --parallel=4 ./dist/ "%s"\n' "$remote_dir"
             printf 'quit\n'
           } > "$script_file"
 
-          lftp -f "$script_file"
+          timeout 240 lftp -f "$script_file"
+
 
