@@ -43,8 +43,7 @@ export interface TranslationDictionary {
       col1Tag2: string;
       actionLabel: string;
     };
-    trustedCaption: string;
-    trustedPills: [string, string, string, string];
+    trustedPills: [string, string, string];
   };
   bento: {
     heading: string;

@@ -48,12 +48,10 @@ export const en: TranslationDictionary = {
       col1Tag2: 'Reliable timelines',
       actionLabel: 'View packages',
     },
-    trustedCaption: 'Three specialized divisions under one agency roof to support your business and career goals.',
     trustedPills: [
       'Wemantche Rédaction',
       'Wemantche CV',
       'Wemantche Devis',
-      'WEMANTCHE Agency',
     ],
   },
   bento: {

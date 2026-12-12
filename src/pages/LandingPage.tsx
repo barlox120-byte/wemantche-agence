@@ -524,22 +524,17 @@ export function LandingPage() {
         </div>
       </div>
 
-      {/* SECTION 2: Agency Strip + 4 Oval Division Pills */}
+      {/* SECTION 2: Agency 3 Oval Division Pills */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-slate-100 dark:border-slate-800/80">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-[230px] leading-relaxed">
-            {t.hero.trustedCaption}
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1">
-            {t.hero.trustedPills.map((item) => (
-              <div
-                key={item}
-                className="h-12 px-4 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-xs font-semibold text-slate-700 dark:text-slate-300 truncate"
-              >
-                {item}
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {t.hero.trustedPills.map((item) => (
+            <div
+              key={item}
+              className="h-12 px-4 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-xs font-semibold text-slate-700 dark:text-slate-300 truncate"
+            >
+              {item}
+            </div>
+          ))}
         </div>
       </section>
 

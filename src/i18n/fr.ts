@@ -48,12 +48,10 @@ export const fr: TranslationDictionary = {
       col1Tag2: 'Délais maîtrisés',
       actionLabel: 'Nos formules',
     },
-    trustedCaption: 'Trois pôles complémentaires réunis au sein d’une même agence pour accompagner vos projets.',
     trustedPills: [
       'Wemantche Rédaction',
       'Wemantche CV',
       'Wemantche Devis',
-      'Agence WEMANTCHE',
     ],
   },
   bento: {
