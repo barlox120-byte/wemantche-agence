@@ -95,13 +95,33 @@ jobs:
           LWS_REMOTE_PATH: ${{ secrets.LWS_REMOTE_PATH }}
         run: |
           set -euo pipefail
-          remote_dir="${LWS_REMOTE_PATH%/}/"
-          lftp <<EOF
-          set cmd:fail-exit yes
-          set sftp:auto-confirm yes
-          set net:max-retries 3
-          set net:reconnect-interval-base 5
-          open --env-password -u "${LWS_USERNAME}" -p "${LWS_PORT}" "sftp://${LWS_HOST}"
-          mirror --reverse --verbose=1 --overwrite --no-perms --no-umask --parallel=4 ./dist/ "${remote_dir}"
-          bye
-          EOF
+          clean_val() {
+            printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/^["'\'']//' -e 's/["'\'']$//'
+          }
+          host="$(clean_val "$LWS_HOST")"
+          user="$(clean_val "$LWS_USERNAME")"
+          port="$(clean_val "$LWS_PORT")"
+          raw_path="$(clean_val "$LWS_REMOTE_PATH")"
+          remote_dir="${raw_path%/}/"
+
+          if ! [[ "$port" =~ ^[0-9]+$ ]]; then
+            echo "Erreur : le secret LWS_PORT doit être un numéro de port valide."
+            exit 1
+          fi
+
+          script_file="$(mktemp)"
+          chmod 600 "$script_file"
+          trap 'rm -f "$script_file"' EXIT
+
+          {
+            printf 'set cmd:fail-exit yes\n'
+            printf 'set sftp:auto-confirm yes\n'
+            printf 'set net:max-retries 3\n'
+            printf 'set net:reconnect-interval-base 5\n'
+            printf 'open --env-password -u "%s" -p "%s" "sftp://%s"\n' "$user" "$port" "$host"
+            printf 'mirror --reverse --verbose=1 --overwrite --no-perms --no-umask --parallel=4 ./dist/ "%s"\n' "$remote_dir"
+            printf 'quit\n'
+          } > "$script_file"
+
+          lftp -f "$script_file"
+
