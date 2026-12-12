@@ -10,14 +10,12 @@ import {
   Layers,
   Lock,
   Menu,
-  Moon,
   Pause,
   Play,
   Receipt,
   RotateCcw,
   ShieldCheck,
   Sparkles,
-  Sun,
   Volume2,
   VolumeX,
   X,
@@ -25,7 +23,6 @@ import {
 import { ToolIcon } from '../components/ToolIcon';
 import { useI18n } from '../i18n/I18nContext';
 import type { AgencyServiceStatus } from '../i18n/types';
-import { useTheme } from '../lib/ThemeContext';
 import heroSkyBackdrop from '../assets/images/hero_sky_clouds_1796650245833.jpg';
 
 interface AgencyPole {
@@ -176,7 +173,6 @@ function formatCurrency(amount: number, currency: string, locale: string): strin
 
 export function LandingPage() {
   const { t, locale, setLocale } = useI18n();
-  const { theme, toggleTheme } = useTheme();
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -1150,14 +1146,6 @@ export function LandingPage() {
                 >
                   <Globe className="w-3.5 h-3.5" />
                   <span>{locale === 'fr' ? 'FR / EN' : 'EN / FR'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="h-8 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-                  <span>{theme === 'dark' ? t.footer.lightMode : t.footer.darkMode}</span>
                 </button>
               </div>
             </div>

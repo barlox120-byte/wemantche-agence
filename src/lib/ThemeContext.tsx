@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo } from 'react';
 
-type Theme = 'light' | 'dark';
+type Theme = 'light';
 
 interface ThemeContextValue {
   theme: Theme;
@@ -11,29 +11,18 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    const stored = window.localStorage.getItem('wemantche_theme');
-    if (stored === 'dark' || stored === 'light') return stored;
-    return 'light';
-  });
-
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    window.localStorage.setItem('wemantche_theme', theme);
-  }, [theme]);
+    document.documentElement.classList.remove('dark');
+    window.localStorage.setItem('wemantche_theme', 'light');
+  }, []);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
-      theme,
-      setTheme: setThemeState,
-      toggleTheme: () => setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark')),
+      theme: 'light',
+      setTheme: () => undefined,
+      toggleTheme: () => undefined,
     }),
-    [theme],
+    [],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
