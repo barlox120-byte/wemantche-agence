@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import {
   ArrowRight,
   Briefcase,
@@ -268,8 +267,11 @@ export function LandingPage() {
           >
             <span className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
               <img
-                src="/assets/aistudio/image_7d0c1363.png"
+                src="/assets/wemantche-logo.png"
                 alt={t.brand.name}
+                width={32}
+                height={32}
+                decoding="async"
                 className="w-full h-full object-contain p-0.5"
               />
             </span>
@@ -368,25 +370,20 @@ export function LandingPage() {
       >
         {/* User-uploaded Hero background video at full opacity */}
         <video
-          src="/assets/aistudio/motionsites-background-0d05813f_f20b016b_f20b016b.mp4"
+          src="/assets/hero-sky-bg.mp4"
           poster={heroSkyBackdrop}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center select-none"
         />
 
         {/* Centered Hero Copy & Dual Pill CTAs */}
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="max-w-2xl mx-auto"
-          >
+          <div className="max-w-2xl mx-auto wm-fade-up">
             <h1
               className="font-display font-bold tracking-tight text-[#050221] dark:text-white leading-[1.08]"
               style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.5rem)', textWrap: 'balance' }}
@@ -411,15 +408,10 @@ export function LandingPage() {
                 {t.hero.secondaryCta}
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Agency Studio Preview Card with Floating Edge Tags */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="mt-12 relative max-w-5xl mx-auto"
-          >
+          <div className="mt-12 relative max-w-5xl mx-auto wm-fade-up-delay">
             {/* 4 Subtle Floating Edge Labels */}
             <div
               aria-hidden="true"
@@ -520,7 +512,7 @@ export function LandingPage() {
                 </button>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
