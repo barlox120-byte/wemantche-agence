@@ -143,7 +143,7 @@ jobs:
               printf 'set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15"\n'
             fi
             printf 'open --env-password -u "%s" -p "%s" "%s://%s"\n' "$user" "$port" "$proto" "$host"
-            printf 'mirror --reverse --verbose=1 --overwrite --no-perms --no-umask --parallel=4 ./dist/ "%s"\n' "$remote_dir"
+            printf 'mirror --reverse --verbose=1 --overwrite --no-perms --no-umask --parallel=1 ./dist/ "%s"\n' "$remote_dir"
             printf 'quit\n'
           } > "$script_file"
 
