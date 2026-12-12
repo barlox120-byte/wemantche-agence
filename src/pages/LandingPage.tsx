@@ -270,8 +270,12 @@ export function LandingPage() {
             href="#top"
             className="flex items-center gap-2.5 font-display text-base sm:text-lg font-extrabold tracking-tight text-[#050221] dark:text-white whitespace-nowrap shrink-0"
           >
-            <span className="w-7 h-7 rounded-lg bg-[#6149E7] text-white flex items-center justify-center shadow-sm">
-              <Layers className="w-4 h-4" />
+            <span className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
+              <img
+                src="/assets/aistudio/image_7d0c1363.png"
+                alt={t.brand.name}
+                className="w-full h-full object-contain p-0.5"
+              />
             </span>
             <span>{t.brand.name}</span>
           </a>
