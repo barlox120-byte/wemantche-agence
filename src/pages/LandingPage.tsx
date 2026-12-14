@@ -250,22 +250,22 @@ export function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-white text-slate-900">
       {/* Floating Top Bar (strict 3 zones) */}
       <div className="fixed top-3 sm:top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
         <header
           className={`pointer-events-auto max-w-6xl mx-auto px-4 sm:px-5 h-14 sm:h-16 rounded-full flex items-center justify-between gap-6 border backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200 ${
             isScrolled
-              ? 'bg-white/95 dark:bg-slate-900/95 border-slate-200/90 dark:border-slate-700/90 shadow-[0_12px_36px_rgba(5,2,33,0.12)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
-              : 'bg-white/85 dark:bg-slate-900/85 border-white/70 dark:border-slate-800/80 shadow-[0_8px_28px_rgba(5,2,33,0.08)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.35)]'
+              ? 'bg-white/95 border-slate-200/90 shadow-[0_12px_36px_rgba(5,2,33,0.12)]'
+              : 'bg-white/85 border-white/70 shadow-[0_8px_28px_rgba(5,2,33,0.08)]'
           }`}
         >
           {/* Zone 1: Brand mark + single-element wordmark */}
           <a
             href="#top"
-            className="flex items-center gap-2.5 font-display text-base sm:text-lg font-extrabold tracking-tight text-[#050221] dark:text-white whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 font-display text-base sm:text-lg font-extrabold tracking-tight text-[#050221] whitespace-nowrap shrink-0"
           >
-            <span className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
+            <span className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
               <img
                 src="/assets/wemantche-logo.png"
                 alt={t.brand.name}
@@ -279,20 +279,20 @@ export function LandingPage() {
           </a>
 
           {/* Zone 2: Centered single-line navigation links */}
-          <nav className="hidden lg:flex items-center gap-7 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-            <a href="#agence" className="hover:text-[#050221] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+          <nav className="hidden lg:flex items-center gap-7 text-xs sm:text-sm font-medium text-slate-700">
+            <a href="#agence" className="hover:text-[#050221] transition-colors whitespace-nowrap shrink-0">
               {t.nav.agency}
             </a>
-            <a href="#methode" className="hover:text-[#050221] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#methode" className="hover:text-[#050221] transition-colors whitespace-nowrap shrink-0">
               {t.nav.method}
             </a>
-            <a href="#services" className="hover:text-[#050221] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#services" className="hover:text-[#050221] transition-colors whitespace-nowrap shrink-0">
               {t.nav.services}
             </a>
-            <a href="#formules" className="hover:text-[#050221] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#formules" className="hover:text-[#050221] transition-colors whitespace-nowrap shrink-0">
               {t.nav.offers}
             </a>
-            <a href="#faq" className="hover:text-[#050221] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#faq" className="hover:text-[#050221] transition-colors whitespace-nowrap shrink-0">
               {t.nav.faq}
             </a>
           </nav>
@@ -301,13 +301,13 @@ export function LandingPage() {
           <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <a
               href="#formules"
-              className="h-9 sm:h-10 px-4 rounded-full bg-slate-100/90 dark:bg-slate-800 border border-[#E2E4EE] dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-700 transition-colors inline-flex items-center whitespace-nowrap shrink-0"
+              className="h-9 sm:h-10 px-4 rounded-full bg-slate-100/90 border border-[#E2E4EE] text-xs font-semibold text-slate-800 hover:bg-slate-200/80 transition-colors inline-flex items-center whitespace-nowrap shrink-0"
             >
               {t.nav.viewOffers}
             </a>
             <a
               href="#services"
-              className="h-9 sm:h-10 px-5 rounded-full bg-[#050221] dark:bg-[#6149E7] text-white text-xs font-semibold hover:opacity-90 transition-opacity inline-flex items-center whitespace-nowrap shrink-0 shadow-sm"
+              className="h-9 sm:h-10 px-5 rounded-full bg-[#050221] text-white text-xs font-semibold hover:opacity-90 transition-opacity inline-flex items-center whitespace-nowrap shrink-0 shadow-sm"
             >
               {t.nav.discoverServices}
             </a>
@@ -317,7 +317,7 @@ export function LandingPage() {
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="md:hidden w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white cursor-pointer"
+            className="md:hidden w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 border border-slate-200 text-slate-800 cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -326,7 +326,7 @@ export function LandingPage() {
 
       {/* Floating Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed top-20 inset-x-4 z-50 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-2xl space-y-3 text-sm">
+        <div className="md:hidden fixed top-20 inset-x-4 z-50 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xl space-y-3 text-sm">
           <nav className="flex flex-col gap-2 font-medium">
             <a href="#agence" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
               {t.nav.agency}
@@ -344,11 +344,11 @@ export function LandingPage() {
               {t.nav.faq}
             </a>
           </nav>
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+          <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
             <a
               href="#formules"
               onClick={() => setMobileMenuOpen(false)}
-              className="h-10 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-semibold flex items-center justify-center"
+              className="h-10 rounded-full border border-slate-300 text-xs font-semibold flex items-center justify-center"
             >
               {t.nav.viewOffers}
             </a>
@@ -366,7 +366,7 @@ export function LandingPage() {
       {/* SECTION 1: Hero Wrapper + Studio Preview */}
       <div
         id="top"
-        className="relative overflow-hidden bg-[#67B5F8] dark:bg-slate-950 pb-12 sm:pb-16"
+        className="relative overflow-hidden bg-[#67B5F8] pb-12 sm:pb-16"
       >
         {/* User-uploaded Hero background video at full opacity */}
         <video
@@ -385,12 +385,12 @@ export function LandingPage() {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 text-center">
           <div className="max-w-2xl mx-auto wm-fade-up">
             <h1
-              className="font-display font-bold tracking-tight text-[#050221] dark:text-white leading-[1.08]"
+              className="font-display font-bold tracking-tight text-[#050221] leading-[1.08]"
               style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.5rem)', textWrap: 'balance' }}
             >
               {t.hero.title}
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-[#050221]/85 dark:text-slate-100 leading-relaxed max-w-lg mx-auto font-medium">
+            <p className="mt-4 text-sm sm:text-base text-[#050221]/85 leading-relaxed max-w-lg mx-auto font-medium">
               {t.hero.subtitle}
             </p>
 
@@ -403,7 +403,7 @@ export function LandingPage() {
               </a>
               <a
                 href="#formules"
-                className="h-11 px-6 rounded-full bg-white dark:bg-slate-900 border border-[#E2E4EE] dark:border-slate-700 hover:bg-[#F6F5FD] dark:hover:bg-slate-800 text-[#050221] dark:text-white text-xs sm:text-sm font-semibold inline-flex items-center transition-colors whitespace-nowrap shrink-0 shadow-xs"
+                className="h-11 px-6 rounded-full bg-white border border-[#E2E4EE] hover:bg-[#F6F5FD] text-[#050221] text-xs sm:text-sm font-semibold inline-flex items-center transition-colors whitespace-nowrap shrink-0 shadow-xs"
               >
                 {t.hero.secondaryCta}
               </a>
@@ -415,35 +415,35 @@ export function LandingPage() {
             {/* 4 Subtle Floating Edge Labels */}
             <div
               aria-hidden="true"
-              className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 dark:bg-slate-900 border border-[#E6E8F2] dark:border-slate-700 shadow-md text-xs font-medium text-slate-700 dark:text-slate-200 absolute -top-4 left-24 z-20"
+              className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-[#E6E8F2] shadow-md text-xs font-medium text-slate-700 absolute -top-4 left-24 z-20"
             >
               <FileText className="w-3.5 h-3.5 text-[#6149E7]" />
               <span>{t.hero.floatingTags[0]}</span>
             </div>
             <div
               aria-hidden="true"
-              className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 dark:bg-slate-900 border border-[#E6E8F2] dark:border-slate-700 shadow-md text-xs font-medium text-slate-700 dark:text-slate-200 absolute -top-4 right-24 z-20"
+              className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-[#E6E8F2] shadow-md text-xs font-medium text-slate-700 absolute -top-4 right-24 z-20"
             >
               <Briefcase className="w-3.5 h-3.5 text-[#3B9AE8]" />
               <span>{t.hero.floatingTags[1]}</span>
             </div>
             <div
               aria-hidden="true"
-              className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 dark:bg-slate-900 border border-[#E6E8F2] dark:border-slate-700 shadow-md text-xs font-medium text-slate-700 dark:text-slate-200 absolute top-1/2 -left-4 z-20"
+              className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-[#E6E8F2] shadow-md text-xs font-medium text-slate-700 absolute top-1/2 -left-4 z-20"
             >
               <Receipt className="w-3.5 h-3.5 text-[#E59A1B]" />
               <span>{t.hero.floatingTags[2]}</span>
             </div>
             <div
               aria-hidden="true"
-              className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 dark:bg-slate-900 border border-[#E6E8F2] dark:border-slate-700 shadow-md text-xs font-medium text-slate-700 dark:text-slate-200 absolute top-1/2 -right-4 z-20"
+              className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-[#E6E8F2] shadow-md text-xs font-medium text-slate-700 absolute top-1/2 -right-4 z-20"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#1FA866]" />
               <span>{t.hero.floatingTags[3]}</span>
             </div>
 
             {/* Main Studio Motion Video Card */}
-            <div className="rounded-2xl border border-white/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl shadow-indigo-950/15 overflow-hidden relative group">
+            <div className="rounded-2xl border border-white/90 bg-white shadow-2xl shadow-indigo-950/15 overflow-hidden relative group">
               <video
                 ref={promoVideoRef}
                 src="/assets/wemantche-motion-promo.mp4"
@@ -456,7 +456,7 @@ export function LandingPage() {
                 onPlay={() => setIsPromoPlaying(true)}
                 onPause={() => setIsPromoPlaying(false)}
                 onClick={togglePromoPlay}
-                className="w-full aspect-video object-cover block bg-[#F7F8FD] dark:bg-slate-950 cursor-pointer"
+                className="w-full aspect-video object-cover block bg-[#F7F8FD] cursor-pointer"
               />
 
               {/* Subtle Interactive Video Controls */}
@@ -517,12 +517,12 @@ export function LandingPage() {
       </div>
 
       {/* SECTION 2: Agency 3 Oval Division Pills */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-slate-100 dark:border-slate-800/80">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-slate-100">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {t.hero.trustedPills.map((item) => (
             <div
               key={item}
-              className="h-12 px-4 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-xs font-semibold text-slate-700 dark:text-slate-300 truncate"
+              className="h-12 px-4 rounded-full border border-slate-200 bg-white flex items-center justify-center text-xs font-semibold text-slate-700 truncate"
             >
               {item}
             </div>
@@ -534,12 +534,12 @@ export function LandingPage() {
       <section id="agence" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
         <div className="text-center max-w-2xl mx-auto">
           <h2
-            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221] dark:text-white leading-[1.15]"
+            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221] leading-[1.15]"
             style={{ textWrap: 'balance' }}
           >
             {t.bento.heading}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-sm sm:text-base text-slate-600">
             {t.bento.subtitle}
           </p>
         </div>
@@ -547,27 +547,27 @@ export function LandingPage() {
         <div className="mt-12 space-y-6">
           <div className="grid lg:grid-cols-3 gap-6">
             {/* Bento Card 1 */}
-            <div className="rounded-2xl bg-[#F1F2F4] dark:bg-slate-900 border border-[#E5E7EE] dark:border-slate-800 p-6 flex flex-col justify-between">
+            <div className="rounded-2xl bg-[#F1F2F4] border border-[#E5E7EE] p-6 flex flex-col justify-between">
               <div>
-                <h3 className="font-display text-base font-bold text-[#050221] dark:text-white">
+                <h3 className="font-display text-base font-bold text-[#050221]">
                   {t.bento.card1Title}
                 </h3>
-                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                   {t.bento.card1Desc}
                 </p>
               </div>
 
-              <div className="mt-5 rounded-xl bg-white dark:bg-slate-950 border border-[#E6E8F0] dark:border-slate-800 p-4 space-y-3 shadow-xs">
+              <div className="mt-5 rounded-xl bg-white border border-[#E6E8F0] p-4 space-y-3 shadow-xs">
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-[11px] text-slate-500">{t.bento.card1MetricLabel}</div>
-                    <div className="font-display text-xl font-bold text-[#050221] dark:text-white tabular-nums">
+                    <div className="font-display text-xl font-bold text-[#050221] tabular-nums">
                       {t.bento.card1MetricValue}
                     </div>
                   </div>
                   <a
                     href="#formules"
-                    className="h-7 px-2.5 rounded-md border border-[#E2E4EC] dark:border-slate-700 text-[11px] font-medium text-slate-800 dark:text-slate-200 hover:bg-[#F1F2F4] dark:hover:bg-slate-800 inline-flex items-center"
+                    className="h-7 px-2.5 rounded-md border border-[#E2E4EC] text-[11px] font-medium text-slate-800 hover:bg-[#F1F2F4] inline-flex items-center"
                   >
                     {t.nav.viewOffers}
                   </a>
@@ -576,13 +576,13 @@ export function LandingPage() {
                 <div className="space-y-1.5 text-[11px]">
                   {t.bento.card1Rows.map((row) => (
                     <div key={row.label} className="flex justify-between">
-                      <span className="text-slate-600 dark:text-slate-400">{row.label}</span>
-                      <span className="font-medium text-slate-900 dark:text-slate-200">{row.value}</span>
+                      <span className="text-slate-600">{row.label}</span>
+                      <span className="font-medium text-slate-900">{row.value}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="h-2 rounded-full bg-[#F1F2F4] dark:bg-slate-800 overflow-hidden flex">
+                <div className="h-2 rounded-full bg-[#F1F2F4] overflow-hidden flex">
                   <div className="w-2/5 bg-[#6149E7]" />
                   <div className="w-1/5 bg-[#55ADF5]" />
                   <div className="w-1/5 bg-[#E59A1B]" />
@@ -592,35 +592,35 @@ export function LandingPage() {
             </div>
 
             {/* Bento Card 2 */}
-            <div className="rounded-2xl bg-[#F1F2F4] dark:bg-slate-900 border border-[#E5E7EE] dark:border-slate-800 p-6 flex flex-col justify-between">
+            <div className="rounded-2xl bg-[#F1F2F4] border border-[#E5E7EE] p-6 flex flex-col justify-between">
               <div>
-                <h3 className="font-display text-base font-bold text-[#050221] dark:text-white">
+                <h3 className="font-display text-base font-bold text-[#050221]">
                   {t.bento.card2Title}
                 </h3>
-                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                   {t.bento.card2Desc}
                 </p>
               </div>
 
-              <div className="mt-5 rounded-xl bg-white dark:bg-slate-950 border border-[#E6E8F0] dark:border-slate-800 p-4 space-y-3 shadow-xs">
+              <div className="mt-5 rounded-xl bg-white border border-[#E6E8F0] p-4 space-y-3 shadow-xs">
                 {t.bento.card2Items.map((item, idx) => (
                   <div
                     key={item.tag}
-                    className="p-3 rounded-lg bg-[#F7F8FA] dark:bg-slate-900 border border-[#EAECEF] dark:border-slate-800 space-y-1.5"
+                    className="p-3 rounded-lg bg-[#F7F8FA] border border-[#EAECEF] space-y-1.5"
                   >
                     <div className="flex items-center justify-between text-[11px]">
                       <span
                         className={
                           idx === 0
-                            ? 'font-semibold text-[#6149E7] dark:text-indigo-400'
-                            : 'font-semibold text-[#2D8CE0] dark:text-sky-400'
+                            ? 'font-semibold text-[#6149E7]'
+                            : 'font-semibold text-[#2D8CE0]'
                         }
                       >
                         {item.tag}
                       </span>
                       <span className="font-mono text-[#1FA866]">{item.status}</span>
                     </div>
-                    <div className="text-xs font-semibold text-[#050221] dark:text-white">
+                    <div className="text-xs font-semibold text-[#050221]">
                       {item.title}
                     </div>
                   </div>
@@ -636,18 +636,18 @@ export function LandingPage() {
             </div>
 
             {/* Bento Card 3 */}
-            <div className="rounded-2xl bg-gradient-to-bl from-[#D7E4F7] via-[#EDF2FA] to-[#F0F1F5] dark:from-[#1B223C] dark:via-[#161930] dark:to-slate-900 border border-[#DFE5F2] dark:border-slate-800 p-6 flex flex-col justify-between">
+            <div className="rounded-2xl bg-gradient-to-bl from-[#D7E4F7] via-[#EDF2FA] to-[#F0F1F5] border border-[#DFE5F2] p-6 flex flex-col justify-between">
               <div>
-                <h3 className="font-display text-base font-bold text-[#050221] dark:text-white">
+                <h3 className="font-display text-base font-bold text-[#050221]">
                   {t.bento.card3Title}
                 </h3>
-                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                   {t.bento.card3Desc}
                 </p>
               </div>
 
-              <div className="mt-5 rounded-xl bg-white dark:bg-slate-950 border border-[#E6E8F0] dark:border-slate-800 p-4 space-y-2.5 shadow-xs">
-                <div className="text-xs font-semibold text-[#050221] dark:text-white pb-1.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div className="mt-5 rounded-xl bg-white border border-[#E6E8F0] p-4 space-y-2.5 shadow-xs">
+                <div className="text-xs font-semibold text-[#050221] pb-1.5 border-b border-slate-100 flex items-center justify-between">
                   <span>{t.bento.card3TitleLabel}</span>
                   <span className="w-5 h-5 rounded-full bg-[#6149E7] text-white text-[10px] font-bold flex items-center justify-center">
                     3
@@ -662,7 +662,7 @@ export function LandingPage() {
                   return (
                     <div key={item.title} className="flex items-start justify-between gap-2 text-[11px]">
                       <div>
-                        <div className="font-semibold text-slate-900 dark:text-white">{item.title}</div>
+                        <div className="font-semibold text-slate-900">{item.title}</div>
                         <div className={colorClasses[idx % 3]}>{item.sub}</div>
                       </div>
                       <span className="font-mono text-slate-400 shrink-0">{item.time}</span>
@@ -674,32 +674,32 @@ export function LandingPage() {
           </div>
 
           {/* Bottom Row */}
-          <div className="rounded-2xl bg-gradient-to-r from-[#F1F2F4] via-[#F5F6FA] to-[#FCFEFD] dark:from-slate-900 dark:via-[#16172B] dark:to-slate-900 border border-[#E5E7EE] dark:border-slate-800 p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+          <div className="rounded-2xl bg-gradient-to-r from-[#F1F2F4] via-[#F5F6FA] to-[#FCFEFD] border border-[#E5E7EE] p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
-              <h3 className="font-display text-xl font-bold text-[#050221] dark:text-white">
+              <h3 className="font-display text-xl font-bold text-[#050221]">
                 {t.bento.card4Title}
               </h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                 {t.bento.card4Desc}
               </p>
             </div>
 
-            <div className="lg:col-span-7 rounded-xl bg-white dark:bg-slate-950 border border-[#E6E8F0] dark:border-slate-800 p-4 overflow-x-auto shadow-xs">
-              <div className="text-xs font-semibold text-[#050221] dark:text-white mb-3">
+            <div className="lg:col-span-7 rounded-xl bg-white border border-[#E6E8F0] p-4 overflow-x-auto shadow-xs">
+              <div className="text-xs font-semibold text-[#050221] mb-3">
                 {t.bento.card4TableTitle}
               </div>
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-100 dark:border-slate-800 text-slate-500">
+                  <tr className="border-b border-slate-100 text-slate-500">
                     <th className="py-2 pr-4 font-medium">{t.bento.card4ColService}</th>
                     <th className="py-2 pr-4 font-medium">{t.bento.card4ColSpecialty}</th>
                     <th className="py-2 text-right font-medium">{t.bento.card4ColStatus}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100">
                   {AGENCY_POLES.map((pole) => (
                     <tr key={pole.id}>
-                      <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">
+                      <td className="py-2.5 pr-4 font-semibold text-slate-900">
                         {pole.name}
                       </td>
                       <td className="py-2.5 pr-4 text-slate-500">
@@ -720,10 +720,10 @@ export function LandingPage() {
       {/* SECTION 4: Why Choose WEMANTCHE */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221] dark:text-white">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221]">
             {t.bento.whyHeading}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-sm sm:text-base text-slate-600">
             {t.bento.whySubtitle}
           </p>
         </div>
@@ -732,25 +732,25 @@ export function LandingPage() {
           {t.bento.whyMetrics.map((metric, idx) => {
             const staggeredClass = idx % 2 === 1 ? 'lg:mt-8 lg:min-h-[190px]' : 'lg:min-h-[225px]';
             const cardBgClasses = [
-              'bg-gradient-to-bl from-[#E1E8FF] via-[#F4F6FF] to-white dark:from-[#1B223C] dark:via-slate-900 dark:to-slate-900',
-              'bg-[#F1F2F4] dark:bg-slate-900',
-              'bg-gradient-to-bl from-[#E1EAF9] via-[#F2F6FC] to-white dark:from-[#1A243C] dark:via-slate-900 dark:to-slate-900',
-              'bg-[#F5F5FA] dark:bg-slate-900',
+              'bg-gradient-to-bl from-[#E1E8FF] via-[#F4F6FF] to-white',
+              'bg-[#F1F2F4]',
+              'bg-gradient-to-bl from-[#E1EAF9] via-[#F2F6FC] to-white',
+              'bg-[#F5F5FA]',
             ];
             return (
               <div
                 key={metric.value + idx}
-                className={`${staggeredClass} ${cardBgClasses[idx % 4]} relative overflow-hidden rounded-2xl border border-[#E5E7EE] dark:border-slate-800 p-6 flex flex-col justify-between`}
+                className={`${staggeredClass} ${cardBgClasses[idx % 4]} relative overflow-hidden rounded-2xl border border-[#E5E7EE] p-6 flex flex-col justify-between`}
               >
                 <div className="flex items-start justify-between relative z-10">
-                  <span className="font-display text-3xl sm:text-4xl font-bold text-[#050221] dark:text-white tabular-nums">
+                  <span className="font-display text-3xl sm:text-4xl font-bold text-[#050221] tabular-nums">
                     {metric.value}
                   </span>
-                  <span className="w-7 h-7 rounded-full bg-white dark:bg-slate-800 border border-[#E5E7EE] dark:border-slate-700 text-[#6149E7] dark:text-indigo-400 flex items-center justify-center shadow-xs">
+                  <span className="w-7 h-7 rounded-full bg-white border border-[#E5E7EE] text-[#6149E7] flex items-center justify-center shadow-xs">
                     <ShieldCheck className="w-3.5 h-3.5" />
                   </span>
                 </div>
-                <p className="mt-6 text-xs text-slate-600 dark:text-slate-400 leading-relaxed relative z-10">
+                <p className="mt-6 text-xs text-slate-600 leading-relaxed relative z-10">
                   {metric.description}
                 </p>
               </div>
@@ -762,25 +762,25 @@ export function LandingPage() {
       {/* SECTION 5: How the Agency Works (4 Steps) */}
       <section id="methode" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221] dark:text-white">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221]">
             {t.howItWorks.heading}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-sm sm:text-base text-slate-600">
             {t.howItWorks.subtitle}
           </p>
         </div>
 
         <div className="mt-12 grid lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-6 rounded-2xl bg-gradient-to-b from-[#8A84EE] via-[#A99DF7] to-[#D3CBFA] p-6 pb-0 overflow-hidden flex items-end">
-            <div className="w-full rounded-t-xl bg-white dark:bg-slate-950 border border-white/80 dark:border-slate-800 shadow-2xl overflow-hidden">
-              <div className="px-4 py-2.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-1.5">
+            <div className="w-full rounded-t-xl bg-white border border-white/80 shadow-2xl overflow-hidden">
+              <div className="px-4 py-2.5 border-b border-slate-100 flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
               </div>
               <div className="grid grid-cols-12 min-h-[280px]">
-                <div className="col-span-4 border-r border-slate-100 dark:border-slate-800 p-4 space-y-2.5 text-xs">
-                  <div className="font-display font-bold text-[#050221] dark:text-white">
+                <div className="col-span-4 border-r border-slate-100 p-4 space-y-2.5 text-xs">
+                  <div className="font-display font-bold text-[#050221]">
                     {t.brand.name}
                   </div>
                   <div className="text-[#6149E7] font-semibold">{t.hero.mockup.studioTab}</div>
@@ -788,18 +788,18 @@ export function LandingPage() {
                   <div className="text-slate-500">{t.hero.mockup.deliverablesTab}</div>
                   <div className="text-slate-500">{t.hero.mockup.trackingTab}</div>
                 </div>
-                <div className="col-span-8 p-4 space-y-3 bg-[#F6F7FB] dark:bg-slate-900/50">
-                  <div className="text-xs font-semibold text-[#050221] dark:text-white">
+                <div className="col-span-8 p-4 space-y-3 bg-[#F6F7FB]">
+                  <div className="text-xs font-semibold text-[#050221]">
                     {t.hero.mockup.boardTitle}
                   </div>
-                  <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-[#E5E7EE] dark:border-slate-800">
+                  <div className="p-3 rounded-lg bg-white border border-[#E5E7EE]">
                     <div className="text-[11px] text-slate-500">{t.howItWorks.activePolesTitle}</div>
-                    <div className="mt-1 font-display text-lg font-bold text-[#050221] dark:text-white">
+                    <div className="mt-1 font-display text-lg font-bold text-[#050221]">
                       {t.howItWorks.activePolesValue}
                     </div>
                   </div>
-                  <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-[#E5E7EE] dark:border-slate-800 flex items-center justify-between text-[11px]">
-                    <span className="font-medium text-slate-700 dark:text-slate-300">{t.howItWorks.activePolesTag}</span>
+                  <div className="p-3 rounded-lg bg-white border border-[#E5E7EE] flex items-center justify-between text-[11px]">
+                    <span className="font-medium text-slate-700">{t.howItWorks.activePolesTag}</span>
                     <span className="text-[#1FA866] font-semibold">{t.servicesSection.statusLabels.ACTIVE}</span>
                   </div>
                 </div>
@@ -813,8 +813,8 @@ export function LandingPage() {
                 key={step.number}
                 className={`p-5 rounded-2xl border transition-colors ${
                   idx === 0
-                    ? 'bg-gradient-to-bl from-[#DFE6F8] via-[#F4F6FD] to-white dark:from-[#1B183C] dark:to-slate-900 border-[#DCE2F2]'
-                    : 'bg-white dark:bg-slate-900 border-[#E5E7EE] dark:border-slate-800'
+                    ? 'bg-gradient-to-bl from-[#DFE6F8] via-[#F4F6FD] to-white border-[#DCE2F2]'
+                    : 'bg-white border-[#E5E7EE]'
                 }`}
               >
                 <div className="flex items-start gap-3.5">
@@ -822,10 +822,10 @@ export function LandingPage() {
                     {step.number.replace('.', '')}
                   </span>
                   <div>
-                    <h3 className="font-display text-sm sm:text-base font-bold text-[#050221] dark:text-white">
+                    <h3 className="font-display text-sm sm:text-base font-bold text-[#050221]">
                       {step.title}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="mt-1 text-xs text-slate-600 leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -837,12 +837,12 @@ export function LandingPage() {
       </section>
 
       {/* SECTION 6: Agency Divisions Catalog */}
-      <section id="services" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 border-t border-slate-100 dark:border-slate-800/80">
+      <section id="services" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 border-t border-slate-100">
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221] dark:text-white">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221]">
             {t.servicesSection.heading}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-sm sm:text-base text-slate-600">
             {t.servicesSection.subtitle}
           </p>
         </div>
@@ -855,11 +855,11 @@ export function LandingPage() {
             return (
               <div
                 key={pole.id}
-                className="p-6 rounded-2xl bg-[#F1F2F4] dark:bg-slate-900 border border-[#E5E7EE] dark:border-slate-800 flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-[#F1F2F4] border border-[#E5E7EE] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-[#E5E7EE] dark:border-slate-700 flex items-center justify-center text-[#6149E7] dark:text-indigo-400">
+                    <div className="w-10 h-10 rounded-xl bg-white border border-[#E5E7EE] flex items-center justify-center text-[#6149E7]">
                       <ToolIcon name={pole.icon} className="w-5 h-5" />
                     </div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1FA866]">
@@ -868,18 +868,18 @@ export function LandingPage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#050221] dark:text-white">
+                  <h3 className="mt-4 font-display text-lg font-bold text-[#050221]">
                     {pole.name}
                   </h3>
-                  <div className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <div className="mt-0.5 text-xs font-medium text-slate-500">
                     {category}
                   </div>
-                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">
                     {description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E5E7EE] dark:border-slate-800">
+                <div className="mt-6 pt-4 border-t border-[#E5E7EE]">
                   <button
                     type="button"
                     onClick={() => scrollToContact(pole.name)}
@@ -895,15 +895,15 @@ export function LandingPage() {
       </section>
 
       {/* SECTION 7: Agency Packages & Rates */}
-      <section id="formules" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 border-t border-slate-100 dark:border-slate-800/80">
+      <section id="formules" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 border-t border-slate-100">
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221] dark:text-white">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050221]">
             {t.offersSection.heading}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-sm sm:text-base text-slate-600">
             {t.offersSection.subtitle}
           </p>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1.5 text-xs text-slate-500">
             {t.offersSection.note}
           </p>
         </div>
@@ -917,21 +917,21 @@ export function LandingPage() {
                 key={offer.id}
                 className={`p-6 rounded-2xl border flex flex-col justify-between ${
                   offer.featured
-                    ? 'border-[#6149E7] bg-gradient-to-bl from-[#DFE6F8] via-[#F2F4FC] to-white dark:bg-[#1B183C]/60'
-                    : 'border-[#E5E7EE] dark:border-slate-800 bg-[#F1F2F4] dark:bg-slate-900'
+                    ? 'border-[#6149E7] bg-gradient-to-bl from-[#DFE6F8] via-[#F2F4FC] to-white'
+                    : 'border-[#E5E7EE] bg-[#F1F2F4]'
                 }`}
               >
                 <div>
-                  <div className="text-sm font-semibold text-[#050221] dark:text-white">
+                  <div className="text-sm font-semibold text-[#050221]">
                     {offerName}
                   </div>
-                  <div className="mt-3 font-display text-2xl font-bold text-[#050221] dark:text-white tabular-nums">
+                  <div className="mt-3 font-display text-2xl font-bold text-[#050221] tabular-nums">
                     {formatCurrency(offer.price, offer.currency, numLocale)}
                   </div>
-                  <ul className="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                  <ul className="mt-4 space-y-2 text-xs text-slate-600">
                     {features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#6149E7] dark:text-indigo-400 shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#6149E7] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -944,7 +944,7 @@ export function LandingPage() {
                   className={`mt-6 w-full h-10 px-4 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     offer.featured
                       ? 'bg-[#6149E7] hover:bg-[#533BD8] text-white'
-                      : 'bg-white dark:bg-slate-950 border border-[#DCE0EA] dark:border-slate-700 hover:bg-[#F6F5FD] dark:hover:bg-slate-800 text-[#050221] dark:text-white'
+                      : 'bg-white border border-[#DCE0EA] hover:bg-[#F6F5FD] text-[#050221]'
                   }`}
                 >
                   {t.offersSection.selectButton}
@@ -958,15 +958,15 @@ export function LandingPage() {
       {/* SECTION 8: FAQ */}
       <section id="faq" className="scroll-mt-24 max-w-3xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
         <div className="text-center mb-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#050221] dark:text-white">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#050221]">
             {t.faqSection.heading}
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-sm text-slate-600">
             {t.faqSection.subtitle}
           </p>
         </div>
 
-        <div className="divide-y divide-[#E5E7EE] dark:divide-slate-800 rounded-2xl bg-[#F1F2F4] dark:bg-slate-900 border border-[#E5E7EE] dark:border-slate-800">
+        <div className="divide-y divide-[#E5E7EE] rounded-2xl bg-[#F1F2F4] border border-[#E5E7EE]">
           {t.faqSection.items.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
@@ -977,7 +977,7 @@ export function LandingPage() {
                   aria-expanded={isOpen}
                   className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  <span className="font-display text-sm sm:text-base font-semibold text-[#050221] dark:text-white">
+                  <span className="font-display text-sm sm:text-base font-semibold text-[#050221]">
                     {item.question}
                   </span>
                   <ChevronDown
@@ -987,7 +987,7 @@ export function LandingPage() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
                     {item.answer}
                   </div>
                 )}
@@ -999,7 +999,7 @@ export function LandingPage() {
 
       {/* SECTION 9: Violet Bottom CTA Banner */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div className="p-2.5 sm:p-3 rounded-[2rem] bg-[#F7F8FA] dark:bg-slate-900/70 border border-[#E6E8EF] dark:border-slate-800">
+        <div className="p-2.5 sm:p-3 rounded-[2rem] bg-[#F7F8FA] border border-[#E6E8EF]">
           <div className="relative overflow-hidden rounded-[1.35rem] bg-[linear-gradient(125deg,#3C0BE2_0%,#5220F2_48%,#8552FF_100%)] text-white px-7 sm:px-12 lg:px-14 py-11 sm:py-14">
             {/* Sculptural translucent twisted ribbon wave */}
             <svg
