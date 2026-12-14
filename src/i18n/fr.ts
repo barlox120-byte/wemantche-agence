@@ -1,6 +1,11 @@
 import type { TranslationDictionary } from './types';
 
 export const fr: TranslationDictionary = {
+  seo: {
+    title: 'WEMANTCHE — Rédaction Pro, CV ATS & Devis | Bénin & Afrique',
+    description:
+      'Agence multiservice au Bénin, en Afrique de l’Ouest et à l’international : rédaction professionnelle, CV optimisés ATS et devis prêts à signer sous 24–48h.',
+  },
   brand: {
     name: 'WEMANTCHE',
     tagline: 'Agence multiservice : Rédaction, CV & Devis',
@@ -8,25 +13,25 @@ export const fr: TranslationDictionary = {
   nav: {
     agency: 'L’agence',
     method: 'Méthode',
-    services: 'Services',
-    offers: 'Formules',
+    services: 'Pôles',
+    offers: 'Tarifs',
     faq: 'FAQ',
-    discoverServices: 'Nos services',
-    viewOffers: 'Voir nos formules',
+    discoverServices: 'Démarrer un projet',
+    viewOffers: 'Voir les tarifs',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
   },
   hero: {
-    title: 'L’agence qui donne de l’impact à vos rédactions, CV et devis.',
+    title: 'Des écrits qui convainquent, des CV qui ouvrent des portes, des devis qui signent.',
     subtitle:
-      'WEMANTCHE est une agence multiservice regroupant trois pôles experts : Wemantche Rédaction, Wemantche CV et Wemantche Devis pour des livrables professionnels sur mesure.',
-    primaryCta: 'Découvrir nos services',
-    secondaryCta: 'Voir nos formules',
+      'Basée au Bénin et active en Afrique francophone de l’Ouest comme à l’international, l’agence WEMANTCHE réunit trois pôles experts — Rédaction, CV et Devis — pour livrer vos documents stratégiques en 24 à 48h.',
+    primaryCta: 'Explorer nos 3 pôles',
+    secondaryCta: 'Consulter nos tarifs',
     floatingTags: [
       'Wemantche Rédaction',
-      'Wemantche CV',
-      'Wemantche Devis',
-      'Livraison rapide · 48h',
+      'CV optimisés ATS',
+      'Devis & proformas',
+      'Livraison · 24h–48h',
     ],
     mockup: {
       studioTab: 'Studio',
@@ -37,8 +42,8 @@ export const fr: TranslationDictionary = {
       boardTitle: 'Agence WEMANTCHE',
       boardTab1: 'Vue Pôles',
       boardTab2: 'Vue Services',
-      col1Title: 'Notre approche',
-      col2Title: 'Pôle Carrière',
+      col1Title: 'Approche',
+      col2Title: 'Carrière',
       col3Title: 'Rédaction & Devis',
       col4Title: 'Engagement qualité',
       col4Tag: 'De A à Z',
@@ -46,7 +51,7 @@ export const fr: TranslationDictionary = {
       col4DescCard: 'Un interlocuteur unique coordonne rédaction, design de CV et chiffrage commercial.',
       col1Tag1: 'Sur mesure · Qualité',
       col1Tag2: 'Délais maîtrisés',
-      actionLabel: 'Nos formules',
+      actionLabel: 'Voir les tarifs',
     },
     trustedPills: [
       'Wemantche Rédaction',
@@ -55,173 +60,198 @@ export const fr: TranslationDictionary = {
     ],
   },
   bento: {
-    heading: 'Une agence polyvalente pensée pour faire la différence.',
-    subtitle: 'Confiez vos contenus, vos candidatures et vos propositions commerciales à une équipe attentive au moindre détail.',
-    card1Title: 'Trois pôles, un seul partenaire',
-    card1Desc: 'Centralisez vos besoins éditoriaux, carrière et commerciaux auprès d’une équipe dédiée.',
-    card1MetricLabel: 'Délai moyen de livraison',
+    heading: 'L’exigence éditoriale et commerciale au service de votre image.',
+    subtitle:
+      'Entrepreneurs, PME, ONG et cadres au Bénin, en Côte d’Ivoire, au Sénégal ou à l’international : confiez vos livrables clés à une équipe dédiée.',
+    card1Title: 'Trois pôles complémentaires, un standard élevé',
+    card1Desc:
+      'Centralisez vos textes professionnels, dossiers de candidature et propositions commerciales auprès d’une équipe qui parle le langage de vos décideurs.',
+    card1MetricLabel: 'Délai moyen garanti',
     card1MetricValue: '24h – 48h',
     card1Rows: [
-      { label: 'Wemantche Rédaction', value: 'Sur mesure' },
-      { label: 'Wemantche CV', value: 'Optimisé ATS' },
+      { label: 'Wemantche Rédaction', value: 'Contenus & courriers' },
+      { label: 'Wemantche CV', value: 'Compatible ATS' },
       { label: 'Wemantche Devis', value: 'Prêt à signer' },
     ],
-    card2Title: 'Des formules claires et sans surprise',
-    card2Desc: 'Optez pour la prestation adaptée à votre besoin ponctuel ou à l’activité de votre entreprise.',
+    card2Title: 'Des tarifs transparents en FCFA, sans surprise',
+    card2Desc:
+      'Choisissez une formule clé en main adaptée à votre urgence ou demandez un devis sur mesure pour vos besoins récurrents.',
     card2Items: [
       {
-        tag: 'Pack Carrière',
-        status: 'Populaire',
-        title: 'CV sur mesure + Lettre ciblée',
+        tag: 'Carrière & Recrutement',
+        status: 'Dès 10 000 FCFA',
+        title: 'CV moderne ATS + Lettre ciblée',
       },
       {
-        tag: 'Accompagnement Pro',
+        tag: 'Entreprises & B2B',
         status: 'Sur mesure',
-        title: 'Rédactions & devis prêts à envoyer',
+        title: 'Rédaction web, proformas & offres',
       },
     ],
-    card3Title: 'Suivi rigoureux de chaque mission',
-    card3Desc: 'Suivez la conception, la relecture et la livraison finale de chacun de vos documents.',
-    card3TitleLabel: 'Derniers livrables',
+    card3Title: 'Traçabilité complète sur chaque mission',
+    card3Desc:
+      'De la prise de brief à la validation finale, chaque livrable est relu, structuré et remis aux formats exploitables (PDF & Word).',
+    card3TitleLabel: 'Livrables récents',
     card3Items: [
-      { title: 'CV moderne & lettre de motivation', sub: 'Wemantche CV · Livré', time: '09:41' },
-      { title: 'Articles web & page à propos', sub: 'Wemantche Rédaction · Validé', time: '09:30' },
-      { title: 'Proposition commerciale détaillée', sub: 'Wemantche Devis · Prêt', time: '09:15' },
+      { title: 'CV exécutif & lettre de motivation', sub: 'Wemantche CV · Cotonou & Dakar', time: '09:41' },
+      { title: 'Pages web & dossier corporate', sub: 'Wemantche Rédaction · Validé', time: '09:30' },
+      { title: 'Devis commercial & proforma', sub: 'Wemantche Devis · Abidjan', time: '09:15' },
     ],
-    card4Title: 'Nos trois pôles d’expertise',
-    card4Desc: 'Chaque pôle de l’agence WEMANTCHE dispose d’une méthodologie dédiée pour livrer des documents impeccables.',
-    card4TableTitle: 'Aperçu de nos spécialités',
+    card4Title: 'Nos trois pôles d’expertise dédiés',
+    card4Desc:
+      'Chaque pôle applique une méthodologie éprouvée pour transformer vos informations brutes en documents clairs, crédibles et persuasifs.',
+    card4TableTitle: 'Cartographie des spécialités WEMANTCHE',
     card4ColService: 'Pôle',
     card4ColSpecialty: 'Spécialité',
     card4ColStatus: 'Statut',
-    whyHeading: 'Pourquoi choisir l’agence WEMANTCHE',
-    whySubtitle: 'La réactivité et l’exigence d’une agence multiservice au service de votre image.',
+    whyHeading: 'Pourquoi les professionnels choisissent WEMANTCHE',
+    whySubtitle:
+      'La rigueur d’une agence structurée, la réactivité du terrain en Afrique de l’Ouest et des standards internationaux.',
     whyMetrics: [
       {
         value: '3',
-        description: 'Pôles spécialisés sous le même toit : Wemantche Rédaction, Wemantche CV et Wemantche Devis.',
-      },
-      {
-        value: '100%',
-        description: 'Documents conçus et relus sur mesure selon votre secteur d’activité et vos objectifs.',
+        description: 'Pôles spécialisés réunis : Wemantche Rédaction, Wemantche CV et Wemantche Devis.',
       },
       {
         value: '48h',
-        description: 'Délai moyen pour recevoir des livrables soignés et immédiatement exploitables.',
+        description: 'Délai standard de livraison pour la majorité des CV, lettres de motivation et devis.',
+      },
+      {
+        value: '100%',
+        description: 'Conception humaine sur mesure, relecture orthotypographique et retouches incluses.',
       },
       {
         value: '1',
-        description: 'Interlocuteur unique pour simplifier vos échanges et garantir une qualité homogène.',
+        description: 'Partenaire unique de Cotonou à Abidjan, Dakar, Lomé et à l’international.',
       },
     ],
   },
   bottomCta: {
-    kicker: 'Agence multiservice',
-    title: 'Confiez votre prochain projet à WEMANTCHE',
-    subtitle: 'Rédaction de contenus, création de CV ou montage de devis : notre équipe transforme vos idées en documents percutants.',
-    button: 'Contacter l’agence',
+    kicker: 'Bénin · Afrique de l’Ouest · International',
+    title: 'Passez à l’action avec des documents à la hauteur de vos ambitions',
+    subtitle:
+      'Rédaction stratégique, refonte de CV ATS ou montage de devis gagnants : recevez une réponse rapide et un accompagnement sur mesure.',
+    button: 'Lancer ma demande',
     contactTitle: 'Démarrer une mission avec WEMANTCHE',
-    contactSubtitle: 'Laissez votre adresse e-mail pour recevoir nos disponibilités ou un devis personnalisé.',
-    contactPlaceholder: 'Votre adresse e-mail',
+    contactSubtitle:
+      'Indiquez votre e-mail pour recevoir nos disponibilités sous quelques heures ou obtenir un devis gratuit.',
+    contactPlaceholder: 'Votre adresse e-mail professionnelle',
     contactButton: 'Être recontacté',
-    contactSuccess: 'Merci ! Notre équipe vous répondra très rapidement.',
+    contactSuccess: 'Merci ! Notre équipe vous recontacte très rapidement.',
   },
   presentation: {
     pillars: [
       {
-        title: 'Qualité rédactionnelle & design',
-        description: 'Des écrits clairs, persuasifs et mis en page avec soin pour valoriser votre crédibilité.',
+        title: 'Clarté stratégique & impact immédiat',
+        description: 'Des textes structurés pour convaincre recruteurs, clients et partenaires dès la première lecture.',
       },
       {
-        title: 'Livrables prêts à l’emploi',
-        description: 'Recevez vos fichiers finalisés (PDF, Word ou texte) directement exploitables sans retouche.',
+        title: 'Livrables prêts à diffuser',
+        description: 'Fichiers finalisés en PDF haute définition et Word modifiable, utilisables sans retouche.',
       },
     ],
   },
   howItWorks: {
-    heading: 'Comment travaille notre agence',
-    subtitle: 'Quatre étapes simples pour passer de votre besoin initial à un document finalisé prêt à convaincre.',
-    activePolesTitle: 'Pôles actifs de l’agence',
-    activePolesValue: '3 pôles dédiés',
-    activePolesTag: 'Rédaction · CV · Devis',
+    heading: 'Un processus simple, rapide et sans friction',
+    subtitle:
+      'Quatre étapes maîtrisées pour passer de vos éléments bruts à un document professionnel prêt à convaincre.',
+    activePolesTitle: 'Couverture & capacité',
+    activePolesValue: '3 pôles · 100% en ligne',
+    activePolesTag: 'Bénin · UEMOA · International',
     steps: [
       {
         number: '01.',
-        title: 'Partagez votre besoin',
-        description: 'Indiquez s’il s’agit d’une rédaction, d’un CV ou d’un devis et précisez vos objectifs.',
+        title: 'Transmettez votre besoin',
+        description:
+          'Précisez votre objectif (rédaction, CV ou devis) et envoyez vos notes ou documents existants en toute confidentialité.',
       },
       {
         number: '02.',
-        title: 'Choisissez votre formule',
-        description: 'Sélectionnez la prestation adaptée ou demandez un accompagnement personnalisé.',
+        title: 'Validez votre formule',
+        description:
+          'Sélectionnez l’un de nos packs transparents en FCFA ou recevez une estimation personnalisée sans engagement.',
       },
       {
         number: '03.',
-        title: 'Conception & relecture',
-        description: 'Notre équipe rédige, structure et met en forme votre document avec rigueur.',
+        title: 'Rédaction, structure & design',
+        description:
+          'Nos spécialistes rédigent, hiérarchisent l’information et mettent en page votre livrable selon les standards de votre secteur.',
       },
       {
         number: '04.',
-        title: 'Livraison & ajustements',
-        description: 'Recevez vos livrables finalisés sous 24 à 48h avec retouches incluses si besoin.',
+        title: 'Livraison & ajustements inclus',
+        description:
+          'Recevez vos fichiers PDF et Word sous 24 à 48h, avec séries de retouches incluses jusqu’à validation finale.',
       },
     ],
   },
   servicesSection: {
-    heading: 'Les pôles de l’agence WEMANTCHE',
+    heading: 'Les trois pôles de l’agence WEMANTCHE',
     subtitle:
-      'Trois pôles spécialisés conçus pour accompagner entrepreneurs, professionnels et candidats avec rigueur.',
-    orderAction: 'Demander ce service',
+      'Des prestations pensées pour accélérer la croissance des entreprises et maximiser l’employabilité des candidats au Bénin et à l’international.',
+    orderAction: 'Commander ce service',
     statusLabels: {
       ACTIVE: 'Disponible',
       FEATURED: 'Service phare',
     },
   },
   offersSection: {
-    heading: 'Nos formules & tarifs indicatifs',
-    subtitle: 'Des prestations transparentes, adaptées à chaque besoin, sans engagement caché.',
-    selectButton: 'Demander cette formule',
-    note: 'Prestations réalisées sur mesure par notre équipe · Devis personnalisé gratuit sur demande',
+    heading: 'Formules claires & tarifs transparents',
+    subtitle:
+      'Investissez dans des livrables durables à prix fixe en FCFA, avec accompagnement dédié et zéro frais cachés.',
+    selectButton: 'Choisir cette formule',
+    note: 'Paiement et commande accessibles depuis le Bénin, l’Afrique de l’Ouest et l’international · Devis gratuit sur demande',
   },
   faqSection: {
     heading: 'Questions fréquentes',
-    subtitle: 'Tout savoir sur les services de l’agence WEMANTCHE, nos délais et notre accompagnement.',
+    subtitle:
+      'Réponses claires sur nos services de rédaction, création de CV ATS, devis, tarifs et zones d’intervention.',
     items: [
       {
-        question: 'Quels services propose l’agence WEMANTCHE ?',
+        question: 'Quels services propose exactement l’agence WEMANTCHE ?',
         answer:
-          'WEMANTCHE regroupe trois pôles complémentaires : Wemantche Rédaction (articles, contenus web, courriers officiels, présentations), Wemantche CV (CV modernes optimisés ATS et lettres de motivation) et Wemantche Devis (devis détaillés, proformas et propositions commerciales).',
+          'WEMANTCHE est une agence multiservice organisée en trois pôles experts : Wemantche Rédaction (accessible sur redaction.wemantche.com pour les articles, textes web, documents académiques/professionnels et courriers), Wemantche CV (CV modernes compatibles ATS, lettres de motivation et profils LinkedIn) et Wemantche Devis (devis détaillés, factures proformas et propositions commerciales).',
       },
       {
-        question: 'Quels sont vos délais de livraison ?',
+        question: 'Dans quels pays l’agence WEMANTCHE intervient-elle ?',
         answer:
-          'La majorité des CV et devis sont livrés sous 24 à 48 heures ouvrées. Pour les projets rédactionnels plus complets, un planning précis est convenu dès la validation du brief.',
+          'Basée au Bénin (Cotonou, Abomey-Calavi, Porto-Novo), WEMANTCHE accompagne ses clients dans toute l’Afrique francophone de l’Ouest (Côte d’Ivoire, Sénégal, Togo, Burkina Faso, Mali) ainsi qu’à l’international (Europe, Amérique du Nord et diaspora) grâce à un suivi 100 % fluide à distance.',
       },
       {
-        question: 'Les retouches sont-elles incluses après livraison ?',
+        question: 'Quels sont les tarifs des prestations WEMANTCHE ?',
         answer:
-          'Oui. Chaque prestation inclut des ajustements pour affiner la formulation, la structure ou la mise en page jusqu’à votre entière satisfaction.',
+          'Nos formules démarrent à 10 000 FCFA pour la Formule CV Express, 18 000 FCFA pour le Pack Carrière Complet (CV + lettre + LinkedIn), 25 000 FCFA pour le Pack Rédaction Pro et 35 000 FCFA pour le Pack Business & Devis. Un devis gratuit sur mesure est établi pour les projets spécifiques.',
       },
       {
-        question: 'Comment confier un projet à l’agence ?',
+        question: 'Vos CV sont-ils compatibles avec les logiciels de recrutement ATS ?',
         answer:
-          'Laissez votre adresse e-mail en bas de page ou écrivez à support@wemantche.com en précisant le service souhaité (Rédaction, CV ou Devis). Nous revenons vers vous rapidement.',
+          'Oui. Chaque CV conçu par Wemantche CV respecte une hiérarchie sémantique lisible par les systèmes de tri automatique (ATS) tout en conservant une mise en page élégante et percutante pour les recruteurs humains. Vous recevez vos fichiers en PDF et Word.',
+      },
+      {
+        question: 'Quels sont les délais de livraison et les retouches incluses ?',
+        answer:
+          'La majorité des CV, lettres et devis sont livrés sous 24 à 48 heures ouvrées. Pour les projets rédactionnels plus volumineux, un calendrier précis est fixé dès le départ. Chaque formule inclut des ajustements après livraison pour garantir votre satisfaction.',
+      },
+      {
+        question: 'Comment commander un document ou contacter WEMANTCHE ?',
+        answer:
+          'Pour un besoin rédactionnel ou documentaire, accédez directement à notre plateforme dédiée sur https://redaction.wemantche.com/. Pour un CV, un devis ou un projet sur mesure, laissez votre e-mail dans le formulaire en bas de page ou écrivez à support@wemantche.com.',
       },
     ],
   },
   footer: {
     description:
-      'Agence multiservice accompagnant particuliers et entreprises à travers trois pôles : Wemantche Rédaction, Wemantche CV et Wemantche Devis.',
+      'Agence multiservice basée au Bénin, dédiée à la rédaction professionnelle, à la création de CV ATS et au montage de devis commerciaux en Afrique de l’Ouest et à l’international.',
+    coverageTitle: 'Zones d’intervention',
+    coverageValue: 'Bénin (Cotonou) · Côte d’Ivoire · Sénégal · Togo · International',
     legalLinks: {
-      terms: 'Mentions & conditions',
-      privacy: 'Confidentialité',
-      quality: 'Engagement qualité',
+      terms: 'Conditions de service',
+      privacy: 'Confidentialité des briefs',
+      quality: 'Charte qualité WEMANTCHE',
     },
-    contactTitle: 'Contact',
+    contactTitle: 'Contact direct',
     contactEmail: 'support@wemantche.com',
-    polesTitle: 'Nos pôles',
+    polesTitle: 'Nos 3 pôles',
     copyright: '© 2026 Agence WEMANTCHE. Tous droits réservés.',
-    lightMode: 'Mode clair',
-    darkMode: 'Mode sombre',
   },
 };

@@ -275,7 +275,7 @@ export function LandingPage() {
             <span className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
               <img
                 src="/assets/wemantche-logo.png"
-                alt={t.brand.name}
+                alt={`${t.brand.name} — ${t.brand.tagline}`}
                 width={32}
                 height={32}
                 decoding="async"
@@ -286,7 +286,10 @@ export function LandingPage() {
           </a>
 
           {/* Zone 2: Centered single-line navigation links */}
-          <nav className="hidden lg:flex items-center gap-7 text-xs sm:text-sm font-medium text-slate-700">
+          <nav
+            aria-label={locale === 'en' ? 'Primary navigation' : 'Navigation principale'}
+            className="hidden lg:flex items-center gap-7 text-xs sm:text-sm font-medium text-slate-700"
+          >
             <a href="#agence" className="hover:text-[#050221] transition-colors whitespace-nowrap shrink-0">
               {t.nav.agency}
             </a>
@@ -370,11 +373,12 @@ export function LandingPage() {
         </div>
       )}
 
-      {/* SECTION 1: Hero Wrapper + Studio Preview */}
-      <div
-        id="top"
-        className="relative overflow-hidden bg-[#67B5F8] pb-12 sm:pb-16"
-      >
+      <main>
+        {/* SECTION 1: Hero Wrapper + Studio Preview */}
+        <section
+          id="top"
+          className="relative overflow-hidden bg-[#67B5F8] pb-12 sm:pb-16"
+        >
         {/* User-uploaded Hero background video at full opacity */}
         <video
           src="/assets/hero-sky-bg.mp4"
@@ -521,7 +525,7 @@ export function LandingPage() {
             </div>
           </div>
         </div>
-      </div>
+        </section>
 
       {/* SECTION 2: Agency 3 Oval Division Pills */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-slate-100">
@@ -885,7 +889,7 @@ export function LandingPage() {
             const description = locale === 'en' ? pole.descriptionEn : pole.descriptionFr;
             const category = locale === 'en' ? pole.categoryEn : pole.categoryFr;
             return (
-              <div
+              <article
                 key={pole.id}
                 className="p-6 rounded-2xl bg-[#F1F2F4] border border-[#E5E7EE] flex flex-col justify-between"
               >
@@ -911,28 +915,28 @@ export function LandingPage() {
                   </p>
                 </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#E5E7EE]">
-                    {pole.href ? (
-                      <a
-                        href={pole.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full h-10 rounded-full bg-[#6149E7] hover:bg-[#533BD8] text-white text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5"
-                      >
-                        <span>{locale === 'en' ? 'Open platform' : 'Accéder à la plateforme'}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => scrollToContact(pole.name)}
-                        className="w-full h-10 rounded-full bg-[#6149E7] hover:bg-[#533BD8] text-white text-xs font-semibold transition-colors cursor-pointer"
-                      >
-                        {t.servicesSection.orderAction}
-                      </button>
-                    )}
-                  </div>
-              </div>
+                <div className="mt-6 pt-4 border-t border-[#E5E7EE]">
+                  {pole.href ? (
+                    <a
+                      href={pole.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full h-10 rounded-full bg-[#6149E7] hover:bg-[#533BD8] text-white text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5"
+                    >
+                      <span>{locale === 'en' ? 'Open platform' : 'Accéder à la plateforme'}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => scrollToContact(pole.name)}
+                      className="w-full h-10 rounded-full bg-[#6149E7] hover:bg-[#533BD8] text-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      {t.servicesSection.orderAction}
+                    </button>
+                  )}
+                </div>
+              </article>
             );
           })}
         </div>
@@ -957,7 +961,7 @@ export function LandingPage() {
             const offerName = locale === 'en' ? offer.nameEn : offer.nameFr;
             const features = locale === 'en' ? offer.featuresEn : offer.featuresFr;
             return (
-              <div
+              <article
                 key={offer.id}
                 className={`p-6 rounded-2xl border flex flex-col justify-between ${
                   offer.featured
@@ -966,9 +970,9 @@ export function LandingPage() {
                 }`}
               >
                 <div>
-                  <div className="text-sm font-semibold text-[#050221]">
+                  <h3 className="text-sm font-semibold text-[#050221]">
                     {offerName}
-                  </div>
+                  </h3>
                   <div className="mt-3 font-display text-2xl font-bold text-[#050221] tabular-nums">
                     {formatCurrency(offer.price, offer.currency, numLocale)}
                   </div>
@@ -1009,7 +1013,7 @@ export function LandingPage() {
                     {t.offersSection.selectButton}
                   </button>
                 )}
-              </div>
+              </article>
             );
           })}
         </div>
@@ -1171,6 +1175,8 @@ export function LandingPage() {
         </div>
       </section>
 
+      </main>
+
       {/* SECTION 10: Clean Dark Footer */}
       <footer className="mt-10 bg-[#0B0D14] text-slate-300 pt-14 pb-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -1185,6 +1191,10 @@ export function LandingPage() {
               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs">
                 {t.footer.description}
               </p>
+              <div className="text-xs text-slate-400">
+                <span className="font-semibold text-white">{t.footer.coverageTitle} :</span>{' '}
+                <span>{t.footer.coverageValue}</span>
+              </div>
               <div className="flex items-center gap-3 pt-1">
                 <button
                   type="button"
@@ -1245,7 +1255,14 @@ export function LandingPage() {
             <div className="lg:col-span-2 space-y-2.5 text-xs">
               <div className="font-semibold text-white">{t.footer.contactTitle}</div>
               <ul className="space-y-2 text-slate-400">
-                <li>{t.footer.contactEmail}</li>
+                <li>
+                  <a
+                    href={`mailto:${t.footer.contactEmail}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {t.footer.contactEmail}
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

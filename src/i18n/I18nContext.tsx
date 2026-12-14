@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { en } from './en';
 import { fr } from './fr';
 import type { Locale, TranslationDictionary } from './types';
@@ -20,16 +20,26 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const setLocale = (next: Locale) => {
     setLocaleState(next);
     window.localStorage.setItem('wemantche_locale', next);
-    document.documentElement.lang = next;
   };
+
+  const t = locale === 'en' ? en : fr;
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = t.seo.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', t.seo.description);
+    }
+  }, [locale, t]);
 
   const value = useMemo<I18nContextValue>(
     () => ({
       locale,
       setLocale,
-      t: locale === 'en' ? en : fr,
+      t,
     }),
-    [locale],
+    [locale, t],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

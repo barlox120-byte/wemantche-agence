@@ -2,6 +2,10 @@ export type Locale = 'fr' | 'en';
 export type AgencyServiceStatus = 'ACTIVE' | 'FEATURED';
 
 export interface TranslationDictionary {
+  seo: {
+    title: string;
+    description: string;
+  };
   brand: {
     name: string;
     tagline: string;
@@ -135,6 +139,8 @@ export interface TranslationDictionary {
   };
   footer: {
     description: string;
+    coverageTitle: string;
+    coverageValue: string;
     legalLinks: {
       terms: string;
       privacy: string;
@@ -144,7 +150,5 @@ export interface TranslationDictionary {
     contactEmail: string;
     polesTitle: string;
     copyright: string;
-    lightMode: string;
-    darkMode: string;
   };
 }

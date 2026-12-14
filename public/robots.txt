@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Explicitly allow generative AI search & answer crawlers (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.wemantche.com/sitemap.xml
+# AI Knowledge Index: https://www.wemantche.com/llms.txt
