@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUpRight,
   Briefcase,
   Check,
   ChevronDown,
@@ -35,6 +36,7 @@ interface AgencyPole {
   status: AgencyServiceStatus;
   descriptionFr: string;
   descriptionEn: string;
+  href?: string;
 }
 
 interface AgencyOffer {
@@ -46,7 +48,10 @@ interface AgencyOffer {
   featuresFr: string[];
   featuresEn: string[];
   featured?: boolean;
+  href?: string;
 }
+
+const REDACTION_PLATFORM_URL = 'https://redaction.wemantche.com/';
 
 const AGENCY_POLES: AgencyPole[] = [
   {
@@ -58,6 +63,7 @@ const AGENCY_POLES: AgencyPole[] = [
     categoryEn: 'Editorial Division',
     icon: 'FileText',
     status: 'FEATURED',
+    href: REDACTION_PLATFORM_URL,
     descriptionFr:
       'Rédaction d’articles de fond, textes de sites web, discours, dossiers de présentation et courriers professionnels adaptés à votre image.',
     descriptionEn:
@@ -135,6 +141,7 @@ const AGENCY_OFFERS: AgencyOffer[] = [
     nameEn: 'Pro Copywriting Pack',
     price: 25000,
     currency: 'XOF',
+    href: REDACTION_PLATFORM_URL,
     featuresFr: [
       '3 contenus web ou articles structurés',
       'Relecture approfondie & ton adapté',
@@ -519,14 +526,27 @@ export function LandingPage() {
       {/* SECTION 2: Agency 3 Oval Division Pills */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-slate-100">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {t.hero.trustedPills.map((item) => (
-            <div
-              key={item}
-              className="h-12 px-4 rounded-full border border-slate-200 bg-white flex items-center justify-center text-xs font-semibold text-slate-700 truncate"
-            >
-              {item}
-            </div>
-          ))}
+          {t.hero.trustedPills.map((item, idx) =>
+            idx === 0 ? (
+              <a
+                key={item}
+                href={REDACTION_PLATFORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-12 px-4 rounded-full border border-slate-200 hover:border-[#6149E7] bg-white flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-[#6149E7] transition-colors truncate"
+              >
+                <span className="truncate">{item}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+            ) : (
+              <div
+                key={item}
+                className="h-12 px-4 rounded-full border border-slate-200 bg-white flex items-center justify-center text-xs font-semibold text-slate-700 truncate"
+              >
+                {item}
+              </div>
+            ),
+          )}
         </div>
       </section>
 
@@ -700,7 +720,19 @@ export function LandingPage() {
                   {AGENCY_POLES.map((pole) => (
                     <tr key={pole.id}>
                       <td className="py-2.5 pr-4 font-semibold text-slate-900">
-                        {pole.name}
+                        {pole.href ? (
+                          <a
+                            href={pole.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[#6149E7] hover:underline"
+                          >
+                            <span>{pole.name}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                          </a>
+                        ) : (
+                          pole.name
+                        )}
                       </td>
                       <td className="py-2.5 pr-4 text-slate-500">
                         {locale === 'en' ? pole.specialtyEn : pole.specialtyFr}
@@ -879,15 +911,27 @@ export function LandingPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E5E7EE]">
-                  <button
-                    type="button"
-                    onClick={() => scrollToContact(pole.name)}
-                    className="w-full h-10 rounded-full bg-[#6149E7] hover:bg-[#533BD8] text-white text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    {t.servicesSection.orderAction}
-                  </button>
-                </div>
+                  <div className="mt-6 pt-4 border-t border-[#E5E7EE]">
+                    {pole.href ? (
+                      <a
+                        href={pole.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full h-10 rounded-full bg-[#6149E7] hover:bg-[#533BD8] text-white text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5"
+                      >
+                        <span>{locale === 'en' ? 'Open platform' : 'Accéder à la plateforme'}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => scrollToContact(pole.name)}
+                        className="w-full h-10 rounded-full bg-[#6149E7] hover:bg-[#533BD8] text-white text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        {t.servicesSection.orderAction}
+                      </button>
+                    )}
+                  </div>
               </div>
             );
           })}
@@ -938,17 +982,33 @@ export function LandingPage() {
                   </ul>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => scrollToContact(offerName)}
-                  className={`mt-6 w-full h-10 px-4 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                    offer.featured
-                      ? 'bg-[#6149E7] hover:bg-[#533BD8] text-white'
-                      : 'bg-white border border-[#DCE0EA] hover:bg-[#F6F5FD] text-[#050221]'
-                  }`}
-                >
-                  {t.offersSection.selectButton}
-                </button>
+                {offer.href ? (
+                  <a
+                    href={offer.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-6 w-full h-10 px-4 rounded-full text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5 ${
+                      offer.featured
+                        ? 'bg-[#6149E7] hover:bg-[#533BD8] text-white'
+                        : 'bg-white border border-[#DCE0EA] hover:bg-[#F6F5FD] text-[#050221]'
+                    }`}
+                  >
+                    <span>{t.offersSection.selectButton}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => scrollToContact(offerName)}
+                    className={`mt-6 w-full h-10 px-4 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                      offer.featured
+                        ? 'bg-[#6149E7] hover:bg-[#533BD8] text-white'
+                        : 'bg-white border border-[#DCE0EA] hover:bg-[#F6F5FD] text-[#050221]'
+                    }`}
+                  >
+                    {t.offersSection.selectButton}
+                  </button>
+                )}
               </div>
             );
           })}
@@ -1166,7 +1226,17 @@ export function LandingPage() {
             <div className="lg:col-span-3 space-y-2.5 text-xs">
               <div className="font-semibold text-white">{t.footer.polesTitle}</div>
               <ul className="space-y-2 text-slate-400">
-                <li>Wemantche Rédaction</li>
+                <li>
+                  <a
+                    href={REDACTION_PLATFORM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors inline-flex items-center gap-1"
+                  >
+                    <span>Wemantche Rédaction</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                </li>
                 <li>Wemantche CV</li>
                 <li>Wemantche Devis</li>
               </ul>
