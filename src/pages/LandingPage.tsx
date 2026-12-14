@@ -9,7 +9,10 @@ import {
   Globe,
   Layers,
   Lock,
+  Mail,
+  MapPin,
   Menu,
+  MessageCircle,
   Pause,
   Play,
   Receipt,
@@ -1181,7 +1184,7 @@ export function LandingPage() {
       <footer className="mt-10 bg-[#0B0D14] text-slate-300 pt-14 pb-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-            <div className="lg:col-span-5 space-y-4">
+            <div className="lg:col-span-4 space-y-4">
               <div className="flex items-center gap-2.5 font-display text-xl font-extrabold text-white">
                 <span className="w-7 h-7 rounded-lg bg-[#6149E7] text-white flex items-center justify-center">
                   <Layers className="w-4 h-4" />
@@ -1252,16 +1255,44 @@ export function LandingPage() {
               </ul>
             </div>
 
-            <div className="lg:col-span-2 space-y-2.5 text-xs">
+            <div className="lg:col-span-3 space-y-2.5 text-xs">
               <div className="font-semibold text-white">{t.footer.contactTitle}</div>
-              <ul className="space-y-2 text-slate-400">
+              <ul className="space-y-2.5 text-slate-400">
+                <li>
+                  <a
+                    href={t.footer.contactWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors inline-flex items-center gap-2"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>{t.footer.contactWhatsapp}</span>
+                  </a>
+                </li>
                 <li>
                   <a
                     href={`mailto:${t.footer.contactEmail}`}
-                    className="hover:text-white transition-colors"
+                    className="hover:text-white transition-colors inline-flex items-center gap-2"
                   >
-                    {t.footer.contactEmail}
+                    <Mail className="w-3.5 h-3.5 text-[#8A84EE] shrink-0" />
+                    <span>{t.footer.contactEmail}</span>
                   </a>
+                </li>
+                <li>
+                  <a
+                    href={t.footer.contactFacebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors inline-flex items-center gap-2"
+                  >
+                    <Globe className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                    <span>{t.footer.contactFacebookLabel}</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                </li>
+                <li className="inline-flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{t.footer.contactAddress}</span>
                 </li>
               </ul>
             </div>
@@ -1269,7 +1300,7 @@ export function LandingPage() {
 
           <div
             id="contact"
-            className="scroll-mt-24 py-8 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            className="scroll-mt-24 py-8 border-b border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
           >
             <div>
               <div className="text-sm font-semibold text-white">{t.bottomCta.contactTitle}</div>
@@ -1280,25 +1311,44 @@ export function LandingPage() {
                 </div>
               )}
             </div>
-            <form onSubmit={handleContactSubmit} className="flex items-center gap-2 w-full md:w-auto">
-              <input
-                id="contact-email"
-                type="email"
-                value={contactEmail}
-                onChange={(e) => {
-                  setContactEmail(e.target.value);
-                  setContactDone(false);
-                }}
-                placeholder={t.bottomCta.contactPlaceholder}
-                className="h-10 px-4 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder:text-slate-500 w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-[#6149E7]"
-              />
-              <button
-                type="submit"
-                className="h-10 px-5 rounded-lg bg-[#6149E7] hover:bg-[#533BD8] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+              <form onSubmit={handleContactSubmit} className="flex items-center gap-2 w-full sm:w-auto">
+                <input
+                  id="contact-email"
+                  type="email"
+                  value={contactEmail}
+                  onChange={(e) => {
+                    setContactEmail(e.target.value);
+                    setContactDone(false);
+                  }}
+                  placeholder={t.bottomCta.contactPlaceholder}
+                  className="h-10 px-4 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder:text-slate-500 w-full sm:w-60 focus:outline-none focus:ring-2 focus:ring-[#6149E7]"
+                />
+                <button
+                  type="submit"
+                  className="h-10 px-5 rounded-lg bg-[#6149E7] hover:bg-[#533BD8] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {t.bottomCta.contactButton}
+                </button>
+              </form>
+              <a
+                href={
+                  selectedSubject
+                    ? `${t.footer.contactWhatsappUrl}?text=${encodeURIComponent(
+                        locale === 'en'
+                          ? `Hello WEMANTCHE, I would like information about: ${selectedSubject}`
+                          : `Bonjour WEMANTCHE, je souhaite des informations concernant : ${selectedSubject}`,
+                      )}`
+                    : t.footer.contactWhatsappUrl
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-10 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
               >
-                {t.bottomCta.contactButton}
-              </button>
-            </form>
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>{t.footer.whatsappCta}</span>
+              </a>
+            </div>
           </div>
           {contactDone && (
             <p className="pt-3 text-xs text-emerald-400">

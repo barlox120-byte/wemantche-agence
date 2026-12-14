@@ -148,6 +148,12 @@ export interface TranslationDictionary {
     };
     contactTitle: string;
     contactEmail: string;
+    contactWhatsapp: string;
+    contactWhatsappUrl: string;
+    contactFacebookLabel: string;
+    contactFacebookUrl: string;
+    contactAddress: string;
+    whatsappCta: string;
     polesTitle: string;
     copyright: string;
   };
