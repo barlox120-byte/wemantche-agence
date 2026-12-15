@@ -15,6 +15,8 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     color-scheme: light only;
+    background-color: #ffffff;
+    color: #1d0b3a;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -37,12 +39,38 @@
   }
 }
 
+@keyframes wmFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .wm-fade-up {
-  animation: wmFadeUp 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: wmFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .wm-fade-up-delay {
-  animation: wmFadeUp 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+  animation: wmFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.wm-float-slow {
+  animation: wmFloatSlow 5.5s ease-in-out infinite;
+}
+
+.wm-hero-crescent {
+  background: conic-gradient(
+    from 110deg at 50% 50%,
+    rgba(164, 108, 245, 0.22) 0deg,
+    rgba(199, 166, 250, 0.14) 110deg,
+    rgba(255, 255, 255, 0) 215deg,
+    rgba(164, 108, 245, 0.06) 310deg,
+    rgba(164, 108, 245, 0.22) 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 41%, #000 42%, #000 68%, transparent 69%);
+  mask-image: radial-gradient(circle, transparent 41%, #000 42%, #000 68%, transparent 69%);
 }
 
 @media (prefers-reduced-motion: reduce) {
