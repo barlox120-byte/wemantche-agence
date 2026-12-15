@@ -1241,100 +1241,90 @@ export function LandingPage() {
         </section>
       </main>
 
-      {/* SECTION 10: Flame Silhouette & Peeking Mascot Footer */}
+      {/* SECTION 10: Smooth Wave & Peeking Document Footer */}
       <footer className="bg-white text-[#1D0B3A] mt-6">
-        {/* Flame Silhouette Wave + Proportional Peeking Mascot */}
+        {/* Smooth Lavender Wave + Proportional Peeking Document Dossier */}
         <div className="relative w-full overflow-hidden pt-16 sm:pt-24">
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 220"
             preserveAspectRatio="none"
-            className="w-full h-28 sm:h-40 md:h-48 block"
+            className="w-full h-24 sm:h-36 md:h-44 block"
             fill="none"
           >
             <path
-              d="M0,120 C35,45 12,18 42,6 C52,55 88,82 96,122 C110,90 135,70 148,118 C178,130 225,85 210,32 C245,45 272,88 268,128 C295,108 320,62 308,16 C355,44 378,96 362,148 C392,142 422,102 440,136 C470,152 520,165 565,168 L875,168 C925,165 968,145 985,105 C1012,126 1022,150 1052,138 C1048,96 1072,56 1105,36 C1094,76 1118,108 1148,118 C1154,84 1178,52 1208,34 C1196,74 1218,114 1252,128 C1268,80 1296,42 1330,14 C1314,68 1344,108 1378,122 C1392,82 1412,50 1440,34 L1440,220 L0,220 Z"
+              d="M0,120 C240,185 460,165 720,138 C980,110 1210,182 1440,108 L1440,220 L0,220 Z"
               fill="#9D62EE"
             />
           </svg>
 
-          {/* Centered Peeking Mascot (fixed aspect ratio so it never distorts) */}
+          {/* Centered Peeking Document Dossier (fixed aspect ratio so it never distorts) */}
           <svg
             aria-hidden="true"
             viewBox="0 0 320 190"
             className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-56 sm:w-72 md:w-80 h-auto block"
             fill="none"
           >
-            {/* Outer Flame Body of Mascot */}
-            <path
-              d="M66 176 C56 146 66 116 86 98 C82 78 92 58 108 46 C106 66 114 78 122 76 C126 42 146 18 164 8 C156 32 168 48 184 54 C198 44 210 58 206 76 C224 74 236 92 232 114 C248 128 256 152 248 176 Z"
-              fill="#1D0B3A"
-              stroke="#9D62EE"
-              strokeWidth="6"
+            {/* Secondary Sheet Behind */}
+            <rect
+              x="74"
+              y="34"
+              width="148"
+              height="160"
+              rx="14"
+              transform="rotate(-7 74 34)"
+              fill="#FAF2FF"
+              stroke="#1D0B3A"
+              strokeWidth="5"
               strokeLinejoin="round"
             />
 
-            {/* Floating Exclamation Mark */}
-            <g className="wm-float-slow">
+            {/* Main Crisp Document Page */}
+            <path
+              d="M96 22 H200 L236 58 V192 H96 C88.268 192 82 185.732 82 178 V36 C82 28.268 88.268 22 96 22 Z"
+              fill="#FFFFFF"
+              stroke="#1D0B3A"
+              strokeWidth="5.5"
+              strokeLinejoin="round"
+            />
+
+            {/* Folded Top-Right Corner */}
+            <path
+              d="M200 22 V50 C200 54.418 203.582 58 208 58 H236 L200 22 Z"
+              fill="#E7D8FB"
+              stroke="#1D0B3A"
+              strokeWidth="5"
+              strokeLinejoin="round"
+            />
+
+            {/* Structured Document Header & Lines */}
+            <rect x="106" y="48" width="68" height="10" rx="5" fill="#1D0B3A" />
+            <rect x="106" y="72" width="104" height="7" rx="3.5" fill="#9D62EE" />
+            <rect x="106" y="90" width="90" height="7" rx="3.5" fill="#D9C7F5" />
+            <rect x="106" y="108" width="98" height="7" rx="3.5" fill="#D9C7F5" />
+            <rect x="106" y="126" width="70" height="7" rx="3.5" fill="#D9C7F5" />
+
+            {/* Approved Checkmark Seal Badge */}
+            <circle cx="122" cy="156" r="15" fill="#1D0B3A" />
+            <path
+              d="M115.5 156 L120 160.5 L129 151.5"
+              stroke="#FFFFFF"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+
+            {/* Animated Floating Pen */}
+            <g className="wm-pen-write">
               <path
-                d="M214 14 L234 18 L224 58 L208 55 Z"
-                fill="#1D0B3A"
-                stroke="#9D62EE"
-                strokeWidth="5"
+                d="M248 26 L266 44 L214 96 L188 104 L196 78 L248 26 Z"
+                fill="#9D62EE"
+                stroke="#1D0B3A"
+                strokeWidth="4.5"
                 strokeLinejoin="round"
               />
-              <circle
-                cx="213"
-                cy="72"
-                r="8"
-                fill="#1D0B3A"
-                stroke="#9D62EE"
-                strokeWidth="5"
-              />
+              <path d="M234 40 L252 58" stroke="#1D0B3A" strokeWidth="4" />
             </g>
-
-            {/* Expressive Squinting Eyes & Grin */}
-            <path
-              d="M126 130 Q138 118 150 130"
-              stroke="#9D62EE"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M170 130 Q182 118 194 130"
-              stroke="#9D62EE"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M140 144 H180 C180 164 166 170 160 170 C154 170 140 164 140 144 Z"
-              fill="#9D62EE"
-            />
-            <line x1="160" y1="144" x2="160" y2="170" stroke="#1D0B3A" strokeWidth="3" />
-
-            {/* Left & Right Peeking Paws Gripping Top Edge */}
-            <rect
-              x="54"
-              y="152"
-              width="38"
-              height="26"
-              rx="8"
-              transform="rotate(-10 54 152)"
-              fill="#1D0B3A"
-              stroke="#9D62EE"
-              strokeWidth="5"
-            />
-            <rect
-              x="228"
-              y="146"
-              width="38"
-              height="26"
-              rx="8"
-              transform="rotate(10 228 146)"
-              fill="#1D0B3A"
-              stroke="#9D62EE"
-              strokeWidth="5"
-            />
           </svg>
         </div>
 
