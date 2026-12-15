@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,15 +13,10 @@ import {
   Menu,
   MessageCircle,
   Minus,
-  Pause,
   PenTool,
-  Play,
   Plus,
   Receipt,
-  RotateCcw,
   ShieldCheck,
-  Volume2,
-  VolumeX,
   X,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
@@ -47,6 +42,8 @@ interface AgencyPole {
 
 type ToneId = 'formal' | 'persuasive' | 'executive' | 'commercial';
 type StepTwoMode = 'ats' | 'tone' | 'structure';
+type DeliveryPackId = 'cv' | 'devis' | 'redaction';
+type DeliveryFormatId = 'pdf' | 'docx';
 
 const REDACTION_PLATFORM_URL = 'https://redaction.wemantche.com/';
 
@@ -118,12 +115,9 @@ export function LandingPage() {
   const [activeTone, setActiveTone] = useState<ToneId>('persuasive');
   // Interactive Step 2 state
   const [stepTwoMode, setStepTwoMode] = useState<StepTwoMode>('ats');
-
-  // Video player state (Step 3 showcase)
-  const promoVideoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPromoMuted, setIsPromoMuted] = useState(true);
-  const [isPromoPlaying, setIsPromoPlaying] = useState(true);
-  const [hasActivatedSound, setHasActivatedSound] = useState(false);
+  // Interactive Step 3 deliverable preview state
+  const [activePack, setActivePack] = useState<DeliveryPackId>('cv');
+  const [activeFormat, setActiveFormat] = useState<DeliveryFormatId>('pdf');
 
   // Image fallback state (Zero-Broken-Image Policy)
   const [writerImgFailed, setWriterImgFailed] = useState(false);
@@ -160,43 +154,6 @@ export function LandingPage() {
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, []);
-
-  const togglePromoSound = () => {
-    const video = promoVideoRef.current;
-    if (!video) return;
-    if (isPromoMuted) {
-      if (!hasActivatedSound) {
-        video.currentTime = 0;
-        setHasActivatedSound(true);
-      }
-      video.muted = false;
-      setIsPromoMuted(false);
-      void video.play();
-    } else {
-      video.muted = true;
-      setIsPromoMuted(true);
-    }
-  };
-
-  const togglePromoPlay = () => {
-    const video = promoVideoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      void video.play();
-    } else {
-      video.pause();
-    }
-  };
-
-  const restartPromoVideo = () => {
-    const video = promoVideoRef.current;
-    if (!video) return;
-    video.currentTime = 0;
-    video.muted = false;
-    setIsPromoMuted(false);
-    setHasActivatedSound(true);
-    void video.play();
-  };
 
   const scrollToContact = (subject?: string) => {
     if (subject) {
@@ -278,6 +235,99 @@ export function LandingPage() {
       highlight: isEn ? 'Ready to send to client' : 'Document prêt à transmettre au client',
     },
   };
+
+  const stepThreePacks: Record<
+    DeliveryPackId,
+    {
+      tabLabel: string;
+      division: string;
+      title: string;
+      fileBase: string;
+      sla: string;
+      pdfSpecs: string;
+      docxSpecs: string;
+      items: string[];
+      subject: string;
+    }
+  > = {
+    cv: {
+      tabLabel: isEn ? 'ATS Resume' : 'CV & Lettre',
+      division: 'Wemantche CV',
+      title: isEn ? 'Executive Career Pack' : 'Dossier Carrière & ATS',
+      fileBase: 'wemantche-dossier-cv',
+      sla: '24h–48h',
+      pdfSpecs: isEn
+        ? 'Print-ready vector layout · 2 pages · ATS readable'
+        : 'Mise en page vectorielle · 2 pages · Compatible ATS',
+      docxSpecs: isEn
+        ? 'Editable Microsoft Word styles · Embedded typography'
+        : 'Styles Word modifiables · Polices et marges calibrées',
+      items: isEn
+        ? [
+            'ATS-compatible hierarchy with quantified career impact',
+            'Matching cover letter tailored to your target employer',
+            'Two rounds of direct revisions included via WhatsApp',
+          ]
+        : [
+            'Hiérarchie compatible ATS et réalisations chiffrées',
+            'Lettre de motivation ciblée alignée sur votre poste',
+            'Deux retouches directes incluses sous 24h sur WhatsApp',
+          ],
+      subject: 'Wemantche CV',
+    },
+    devis: {
+      tabLabel: isEn ? 'Proforma Quote' : 'Devis Proforma',
+      division: 'Wemantche Devis',
+      title: isEn ? 'Client Proposal & Proforma' : 'Proposition & Proforma B2B',
+      fileBase: 'wemantche-devis-proforma',
+      sla: '24h',
+      pdfSpecs: isEn
+        ? 'Client-ready signature sheet · FCFA / EUR totals'
+        : 'Document prêt à signer · Totaux FCFA / EUR vérifiés',
+      docxSpecs: isEn
+        ? 'Reusable editable template for future client bids'
+        : 'Modèle réutilisable avec tableaux et mentions intégrées',
+      items: isEn
+        ? [
+            'Clear line-item scope, deliverables, and milestone schedule',
+            'Transparent payment terms and legal validity notices',
+            'Clean brand header calibrated for SMEs and institutions',
+          ]
+        : [
+            'Postes détaillés, livrables et calendrier d’exécution',
+            'Conditions de règlement et mentions commerciales claires',
+            'En-tête professionnel structuré pour PME et institutions',
+          ],
+      subject: 'Wemantche Devis',
+    },
+    redaction: {
+      tabLabel: isEn ? 'Editorial Copy' : 'Rédaction Web',
+      division: 'Wemantche Rédaction',
+      title: isEn ? 'Publication & Copy Pack' : 'Pack Contenu & Courrier',
+      fileBase: 'wemantche-redaction-pro',
+      sla: '24h–48h',
+      pdfSpecs: isEn
+        ? 'Clean editorial layout · Verified facts & structure'
+        : 'Mise en page éditoriale · Structure et relecture double',
+      docxSpecs: isEn
+        ? 'Ready for WordPress, LinkedIn, or institutional press'
+        : 'Prêt à copier-coller pour site web, presse ou courrier',
+      items: isEn
+        ? [
+            'SEO-structured headings, metadata, and conversion copy',
+            'Double proofreading for French & English clarity',
+            'Direct ordering and follow-up via redaction.wemantche.com',
+          ]
+        : [
+            'Titres optimisés SEO, accroches et appels à l’action clairs',
+            'Double relecture orthotypographique en français ou anglais',
+            'Suivi fluide en ligne ou via redaction.wemantche.com',
+          ],
+      subject: 'Wemantche Rédaction',
+    },
+  };
+
+  const activePackData = stepThreePacks[activePack];
 
   const capabilities = [
     {
@@ -910,71 +960,96 @@ export function LandingPage() {
               </div>
 
               <div className="lg:col-span-7">
-                <div className="rounded-2xl bg-white border border-[#DCE4FE] overflow-hidden shadow-sm relative">
-                  <video
-                    ref={promoVideoRef}
-                    src="/assets/wemantche-motion-promo.mp4"
-                    poster="/assets/wemantche-motion-poster.jpg"
-                    autoPlay
-                    loop
-                    muted={isPromoMuted}
-                    playsInline
-                    preload="metadata"
-                    onPlay={() => setIsPromoPlaying(true)}
-                    onPause={() => setIsPromoPlaying(false)}
-                    onClick={togglePromoPlay}
-                    className="w-full aspect-video object-cover block bg-[#F7F9FE] cursor-pointer"
-                  />
+                <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-[#DCE4FE] space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-1 p-1 bg-[#EEF2FF] rounded-lg">
+                      {(['cv', 'devis', 'redaction'] as const).map((packId) => {
+                        const active = activePack === packId;
+                        return (
+                          <button
+                            key={packId}
+                            type="button"
+                            onClick={() => setActivePack(packId)}
+                            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
+                              active
+                                ? 'bg-white text-[#050A38] shadow-xs'
+                                : 'text-[#4B5675] hover:text-[#050A38]'
+                            }`}
+                          >
+                            {stepThreePacks[packId].tabLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
 
-                  <div className="absolute bottom-3 right-3 z-20 flex items-center gap-2">
-                    {hasActivatedSound && (
-                      <button
-                        type="button"
-                        onClick={restartPromoVideo}
-                        aria-label={isEn ? 'Restart video' : 'Recommencer la vidéo'}
-                        className="h-9 w-9 rounded-full bg-[#050A38]/85 hover:bg-[#050A38] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
-                      >
-                        <RotateCcw className="w-4 h-4" />
-                      </button>
-                    )}
+                    <div className="flex items-center gap-1 p-1 bg-[#F4F7FC] rounded-lg">
+                      {(['pdf', 'docx'] as const).map((fmt) => {
+                        const active = activeFormat === fmt;
+                        return (
+                          <button
+                            key={fmt}
+                            type="button"
+                            onClick={() => setActiveFormat(fmt)}
+                            className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                              active
+                                ? 'bg-[#050A38] text-white'
+                                : 'text-[#4B5675] hover:text-[#050A38]'
+                            }`}
+                          >
+                            {fmt === 'pdf' ? 'PDF HD' : 'Word (.docx)'}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
+                  <div key={`${activePack}-${activeFormat}`} className="pt-4 border-t border-[#DCE4FE] space-y-4 wm-fade-up">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-[#EFF6FE] flex items-center justify-center shrink-0">
+                          <svg width="24" height="18" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                            <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#0B56A4" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#050A38" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </div>
+                        <div>
+                          <div className="text-sm font-bold text-[#050A38]">{activePackData.title}</div>
+                          <div className="mt-0.5 text-xs text-[#4B5675] flex flex-wrap items-center gap-1.5">
+                            <span className="font-mono text-[#0B56A4]">
+                              {activePackData.fileBase}.{activeFormat}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span>{activeFormat === 'pdf' ? activePackData.pdfSpecs : activePackData.docxSpecs}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="text-xs font-semibold text-[#4F46E5] tabular-nums whitespace-nowrap shrink-0">
+                        {activePackData.division} · {activePackData.sla}
+                      </div>
+                    </div>
+
+                    <ul className="space-y-2.5 pt-1">
+                      {activePackData.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#050A38]">
+                          <Check className="w-4 h-4 text-[#0B56A4] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#DCE4FE] flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs text-[#4B5675]">
+                      {isEn ? 'PDF + editable Word included' : 'Fichiers PDF + Word éditable inclus'}
+                    </span>
                     <button
                       type="button"
-                      onClick={togglePromoPlay}
-                      aria-label={
-                        isPromoPlaying
-                          ? isEn
-                            ? 'Pause video'
-                            : 'Mettre en pause'
-                          : isEn
-                            ? 'Play video'
-                            : 'Lire la vidéo'
-                      }
-                      className="h-9 w-9 rounded-full bg-[#050A38]/85 hover:bg-[#050A38] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                      onClick={() => scrollToContact(activePackData.subject)}
+                      className="h-9 px-4 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] active:scale-[0.98] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     >
-                      {isPromoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={togglePromoSound}
-                      className={`h-9 px-3.5 rounded-full text-xs font-semibold inline-flex items-center gap-2 shadow-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                        isPromoMuted
-                          ? 'bg-[#0B56A4] hover:bg-[#094788] text-white'
-                          : 'bg-[#050A38]/85 hover:bg-[#050A38] text-white'
-                      }`}
-                    >
-                      {isPromoMuted ? (
-                        <>
-                          <VolumeX className="w-3.5 h-3.5" />
-                          <span>{isEn ? 'Enable sound' : 'Activer le son'}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="w-3.5 h-3.5 text-emerald-300" />
-                          <span>{isEn ? 'Sound on' : 'Son activé'}</span>
-                        </>
-                      )}
+                      <span>{isEn ? 'Order this deliverable' : 'Commander ce livrable'}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
