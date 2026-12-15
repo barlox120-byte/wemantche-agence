@@ -44,18 +44,6 @@ interface AgencyPole {
   accentColor: string;
 }
 
-interface AgencyOffer {
-  id: string;
-  nameFr: string;
-  nameEn: string;
-  price: number;
-  currency: string;
-  featuresFr: string[];
-  featuresEn: string[];
-  featured?: boolean;
-  href?: string;
-}
-
 type ToneId = 'formal' | 'persuasive' | 'executive' | 'commercial';
 type StepTwoMode = 'ats' | 'tone' | 'structure';
 
@@ -110,88 +98,9 @@ const AGENCY_POLES: AgencyPole[] = [
   },
 ];
 
-const AGENCY_OFFERS: AgencyOffer[] = [
-  {
-    id: 'offre-cv-express',
-    nameFr: 'Formule CV Express',
-    nameEn: 'Express Resume Pack',
-    price: 10000,
-    currency: 'XOF',
-    featuresFr: [
-      'CV moderne optimisé ATS',
-      'Mise en page PDF haute définition & Word',
-      'Livraison rapide sous 48h ouvrées',
-    ],
-    featuresEn: [
-      'Modern ATS-optimized resume',
-      'High-definition PDF & editable Word',
-      'Fast 48h business delivery',
-    ],
-  },
-  {
-    id: 'offre-carriere-complet',
-    nameFr: 'Pack Carrière Complet',
-    nameEn: 'Complete Career Pack',
-    price: 18000,
-    currency: 'XOF',
-    featured: true,
-    featuresFr: [
-      'CV sur mesure + Lettre de motivation ciblée',
-      'Optimisation stratégique du profil LinkedIn',
-      '2 séries de retouches incluses',
-    ],
-    featuresEn: [
-      'Custom resume + Targeted cover letter',
-      'Strategic LinkedIn profile optimization',
-      '2 revision rounds included',
-    ],
-  },
-  {
-    id: 'offre-redaction-web',
-    nameFr: 'Pack Rédaction Pro',
-    nameEn: 'Pro Copywriting Pack',
-    price: 25000,
-    currency: 'XOF',
-    href: REDACTION_PLATFORM_URL,
-    featuresFr: [
-      '3 contenus web ou articles structurés',
-      'Relecture approfondie & ton adapté',
-      'Commande directe sur la plateforme',
-    ],
-    featuresEn: [
-      '3 structured articles or web pages',
-      'Senior proofreading & tone alignment',
-      'Direct order via the platform',
-    ],
-  },
-  {
-    id: 'offre-business-devis',
-    nameFr: 'Pack Business & Devis',
-    nameEn: 'Business & Quotes Pack',
-    price: 35000,
-    currency: 'XOF',
-    featuresFr: [
-      'Modèles de devis & proformas sur mesure',
-      'Rédaction d’offre commerciale complète',
-      'Accompagnement prioritaire agence',
-    ],
-    featuresEn: [
-      'Custom quote & proforma templates',
-      'Complete commercial proposal copy',
-      'Priority agency support',
-    ],
-  },
-];
-
-function formatCurrency(amount: number, currency: string, locale: string): string {
-  const formatted = new Intl.NumberFormat(locale).format(amount);
-  return currency.toUpperCase() === 'XOF' ? `${formatted} FCFA` : `${formatted} ${currency}`;
-}
-
 export function LandingPage() {
   const { t, locale, setLocale } = useI18n();
   const isEn = locale === 'en';
-  const numLocale = isEn ? 'en-US' : 'fr-FR';
 
   const [openFaq, setOpenFaq] = useState<number | null>(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -221,6 +130,31 @@ export function LandingPage() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!nodes.length) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      nodes.forEach((node) => node.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
   }, []);
 
   const togglePromoSound = () => {
@@ -454,9 +388,6 @@ export function LandingPage() {
             <a href="#methode" className="hover:text-[#1D0B3A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.method}
             </a>
-            <a href="#formules" className="hover:text-[#1D0B3A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
-              {t.nav.offers}
-            </a>
             <a href="#faq" className="hover:text-[#1D0B3A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.faq}
             </a>
@@ -467,7 +398,7 @@ export function LandingPage() {
             <button
               type="button"
               onClick={() => scrollToContact()}
-              className="hidden md:inline-flex h-10 px-5 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] text-white text-xs font-semibold items-center justify-center transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex h-10 px-5 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs font-semibold items-center justify-center transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               {t.nav.discoverServices}
             </button>
@@ -485,7 +416,7 @@ export function LandingPage() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-b border-[#EFEAF6] px-4 py-4 space-y-3 text-sm">
+          <div className="md:hidden bg-white border-b border-[#EFEAF6] px-4 py-4 space-y-3 text-sm wm-fade-up">
             <nav className="flex flex-col gap-2 font-medium text-[#1D0B3A]">
               <a href="#agence" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
                 {t.nav.agency}
@@ -495,9 +426,6 @@ export function LandingPage() {
               </a>
               <a href="#methode" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
                 {t.nav.method}
-              </a>
-              <a href="#formules" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
-                {t.nav.offers}
               </a>
               <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
                 {t.nav.faq}
@@ -530,7 +458,7 @@ export function LandingPage() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] sm:w-[700px] sm:h-[700px] rounded-full border border-dashed border-[#E6DAF7]"
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] sm:w-[700px] sm:h-[700px] rounded-full border border-dashed border-[#E6DAF7] wm-spin-slow"
           />
 
           {/* Subtle Minimal Editorial Vector Doodles around Perimeter (Desktop) */}
@@ -546,7 +474,7 @@ export function LandingPage() {
           <svg
             aria-hidden="true"
             viewBox="0 0 40 40"
-            className="hidden lg:block pointer-events-none absolute top-28 right-[15%] w-8 h-8 wm-float-slow"
+            className="hidden lg:block pointer-events-none absolute top-28 right-[15%] w-8 h-8 wm-float-reverse"
             fill="none"
           >
             <path d="M29 7L33 11L15 29L8 31L10 24L29 7Z" stroke="#1D0B3A" strokeWidth="1.8" strokeLinejoin="round" />
@@ -555,16 +483,16 @@ export function LandingPage() {
           <svg
             aria-hidden="true"
             viewBox="0 0 36 36"
-            className="hidden lg:block pointer-events-none absolute bottom-16 left-[19%] w-7 h-7"
+            className="hidden lg:block pointer-events-none absolute bottom-16 left-[19%] w-7 h-7 wm-float-slow"
             fill="none"
           >
             <rect x="7" y="5" width="22" height="26" rx="3" stroke="#1D0B3A" strokeWidth="1.7" />
             <path d="M12 13H24M12 19H21M12 24H17" stroke="#9D62EE" strokeWidth="1.7" strokeLinecap="round" />
           </svg>
 
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center wm-fade-up">
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <h1
-              className="font-display font-bold tracking-tight text-[#1D0B3A] leading-[1.06]"
+              className="font-display font-bold tracking-tight text-[#1D0B3A] leading-[1.06] wm-fade-up"
               style={{ fontSize: 'clamp(2.45rem, 5.2vw, 4.1rem)', textWrap: 'balance' }}
             >
               {isEn ? (
@@ -582,15 +510,15 @@ export function LandingPage() {
               )}
             </h1>
 
-            <p className="mt-6 text-sm sm:text-base text-[#5D5370] leading-relaxed max-w-xl mx-auto">
+            <p className="mt-6 text-sm sm:text-base text-[#5D5370] leading-relaxed max-w-xl mx-auto wm-fade-up-delay">
               {t.hero.subtitle}
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 wm-fade-up-delay-2">
               <button
                 type="button"
                 onClick={() => scrollToContact()}
-                className="h-12 px-8 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] text-white text-sm font-semibold inline-flex items-center justify-center transition-colors shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-12 px-8 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-sm font-semibold inline-flex items-center justify-center transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.hero.primaryCta}
               </button>
@@ -598,14 +526,14 @@ export function LandingPage() {
                 href={REDACTION_PLATFORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-[#1D0B3A] hover:text-[#8146DC] inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="group text-sm font-semibold text-[#1D0B3A] hover:text-[#8146DC] inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Wemantche Rédaction</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[#5D5370]">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[#5D5370] wm-fade-up-delay-2">
               <a
                 href={REDACTION_PLATFORM_URL}
                 target="_blank"
@@ -626,7 +554,7 @@ export function LandingPage() {
 
         {/* SECTION 2: Asymmetric Split Header + 6-Capability Minimal Grid */}
         <section id="agence" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#F2ECF8]">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
+          <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
               <h2
                 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#1D0B3A] leading-[1.12]"
@@ -648,7 +576,7 @@ export function LandingPage() {
               <div className="mt-6">
                 <a
                   href="#services"
-                  className="h-11 px-7 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-colors whitespace-nowrap shrink-0"
+                  className="h-11 px-7 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-all whitespace-nowrap shrink-0"
                 >
                   {isEn ? 'Explore 3 divisions' : 'Découvrir nos 3 pôles'}
                 </a>
@@ -664,19 +592,26 @@ export function LandingPage() {
                   <path d="M44 64H112" stroke="#9D62EE" strokeWidth="3" strokeLinecap="round" />
                   <path d="M44 80H98" stroke="#D9C7F5" strokeWidth="3" strokeLinecap="round" />
                   <path d="M44 96H86" stroke="#D9C7F5" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M188 18L202 32L144 90L124 96L130 76L188 18Z" fill="#9D62EE" stroke="#1D0B3A" strokeWidth="2" strokeLinejoin="round" />
-                  <path d="M174 32L188 46" stroke="#1D0B3A" strokeWidth="2" />
+                  <g className="wm-pen-write">
+                    <path d="M188 18L202 32L144 90L124 96L130 76L188 18Z" fill="#9D62EE" stroke="#1D0B3A" strokeWidth="2" strokeLinejoin="round" />
+                    <path d="M174 32L188 46" stroke="#1D0B3A" strokeWidth="2" />
+                  </g>
                 </svg>
               </div>
             </div>
           </div>
 
           <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
-            {capabilities.map((cap) => {
+            {capabilities.map((cap, index) => {
               const Icon = cap.icon;
               return (
-                <div key={cap.title} className="space-y-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#FAF2FF] text-[#1D0B3A] flex items-center justify-center">
+                <div
+                  key={cap.title}
+                  data-reveal
+                  style={{ transitionDelay: `${index * 65}ms` }}
+                  className="wm-reveal group space-y-2.5 rounded-2xl p-3 -m-3 hover:bg-[#FAF6FF] transition-colors duration-200"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#FAF2FF] text-[#1D0B3A] flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
                     <Icon className="w-4 h-4" />
                   </div>
                   <h3 className="font-display text-base font-bold text-[#1D0B3A]">
@@ -693,20 +628,22 @@ export function LandingPage() {
 
         {/* SECTION 3: Spotlight 1 — Wemantche Rédaction (Portrait Left + Copy Right) */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 relative flex justify-center">
-              <div className="relative w-full max-w-md rounded-[28px] bg-white p-4">
+              <div className="group relative w-full max-w-md rounded-[28px] bg-white p-4">
                 {!writerImgFailed ? (
-                  <img
-                    src={editorialWriterPortrait}
-                    alt={isEn ? 'Wemantche Rédaction copywriting specialist' : 'Rédactrice professionnelle Wemantche Rédaction'}
-                    width={720}
-                    height={720}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={() => setWriterImgFailed(true)}
-                    className="w-full aspect-square object-cover rounded-[24px]"
-                  />
+                  <div className="overflow-hidden rounded-[24px]">
+                    <img
+                      src={editorialWriterPortrait}
+                      alt={isEn ? 'Wemantche Rédaction copywriting specialist' : 'Rédactrice professionnelle Wemantche Rédaction'}
+                      width={720}
+                      height={720}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => setWriterImgFailed(true)}
+                      className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
                 ) : (
                   <div className="w-full aspect-square rounded-[24px] bg-[#FAF2FF] flex flex-col items-center justify-center gap-3 text-[#1D0B3A]">
                     <FileText className="w-10 h-10 text-[#9D62EE]" />
@@ -715,7 +652,7 @@ export function LandingPage() {
                 )}
 
                 {/* Crisp Lavender Document Snippet matching Reference */}
-                <div className="sm:absolute sm:bottom-6 sm:left-0 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#9D62EE] text-white p-4 shadow-lg shadow-[#9D62EE]/25">
+                <div className="sm:absolute sm:bottom-6 sm:left-0 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#9D62EE] text-white p-4 shadow-lg shadow-[#9D62EE]/25 wm-float-card">
                   <div className="text-xs font-semibold leading-snug">
                     {isEn ? 'Web copy, articles & formal letters' : 'Rédaction web, articles & courriers pro'}
                   </div>
@@ -751,10 +688,10 @@ export function LandingPage() {
                   href={REDACTION_PLATFORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-11 px-7 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                  className="group h-11 px-7 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
                 >
                   <span>{isEn ? 'Open Wemantche Rédaction' : 'Accéder à la plateforme'}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
               </div>
             </div>
@@ -763,7 +700,7 @@ export function LandingPage() {
 
         {/* SECTION 4: Spotlight 2 — Wemantche CV & Devis (Copy Left + Portrait & Toolbar Right) */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
               <h2
                 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A] leading-[1.12]"
@@ -788,27 +725,29 @@ export function LandingPage() {
                 <button
                   type="button"
                   onClick={() => scrollToContact('Wemantche CV / Devis')}
-                  className="h-11 px-7 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="group h-11 px-7 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{isEn ? 'Request a resume or quote' : 'Commander un CV ou devis'}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </button>
               </div>
             </div>
 
             <div className="lg:col-span-6 relative flex justify-center order-1 lg:order-2">
-              <div className="relative w-full max-w-md rounded-[28px] bg-white p-4">
+              <div className="group relative w-full max-w-md rounded-[28px] bg-white p-4">
                 {!careerImgFailed ? (
-                  <img
-                    src={editorialCareerSpecialist}
-                    alt={isEn ? 'Wemantche CV and quotes specialist' : 'Spécialiste CV ATS et devis WEMANTCHE'}
-                    width={720}
-                    height={720}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={() => setCareerImgFailed(true)}
-                    className="w-full aspect-square object-cover rounded-[24px]"
-                  />
+                  <div className="overflow-hidden rounded-[24px]">
+                    <img
+                      src={editorialCareerSpecialist}
+                      alt={isEn ? 'Wemantche CV and quotes specialist' : 'Spécialiste CV ATS et devis WEMANTCHE'}
+                      width={720}
+                      height={720}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => setCareerImgFailed(true)}
+                      className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
                 ) : (
                   <div className="w-full aspect-square rounded-[24px] bg-[#EFF6FE] flex flex-col items-center justify-center gap-3 text-[#1D0B3A]">
                     <Briefcase className="w-10 h-10 text-[#3B76E1]" />
@@ -817,7 +756,7 @@ export function LandingPage() {
                 )}
 
                 {/* Sleek Document Formatting Card */}
-                <div className="sm:absolute sm:bottom-5 sm:right-0 mt-4 sm:mt-0 w-full sm:w-64 rounded-2xl bg-[#9D62EE] text-white p-4 shadow-lg shadow-[#9D62EE]/25 space-y-2">
+                <div className="sm:absolute sm:bottom-5 sm:right-0 mt-4 sm:mt-0 w-full sm:w-64 rounded-2xl bg-[#9D62EE] text-white p-4 shadow-lg shadow-[#9D62EE]/25 space-y-2 wm-float-card">
                   <div className="text-xs font-semibold">
                     {isEn ? 'ATS & Proforma Ready' : 'Structure ATS & Devis'}
                   </div>
@@ -836,7 +775,7 @@ export function LandingPage() {
 
         {/* SECTION 5: Interactive 3-Step Pastel Stacked Showcase */}
         <section id="methode" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
-          <div className="text-center max-w-2xl mx-auto">
+          <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
             <h2
               className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A]"
               style={{ textWrap: 'balance' }}
@@ -858,7 +797,7 @@ export function LandingPage() {
 
           <div className="mt-12 space-y-6">
             {/* Step 1 — Soft Lavender (#FAF2FF) with Interactive Tone Selector */}
-            <div className="rounded-[28px] bg-[#FAF2FF] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center">
+            <div data-reveal className="wm-reveal rounded-[28px] bg-[#FAF2FF] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
               <div className="lg:col-span-5 space-y-3">
                 <div className="font-display text-4xl font-bold text-[#9D62EE] tabular-nums">1.</div>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1D0B3A] leading-tight">
@@ -874,7 +813,7 @@ export function LandingPage() {
                   <div className="text-xs font-semibold text-[#5D5370]">
                     {isEn ? 'Select a target tone to preview:' : 'Choisissez un registre pour prévisualiser :'}
                   </div>
-                  <p className="text-xs sm:text-sm text-[#1D0B3A] leading-relaxed min-h-[3.25rem]">
+                  <p key={activeTone} className="text-xs sm:text-sm text-[#1D0B3A] leading-relaxed min-h-[3.25rem] wm-fade-up">
                     {isEn ? activeToneData.sampleEn : activeToneData.sampleFr}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -885,9 +824,9 @@ export function LandingPage() {
                           key={tone.id}
                           type="button"
                           onClick={() => setActiveTone(tone.id)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                             active
-                              ? 'bg-[#9D62EE] text-white'
+                              ? 'bg-[#9D62EE] text-white shadow-xs'
                               : 'bg-[#FAF2FF] text-[#1D0B3A] hover:bg-[#EFE2FC]'
                           }`}
                         >
@@ -901,7 +840,7 @@ export function LandingPage() {
             </div>
 
             {/* Step 2 — Soft Peach (#FDF4EE) with Interactive Deliverable Preview */}
-            <div className="rounded-[28px] bg-[#FDF4EE] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center">
+            <div data-reveal className="wm-reveal rounded-[28px] bg-[#FDF4EE] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
               <div className="lg:col-span-5 space-y-3">
                 <div className="font-display text-4xl font-bold text-[#E48964] tabular-nums">2.</div>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1D0B3A] leading-tight">
@@ -926,7 +865,7 @@ export function LandingPage() {
                         key={tab.id}
                         type="button"
                         onClick={() => setStepTwoMode(tab.id)}
-                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                           stepTwoMode === tab.id
                             ? 'bg-white text-[#1D0B3A] shadow-xs'
                             : 'text-[#5D5370] hover:text-[#1D0B3A]'
@@ -937,7 +876,7 @@ export function LandingPage() {
                     ))}
                   </div>
 
-                  <div>
+                  <div key={stepTwoMode} className="wm-fade-up">
                     <div className="text-sm font-bold text-[#1D0B3A]">
                       {stepTwoSnippets[stepTwoMode].title}
                     </div>
@@ -955,7 +894,7 @@ export function LandingPage() {
             </div>
 
             {/* Step 3 — Soft Sky Blue (#EFF6FE) with Motion Presentation Video */}
-            <div className="rounded-[28px] bg-[#EFF6FE] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center">
+            <div data-reveal className="wm-reveal rounded-[28px] bg-[#EFF6FE] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
               <div className="lg:col-span-5 space-y-3">
                 <div className="font-display text-4xl font-bold text-[#4B8BF5] tabular-nums">3.</div>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1D0B3A] leading-tight">
@@ -1042,7 +981,7 @@ export function LandingPage() {
 
         {/* SECTION 6: 3 Pastel Agency Divisions Showcase (Wemantche Rédaction, CV, Devis) */}
         <section id="services" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#F2ECF8]">
-          <div className="text-center max-w-2xl mx-auto">
+          <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
             <h2
               className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A]"
               style={{ textWrap: 'balance' }}
@@ -1063,17 +1002,19 @@ export function LandingPage() {
           </div>
 
           <div className="mt-12 grid md:grid-cols-3 gap-6">
-            {AGENCY_POLES.map((pole) => {
+            {AGENCY_POLES.map((pole, index) => {
               const description = isEn ? pole.descriptionEn : pole.descriptionFr;
               const category = isEn ? pole.categoryEn : pole.categoryFr;
               const statusText = t.servicesSection.statusLabels[pole.status];
               return (
                 <article
                   key={pole.id}
-                  className={`${pole.pastelBg} rounded-[24px] p-7 flex flex-col justify-between text-center`}
+                  data-reveal
+                  style={{ transitionDelay: `${index * 90}ms` }}
+                  className={`wm-reveal group ${pole.pastelBg} rounded-[24px] p-7 flex flex-col justify-between text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#9D62EE]/10`}
                 >
                   <div className="space-y-4">
-                    <div className="w-12 h-12 rounded-2xl bg-white mx-auto flex items-center justify-center shadow-xs">
+                    <div className="w-12 h-12 rounded-2xl bg-white mx-auto flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
                       {pole.id === 'redaction' && <FileText className={`w-5 h-5 ${pole.accentColor}`} />}
                       {pole.id === 'cv' && <Briefcase className={`w-5 h-5 ${pole.accentColor}`} />}
                       {pole.id === 'devis' && <Receipt className={`w-5 h-5 ${pole.accentColor}`} />}
@@ -1103,13 +1044,13 @@ export function LandingPage() {
                         className="w-full h-11 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                       >
                         <span>{isEn ? 'Open platform' : 'Accéder à la plateforme'}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     ) : (
                       <button
                         type="button"
                         onClick={() => scrollToContact(pole.name)}
-                        className="w-full h-11 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] text-white text-xs font-semibold inline-flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
+                        className="w-full h-11 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] active:scale-[0.98] text-white text-xs font-semibold inline-flex items-center justify-center transition-all cursor-pointer whitespace-nowrap"
                       >
                         {t.servicesSection.orderAction}
                       </button>
@@ -1121,99 +1062,32 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 7: Transparent FCFA Packages + Regional Client Proof */}
-        <section id="formules" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#F2ECF8]">
-          <div className="text-center max-w-2xl mx-auto">
+        {/* SECTION 7: Regional Client Proof Strip (Cotonou, Dakar, Abidjan) */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 border-t border-[#F2ECF8]">
+          <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
             <h2
               className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A]"
               style={{ textWrap: 'balance' }}
             >
               {isEn ? (
                 <>
-                  Transparent <span className="text-[#9D62EE]">Pricing</span> in FCFA
+                  Trusted across <span className="text-[#9D62EE]">West Africa &amp; beyond</span>
                 </>
               ) : (
                 <>
-                  Formules claires &amp; <span className="text-[#9D62EE]">tarifs transparents</span>
+                  Adopté par les professionnels <span className="text-[#9D62EE]">de la région</span>
                 </>
               )}
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#5D5370]">
-              {t.offersSection.subtitle}
-            </p>
-            <p className="mt-1.5 text-xs text-[#7D7391]">
-              {t.offersSection.note}
-            </p>
           </div>
 
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {AGENCY_OFFERS.map((offer) => {
-              const offerName = isEn ? offer.nameEn : offer.nameFr;
-              const features = isEn ? offer.featuresEn : offer.featuresFr;
-              return (
-                <article
-                  key={offer.id}
-                  className={`p-6 rounded-[24px] flex flex-col justify-between ${
-                    offer.featured
-                      ? 'bg-[#FAF2FF] border-2 border-[#9D62EE]'
-                      : 'bg-white border border-[#EBE3F5]'
-                  }`}
-                >
-                  <div>
-                    <h3 className="text-sm font-bold text-[#1D0B3A]">
-                      {offerName}
-                    </h3>
-                    <div className="mt-3 font-display text-2xl font-bold text-[#1D0B3A] tabular-nums">
-                      {formatCurrency(offer.price, offer.currency, numLocale)}
-                    </div>
-                    <ul className="mt-5 space-y-2.5 text-xs text-[#5D5370]">
-                      {features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#9D62EE] shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {offer.href ? (
-                    <a
-                      href={offer.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`mt-6 w-full h-10 px-4 rounded-full text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                        offer.featured
-                          ? 'bg-[#1D0B3A] hover:bg-[#31155F] text-white'
-                          : 'bg-[#FAF2FF] hover:bg-[#EFE2FC] text-[#1D0B3A]'
-                      }`}
-                    >
-                      <span>{t.offersSection.selectButton}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => scrollToContact(offerName)}
-                      className={`mt-6 w-full h-10 px-4 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                        offer.featured
-                          ? 'bg-[#1D0B3A] hover:bg-[#31155F] text-white'
-                          : 'bg-[#FAF2FF] hover:bg-[#EFE2FC] text-[#1D0B3A]'
-                      }`}
-                    >
-                      {t.offersSection.selectButton}
-                    </button>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Grounded Regional Client Proof Strip (Cotonou, Dakar, Abidjan) */}
-          <div className="mt-16 grid md:grid-cols-3 gap-6">
-            {regionalProof.map((item) => (
+          <div className="mt-10 grid md:grid-cols-3 gap-6">
+            {regionalProof.map((item, index) => (
               <div
                 key={item.name}
-                className="p-6 rounded-[20px] bg-white border border-[#EBE3F5] space-y-3"
+                data-reveal
+                style={{ transitionDelay: `${index * 80}ms` }}
+                className="wm-reveal p-6 rounded-[20px] bg-white border border-[#EBE3F5] space-y-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#D3BCF7] hover:shadow-md hover:shadow-[#9D62EE]/10"
               >
                 <div className="flex items-center justify-between text-xs text-[#5D5370]">
                   <span className="font-bold text-[#1D0B3A]">{item.name}</span>
@@ -1230,7 +1104,7 @@ export function LandingPage() {
 
         {/* SECTION 8: Minimalist + / - Hairline FAQ Accordion */}
         <section id="faq" className="scroll-mt-24 max-w-3xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
-          <div className="text-center mb-10">
+          <div data-reveal className="wm-reveal text-center mb-10">
             <h2
               className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A]"
               style={{ textWrap: 'balance' }}
@@ -1250,7 +1124,7 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="divide-y divide-[#EAE2F3] border-y border-[#EAE2F3]">
+          <div data-reveal className="wm-reveal divide-y divide-[#EAE2F3] border-y border-[#EAE2F3]">
             {t.faqSection.items.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -1259,17 +1133,17 @@ export function LandingPage() {
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="w-full py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
+                    className="w-full py-5 text-left flex items-center justify-between gap-4 cursor-pointer group"
                   >
-                    <span className="font-display text-sm sm:text-base font-semibold text-[#1D0B3A]">
+                    <span className="font-display text-sm sm:text-base font-semibold text-[#1D0B3A] group-hover:text-[#8146DC] transition-colors">
                       {item.question}
                     </span>
-                    <span className="text-[#1D0B3A] shrink-0">
+                    <span className="text-[#1D0B3A] shrink-0 transition-transform duration-200 group-hover:scale-110">
                       {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="pb-5 text-sm text-[#5D5370] leading-relaxed">
+                    <div className="pb-5 text-sm text-[#5D5370] leading-relaxed wm-fade-up">
                       {item.answer}
                     </div>
                   )}
@@ -1281,7 +1155,7 @@ export function LandingPage() {
 
         {/* SECTION 9: Signature Lavender Bottom CTA Card (matching Pwrite #B484F6 block) */}
         <section id="contact" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-8">
-          <div className="rounded-[28px] bg-[#B484F6] px-6 sm:px-14 py-14 sm:py-16 text-center">
+          <div data-reveal className="wm-reveal rounded-[28px] bg-[#B484F6] px-6 sm:px-14 py-14 sm:py-16 text-center">
             <h2
               className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A] max-w-xl mx-auto leading-[1.12]"
               style={{ textWrap: 'balance' }}
@@ -1376,50 +1250,50 @@ export function LandingPage() {
               href={t.footer.contactWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
+              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
             >
               <span className="inline-flex items-center gap-2">
                 <MessageCircle className="w-4 h-4 text-[#9D62EE]" />
                 <span>WhatsApp · {t.footer.contactWhatsapp}</span>
               </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391]" />
+              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
             </a>
 
             <a
               href={REDACTION_PLATFORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
+              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
             >
               <span className="inline-flex items-center gap-2">
                 <FileText className="w-4 h-4 text-[#9D62EE]" />
                 <span>Wemantche Rédaction</span>
               </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391]" />
+              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
             </a>
 
             <a
               href={t.footer.contactFacebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
+              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
             >
               <span className="inline-flex items-center gap-2">
                 <Globe className="w-4 h-4 text-[#9D62EE]" />
                 <span>{t.footer.contactFacebookLabel}</span>
               </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391]" />
+              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
             </a>
 
             <a
               href={`mailto:${t.footer.contactEmail}`}
-              className="py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
+              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
             >
               <span className="inline-flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#9D62EE]" />
                 <span>{t.footer.contactEmail}</span>
               </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391]" />
+              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
             </a>
 
             <div className="py-2.5 border-b border-[#F2ECF8] flex items-center justify-between">
@@ -1431,14 +1305,14 @@ export function LandingPage() {
             </div>
 
             <a
-              href="#formules"
-              className="py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
+              href="#contact"
+              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
             >
               <span className="inline-flex items-center gap-2">
                 <Receipt className="w-4 h-4 text-[#9D62EE]" />
-                <span>{t.nav.offers}</span>
+                <span>{isEn ? 'Request a custom quote' : 'Demander un devis'}</span>
               </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391]" />
+              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
             </a>
           </div>
 
@@ -1483,13 +1357,13 @@ export function LandingPage() {
                   </a>
                 </li>
                 <li>
-                  <a href="#methode" className="hover:text-[#1D0B3A] transition-colors">
-                    {t.nav.method}
+                  <a href="#services" className="hover:text-[#1D0B3A] transition-colors">
+                    {t.nav.services}
                   </a>
                 </li>
                 <li>
-                  <a href="#formules" className="hover:text-[#1D0B3A] transition-colors">
-                    {t.nav.offers}
+                  <a href="#methode" className="hover:text-[#1D0B3A] transition-colors">
+                    {t.nav.method}
                   </a>
                 </li>
                 <li>

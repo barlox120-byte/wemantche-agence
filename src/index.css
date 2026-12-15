@@ -31,7 +31,7 @@
 @keyframes wmFadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -41,6 +41,24 @@
 
 @keyframes wmFloatSlow {
   0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(3deg);
+  }
+}
+
+@keyframes wmFloatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-3deg);
+  }
+}
+
+@keyframes wmFloatCard {
+  0%, 100% {
     transform: translateY(0px);
   }
   50% {
@@ -48,29 +66,95 @@
   }
 }
 
+@keyframes wmSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wmCrescentSpin {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(18deg) scale(1.03);
+  }
+}
+
+@keyframes wmPenWrite {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  35% {
+    transform: translate(5px, 3px);
+  }
+  70% {
+    transform: translate(-3px, 5px);
+  }
+}
+
 .wm-fade-up {
-  animation: wmFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: wmFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .wm-fade-up-delay {
-  animation: wmFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+  animation: wmFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.wm-fade-up-delay-2 {
+  animation: wmFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
 
 .wm-float-slow {
-  animation: wmFloatSlow 5.5s ease-in-out infinite;
+  animation: wmFloatSlow 5.2s ease-in-out infinite;
+}
+
+.wm-float-reverse {
+  animation: wmFloatReverse 6s ease-in-out infinite;
+}
+
+.wm-float-card {
+  animation: wmFloatCard 4.6s ease-in-out infinite;
+}
+
+.wm-spin-slow {
+  animation: wmSpinSlow 42s linear infinite;
+}
+
+.wm-pen-write {
+  animation: wmPenWrite 3.8s ease-in-out infinite;
+}
+
+/* Scroll-triggered reveal */
+.wm-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.wm-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .wm-hero-crescent {
   background: conic-gradient(
     from 110deg at 50% 50%,
-    rgba(164, 108, 245, 0.22) 0deg,
-    rgba(199, 166, 250, 0.14) 110deg,
+    rgba(164, 108, 245, 0.24) 0deg,
+    rgba(199, 166, 250, 0.15) 110deg,
     rgba(255, 255, 255, 0) 215deg,
     rgba(164, 108, 245, 0.06) 310deg,
-    rgba(164, 108, 245, 0.22) 360deg
+    rgba(164, 108, 245, 0.24) 360deg
   );
   -webkit-mask-image: radial-gradient(circle, transparent 41%, #000 42%, #000 68%, transparent 69%);
   mask-image: radial-gradient(circle, transparent 41%, #000 42%, #000 68%, transparent 69%);
+  animation: wmCrescentSpin 10s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -79,5 +163,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .wm-reveal {
+    opacity: 1;
+    transform: none;
   }
 }
