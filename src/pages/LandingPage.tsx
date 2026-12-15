@@ -40,10 +40,8 @@ interface AgencyPole {
   barColor: string;
 }
 
-type ToneId = 'formal' | 'persuasive' | 'executive' | 'commercial';
-type StepTwoMode = 'ats' | 'tone' | 'structure';
-type DeliveryPackId = 'cv' | 'devis' | 'redaction';
-type DeliveryFormatId = 'pdf' | 'docx';
+type TransformationCaseId = 'cv' | 'devis' | 'redaction';
+type ComparisonMode = 'after' | 'before';
 
 const REDACTION_PLATFORM_URL = 'https://redaction.wemantche.com/';
 
@@ -111,13 +109,10 @@ export function LandingPage() {
   const [contactError, setContactError] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Interactive Step 1 state
-  const [activeTone, setActiveTone] = useState<ToneId>('persuasive');
-  // Interactive Step 2 state
-  const [stepTwoMode, setStepTwoMode] = useState<StepTwoMode>('ats');
-  // Interactive Step 3 deliverable preview state
-  const [activePack, setActivePack] = useState<DeliveryPackId>('cv');
-  const [activeFormat, setActiveFormat] = useState<DeliveryFormatId>('pdf');
+  // Interactive Before / After workbench state (Section #methode)
+  const [activeCase, setActiveCase] = useState<TransformationCaseId>('cv');
+  const [comparisonMode, setComparisonMode] = useState<ComparisonMode>('after');
+  const [activePillarIndex, setActivePillarIndex] = useState<number>(0);
 
   // Image fallback state (Zero-Broken-Image Policy)
   const [writerImgFailed, setWriterImgFailed] = useState(false);
@@ -179,155 +174,167 @@ export function LandingPage() {
     setContactEmail('');
   };
 
-  const toneOptions: { id: ToneId; labelFr: string; labelEn: string; sampleFr: string; sampleEn: string }[] = [
-    {
-      id: 'formal',
-      labelFr: 'Formel',
-      labelEn: 'Formal',
-      sampleFr: '« Madame, Monsieur, nous avons l’honneur de soumettre notre proposition détaillée pour la refonte de votre documentation institutionnelle… »',
-      sampleEn: '“Dear Director, we are pleased to submit our formal proposal covering the restructuring of your institutional documentation…”',
-    },
-    {
-      id: 'persuasive',
-      labelFr: 'Convaincant',
-      labelEn: 'Persuasive',
-      sampleFr: '« Piloter des projets digitaux à Cotonou et Abidjan avec +38 % de conversion commerciale grâce à une offre structurée et chiffrée… »',
-      sampleEn: '“Leading digital projects across Cotonou and Abidjan with +38% commercial conversion backed by structured, itemized proposals…”',
-    },
-    {
-      id: 'executive',
-      labelFr: 'Exécutif',
-      labelEn: 'Executive',
-      sampleFr: '« Direction Financière · 8 ans d’expérience en pilotage budgétaire UEMOA, audit interne et structuration de reporting… »',
-      sampleEn: '“Finance Leadership · 8 years managing WAEMU budgets, internal audit controls, and executive board reporting…”',
-    },
-    {
-      id: 'commercial',
-      labelFr: 'Commercial',
-      labelEn: 'Sales',
-      sampleFr: '« Devis Proforma N°2026-104 : Déploiement complet sous 48h, conditions de règlement claires et garantie de révision incluse. »',
-      sampleEn: '“Proforma Quote #2026-104: 48h turnkey delivery, transparent milestone billing, and included revision guarantee.”',
-    },
-  ];
-
-  const activeToneData = toneOptions.find((x) => x.id === activeTone) ?? toneOptions[1];
-
-  const stepTwoSnippets: Record<StepTwoMode, { title: string; body: string; highlight: string }> = {
-    ats: {
-      title: isEn ? 'ATS Keyword & Hierarchy Check' : 'Vérification ATS & Hiérarchie',
-      body: isEn
-        ? 'Structured single-column headings, quantified achievements, and sector keywords calibrated for automated screening in West Africa & Europe.'
-        : 'Titres structurés, réalisations chiffrées et mots-clés métiers calibrés pour passer les logiciels de tri ATS sans perte de lecture humaine.',
-      highlight: isEn ? 'ATS readability verified · PDF & Word ready' : 'Lisibilité ATS validée · Formats PDF & Word prêts',
-    },
-    tone: {
-      title: isEn ? 'Editorial & Tone Refinement' : 'Affinage rédactionnel & Ton',
-      body: isEn
-        ? 'Eliminated filler phrasing, tightened value propositions, and aligned vocabulary with senior decision-makers across Cotonou, Abidjan, and Dakar.'
-        : 'Suppression des formules vagues, renforcement des arguments clés et adaptation au registre des décideurs à Cotonou, Abidjan et Dakar.',
-      highlight: isEn ? 'Senior proofreading completed' : 'Relecture orthotypographique senior validée',
-    },
-    structure: {
-      title: isEn ? 'Commercial Quote Layout' : 'Structure Devis & Proforma',
-      body: isEn
-        ? 'Clear line-item breakdown in FCFA, explicit delivery timeline (24h–48h), payment terms, and signature block ready for immediate client approval.'
-        : 'Postes chiffrés en FCFA, délais explicites (24h–48h), modalités de règlement et bloc de validation prêts pour signature immédiate.',
-      highlight: isEn ? 'Ready to send to client' : 'Document prêt à transmettre au client',
-    },
-  };
-
-  const stepThreePacks: Record<
-    DeliveryPackId,
+  const transformationCases: Record<
+    TransformationCaseId,
     {
       tabLabel: string;
       division: string;
-      title: string;
-      fileBase: string;
-      sla: string;
-      pdfSpecs: string;
-      docxSpecs: string;
-      items: string[];
+      accentText: string;
+      accentBg: string;
       subject: string;
+      sla: string;
+      beforeTitle: string;
+      beforeExcerpt: string;
+      beforeIssues: string[];
+      afterTitle: string;
+      afterExcerpt: string;
+      afterGains: string[];
     }
   > = {
     cv: {
-      tabLabel: isEn ? 'ATS Resume' : 'CV & Lettre',
+      tabLabel: isEn ? 'ATS Resume' : 'CV & Lettre ATS',
       division: 'Wemantche CV',
-      title: isEn ? 'Executive Career Pack' : 'Dossier Carrière & ATS',
-      fileBase: 'wemantche-dossier-cv',
-      sla: '24h–48h',
-      pdfSpecs: isEn
-        ? 'Print-ready vector layout · 2 pages · ATS readable'
-        : 'Mise en page vectorielle · 2 pages · Compatible ATS',
-      docxSpecs: isEn
-        ? 'Editable Microsoft Word styles · Embedded typography'
-        : 'Styles Word modifiables · Polices et marges calibrées',
-      items: isEn
+      accentText: 'text-[#4F46E5]',
+      accentBg: 'bg-[#EEF2FF]',
+      subject: 'Wemantche CV',
+      sla: '24h–48h · PDF & Word',
+      beforeTitle: isEn ? 'Unstructured 4-page draft' : 'Brouillon client · 4 pages denses',
+      beforeExcerpt: isEn
+        ? '“Responsible for accounting tasks, entering invoices, helping with monthly reports and other administrative duties assigned by management.”'
+        : '« Chargé des tâches comptables, saisie des factures, aide au suivi mensuel et diverses missions confiées par la direction. »',
+      beforeIssues: isEn
         ? [
-            'ATS-compatible hierarchy with quantified career impact',
-            'Matching cover letter tailored to your target employer',
-            'Two rounds of direct revisions included via WhatsApp',
+            'Passive responsibilities with zero measurable impact',
+            'Multi-column table layout rejected by ATS parsers',
+            'Generic summary indistinguishable from other candidates',
           ]
         : [
-            'Hiérarchie compatible ATS et réalisations chiffrées',
-            'Lettre de motivation ciblée alignée sur votre poste',
-            'Deux retouches directes incluses sous 24h sur WhatsApp',
+            'Tâches passives sans résultats chiffrés ni portée métier',
+            'Mise en page avec tableaux bloquée par les filtres ATS',
+            'Accroche générique qui ne retient pas l’attention en 6 secondes',
           ],
-      subject: 'Wemantche CV',
+      afterTitle: isEn ? 'Executive ATS Profile · Ready to apply' : 'Version WEMANTCHE · Profil exécutif ATS',
+      afterExcerpt: isEn
+        ? '“Senior Finance Lead (8 yrs · WAEMU) — Streamlined multi-entity reporting across Cotonou & Dakar, cutting monthly close from 12 to 5 days (-58%).”'
+        : '« Responsable Financier Senior (8 ans · UEMOA) — Pilotage du reporting multi-entités Cotonou & Dakar, réduction des clôtures mensuelles de 12 à 5 jours (-58 %). »',
+      afterGains: isEn
+        ? [
+            'Single-column ATS hierarchy calibrated with sector keywords',
+            'Targeted cover letter aligned with the hiring organization',
+            'High-resolution PDF + editable Word delivered in 24–48h',
+          ]
+        : [
+            'Structure ATS mono-colonne calibrée avec mots-clés recruteurs',
+            'Lettre de motivation ciblée alignée sur le poste visé',
+            'Livraison PDF haute définition + Word (.docx) sous 24 à 48h',
+          ],
     },
     devis: {
-      tabLabel: isEn ? 'Proforma Quote' : 'Devis Proforma',
+      tabLabel: isEn ? 'B2B Quote' : 'Devis & Proforma B2B',
       division: 'Wemantche Devis',
-      title: isEn ? 'Client Proposal & Proforma' : 'Proposition & Proforma B2B',
-      fileBase: 'wemantche-devis-proforma',
-      sla: '24h',
-      pdfSpecs: isEn
-        ? 'Client-ready signature sheet · FCFA / EUR totals'
-        : 'Document prêt à signer · Totaux FCFA / EUR vérifiés',
-      docxSpecs: isEn
-        ? 'Reusable editable template for future client bids'
-        : 'Modèle réutilisable avec tableaux et mentions intégrées',
-      items: isEn
+      accentText: 'text-[#059669]',
+      accentBg: 'bg-[#ECFDF5]',
+      subject: 'Wemantche Devis',
+      sla: '24h · PDF & Word',
+      beforeTitle: isEn ? 'WhatsApp message & flat total' : 'Brouillon client · Prix global par message',
+      beforeExcerpt: isEn
+        ? '“Hello, for the full website redesign and maintenance it will be 650,000 FCFA total. Let me know when we can start.”'
+        : '« Bonjour, pour la refonte de votre site et le suivi c’est 650 000 FCFA au total. Tenez-moi informé si c’est bon pour vous. »',
+      beforeIssues: isEn
         ? [
-            'Clear line-item scope, deliverables, and milestone schedule',
-            'Transparent payment terms and legal validity notices',
-            'Clean brand header calibrated for SMEs and institutions',
+            'No itemized scope, leaving buyers hesitant about cost',
+            'Missing milestone billing, timeline, and validity dates',
+            'Informal tone unsuitable for corporate or NGO approval',
           ]
         : [
-            'Postes détaillés, livrables et calendrier d’exécution',
-            'Conditions de règlement et mentions commerciales claires',
-            'En-tête professionnel structuré pour PME et institutions',
+            'Montant global non justifié qui freine la validation acheteur',
+            'Absence d’échéancier, de délai de livraison et de validité',
+            'Format informel difficile à faire valider en direction ou ONG',
           ],
-      subject: 'Wemantche Devis',
+      afterTitle: isEn ? 'Itemized Proforma · Built for sign-off' : 'Version WEMANTCHE · Proforma prête à signer',
+      afterExcerpt: isEn
+        ? '“Proforma #2026-104 · 4 itemized phases (Architecture, UI, SEO & Training) · Delivery in 15 business days · 40% kickoff / 60% sign-off · Valid 30 days.”'
+        : '« Proforma N°2026-104 · 4 postes détaillés en FCFA (Audit, Design, Intégration SEO & Prise en main) · Délai 15 jours ouvrés · Acompte 40 % / Solde 60 % · Validité 30 jours. »',
+      afterGains: isEn
+        ? [
+            'Clear FCFA / EUR pricing table with defined scope boundaries',
+            'Payment terms, guarantees, and client signature block',
+            'Reusable corporate template ready to send within 24h',
+          ]
+        : [
+            'Tableau détaillé en FCFA / EUR avec périmètre sans ambiguïté',
+            'Modalités de règlement, garanties et encart de validation',
+            'Modèle professionnel réutilisable livré sous 24 heures',
+          ],
     },
     redaction: {
-      tabLabel: isEn ? 'Editorial Copy' : 'Rédaction Web',
+      tabLabel: isEn ? 'Web & Copy' : 'Pages Web & Courrier',
       division: 'Wemantche Rédaction',
-      title: isEn ? 'Publication & Copy Pack' : 'Pack Contenu & Courrier',
-      fileBase: 'wemantche-redaction-pro',
-      sla: '24h–48h',
-      pdfSpecs: isEn
-        ? 'Clean editorial layout · Verified facts & structure'
-        : 'Mise en page éditoriale · Structure et relecture double',
-      docxSpecs: isEn
-        ? 'Ready for WordPress, LinkedIn, or institutional press'
-        : 'Prêt à copier-coller pour site web, presse ou courrier',
-      items: isEn
+      accentText: 'text-[#0B56A4]',
+      accentBg: 'bg-[#EFF6FE]',
+      subject: 'Wemantche Rédaction',
+      sla: '24h–48h · PDF & Word',
+      beforeTitle: isEn ? 'Generic institutional text' : 'Brouillon client · Texte institutionnel figé',
+      beforeExcerpt: isEn
+        ? '“Our company is dynamic and innovative. We offer quality solutions to satisfy our customers in every sector with professionalism.”'
+        : '« Notre entreprise dynamique et innovante propose des solutions de qualité pour satisfaire tous nos clients avec professionnalisme. »',
+      beforeIssues: isEn
         ? [
-            'SEO-structured headings, metadata, and conversion copy',
-            'Double proofreading for French & English clarity',
-            'Direct ordering and follow-up via redaction.wemantche.com',
+            'Empty clichés that fail to differentiate your brand',
+            'No clear customer problem, proof, or next-step CTA',
+            'Missing search structure for Google & AI discovery',
           ]
         : [
-            'Titres optimisés SEO, accroches et appels à l’action clairs',
-            'Double relecture orthotypographique en français ou anglais',
-            'Suivi fluide en ligne ou via redaction.wemantche.com',
+            'Formules creuses identiques à tous les concurrents du secteur',
+            'Aucun bénéfice client concret ni appel à l’action direct',
+            'Titres non structurés pour le référencement Google & IA',
           ],
-      subject: 'Wemantche Rédaction',
+      afterTitle: isEn ? 'Conversion & SEO Editorial Copy' : 'Version WEMANTCHE · Texte orienté conversion',
+      afterExcerpt: isEn
+        ? '“Trusted logistics across Benin and Togo: customs clearance in 48h, real-time shipment tracking, and a dedicated coordinator in Cotonou.”'
+        : '« Transit & logistique entre le port de Cotonou, Lomé et l’hinterland : dédouanement maîtrisé sous 48h et interlocuteur unique dédié à vos opérations. »',
+      afterGains: isEn
+        ? [
+            'Direct benefit-first headline engineered to build trust fast',
+            'SEO headings + double senior proofreading in French or English',
+            'Orderable directly on redaction.wemantche.com',
+          ]
+        : [
+            'Accroche centrée sur la preuve client et l’ancrage terrain',
+            'Balisage SEO structuré et double relecture orthotypographique',
+            'Commande rapide en ligne sur redaction.wemantche.com',
+          ],
     },
   };
 
-  const activePackData = stepThreePacks[activePack];
+  const activeCaseData = transformationCases[activeCase];
+
+  const methodPillars = [
+    {
+      num: '01',
+      title: isEn ? 'Raw brief in under 5 minutes' : 'Un brief express, même depuis un vocal',
+      desc: isEn
+        ? 'Send an old resume, rough bullet points, or a voice note on WhatsApp or email. We pull out the right facts without long questionnaires.'
+        : 'Envoyez vos anciennes notes, un CV existant ou un message vocal par WhatsApp ou e-mail : nous trions l’essentiel sans vous faire perdre une heure.',
+      caseLink: 'redaction' as TransformationCaseId,
+    },
+    {
+      num: '02',
+      title: isEn ? 'Human rewriting & market calibration' : 'Réécriture humaine & calibrage marché',
+      desc: isEn
+        ? 'Zero generic copy-paste templates. Every line is structured for WAEMU & international recruiters, corporate buyers, and search clarity.'
+        : 'Aucun modèle copier-coller : chaque argument est réécrit pour les recruteurs ATS, directions achats et lecteurs en Afrique de l’Ouest comme à l’international.',
+      caseLink: 'cv' as TransformationCaseId,
+    },
+    {
+      num: '03',
+      title: isEn ? 'Dual PDF + Word & direct revisions' : 'Livraison PDF + Word & retouches incluses',
+      desc: isEn
+        ? 'Receive clean print-ready PDF and editable Word (.docx) files in 24 to 48 hours, backed by two rounds of fast revisions.'
+        : 'Recevez vos livrables finalisés en PDF haute définition et Word (.docx) sous 24 à 48h, avec deux séries de retouches incluses.',
+      caseLink: 'devis' as TransformationCaseId,
+    },
+  ];
 
   const capabilities = [
     {
@@ -827,228 +834,219 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 5: Interactive 3-Step Stacked Showcase */}
-        <section id="methode" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
-          <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
-            <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
-              style={{ textWrap: 'balance' }}
-            >
-              {isEn ? (
-                <>
-                  How <span className="text-[#0B56A4]">WEMANTCHE</span> works for you
-                </>
-              ) : (
-                <>
-                  Comment travailler avec <span className="text-[#0B56A4]">WEMANTCHE</span>
-                </>
-              )}
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#4B5675]">
-              {t.howItWorks.subtitle}
-            </p>
-          </div>
-
-          <div className="mt-12 space-y-6">
-            {/* Step 1 — Soft Sapphire Ice (#EFF6FE) with Interactive Tone Selector */}
-            <div data-reveal className="wm-reveal rounded-[28px] bg-[#EFF6FE] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
-              <div className="lg:col-span-5 space-y-3">
-                <div className="font-display text-4xl font-bold text-[#0B56A4] tabular-nums">1.</div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#050A38] leading-tight">
-                  {isEn ? 'Define your brief & tone' : 'Précisez votre besoin et votre ton'}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
-                  {t.howItWorks.steps[0].description}
+        {/* SECTION 5: Asymmetric Editorial Transformation Showcase (Before / After Direction) */}
+        <section id="methode" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#EBF1FA]">
+          <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Column: Sharp Editorial Value Proposition & Numbered Execution Track */}
+            <div className="lg:col-span-5 space-y-8">
+              <div className="space-y-3">
+                <h2
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {isEn ? (
+                    <>
+                      Turn rough drafts into <span className="text-[#0B56A4]">documents that win.</span>
+                    </>
+                  ) : (
+                    <>
+                      Passez d’un brouillon brut à un <span className="text-[#0B56A4]">document qui convainc.</span>
+                    </>
+                  )}
+                </h2>
+                <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed">
+                  {isEn
+                    ? 'A strong track record or offer loses momentum when poorly phrased. See how our specialists rebuild your raw notes within 24 to 48 hours.'
+                    : 'Vos compétences et vos offres méritent mieux qu’un modèle générique : vous envoyez vos notes brutes, nos spécialistes restructurent le fond sous 24 à 48 heures.'}
                 </p>
               </div>
 
-              <div className="lg:col-span-7">
-                <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-[#DCE9FD] space-y-4">
-                  <div className="text-xs font-semibold text-[#4B5675]">
-                    {isEn ? 'Select a target tone to preview:' : 'Choisissez un registre pour prévisualiser :'}
-                  </div>
-                  <p key={activeTone} className="text-xs sm:text-sm text-[#050A38] leading-relaxed min-h-[3.25rem] wm-fade-up">
-                    {isEn ? activeToneData.sampleEn : activeToneData.sampleFr}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
-                    {toneOptions.map((tone) => {
-                      const active = activeTone === tone.id;
+              <div className="divide-y divide-[#E5EEFB] border-y border-[#E5EEFB]">
+                {methodPillars.map((pillar, idx) => {
+                  const selected = activePillarIndex === idx;
+                  return (
+                    <button
+                      key={pillar.num}
+                      type="button"
+                      onClick={() => {
+                        setActivePillarIndex(idx);
+                        setActiveCase(pillar.caseLink);
+                        setComparisonMode('after');
+                      }}
+                      className={`w-full text-left py-4 px-2 -mx-2 rounded-xl transition-colors cursor-pointer flex items-start gap-4 ${
+                        selected ? 'bg-[#F5F9FF]' : 'hover:bg-[#FAFBFD]'
+                      }`}
+                    >
+                      <span
+                        className={`font-display text-lg font-bold tabular-nums shrink-0 mt-0.5 ${
+                          selected ? 'text-[#0B56A4]' : 'text-[#8A98B8]'
+                        }`}
+                      >
+                        {pillar.num}.
+                      </span>
+                      <div className="space-y-1">
+                        <div className="font-display text-base font-bold text-[#050A38] leading-snug">
+                          {pillar.title}
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
+                          {pillar.desc}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => scrollToContact(activeCaseData.subject)}
+                  className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <span>{isEn ? 'Submit my draft' : 'Confier mon document'}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </button>
+                <span className="text-xs font-medium text-[#4B5675]">
+                  {isEn ? 'PDF & Word · 2 revisions included' : 'PDF HD & Word · 2 retouches incluses'}
+                </span>
+              </div>
+            </div>
+
+            {/* Right Column: Interactive Before / After Transformation Workbench */}
+            <div className="lg:col-span-7">
+              <div className="rounded-[28px] bg-[#F5F9FF] border border-[#DCE9FD] p-5 sm:p-7 space-y-5">
+                {/* Workbench Controls Row */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-1 p-1 bg-white border border-[#DCE9FD] rounded-xl">
+                    {(['cv', 'devis', 'redaction'] as const).map((caseId) => {
+                      const active = activeCase === caseId;
                       return (
                         <button
-                          key={tone.id}
+                          key={caseId}
                           type="button"
-                          onClick={() => setActiveTone(tone.id)}
+                          onClick={() => setActiveCase(caseId)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                             active
                               ? 'bg-[#0B56A4] text-white shadow-xs'
-                              : 'bg-[#EFF6FE] text-[#050A38] hover:bg-[#DFECFD]'
+                              : 'text-[#4B5675] hover:text-[#050A38]'
                           }`}
                         >
-                          {isEn ? tone.labelEn : tone.labelFr}
+                          {transformationCases[caseId].tabLabel}
                         </button>
                       );
                     })}
                   </div>
-                </div>
-              </div>
-            </div>
 
-            {/* Step 2 — Soft Emerald Mint (#ECFDF5) with Interactive Deliverable Preview */}
-            <div data-reveal className="wm-reveal rounded-[28px] bg-[#ECFDF5] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
-              <div className="lg:col-span-5 space-y-3">
-                <div className="font-display text-4xl font-bold text-[#059669] tabular-nums">2.</div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#050A38] leading-tight">
-                  {isEn ? 'Drafting, ATS & customization' : 'Rédaction, structure & sur-mesure'}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
-                  {t.howItWorks.steps[2].description}
-                </p>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-[#D1FAE5] space-y-4">
-                  <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#ECFDF5] rounded-lg w-fit">
-                    {(
-                      [
-                        { id: 'ats', label: isEn ? 'ATS Check' : 'Optimiser ATS' },
-                        { id: 'tone', label: isEn ? 'Refine Tone' : 'Affiner le ton' },
-                        { id: 'structure', label: isEn ? 'Quote Structure' : 'Chiffrer Devis' },
-                      ] as const
-                    ).map((tab) => (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setStepTwoMode(tab.id)}
-                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
-                          stepTwoMode === tab.id
-                            ? 'bg-white text-[#050A38] shadow-xs'
-                            : 'text-[#4B5675] hover:text-[#050A38]'
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div key={stepTwoMode} className="wm-fade-up">
-                    <div className="text-sm font-bold text-[#050A38]">
-                      {stepTwoSnippets[stepTwoMode].title}
-                    </div>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#4B5675] leading-relaxed">
-                      {stepTwoSnippets[stepTwoMode].body}
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-[#D1FAE5] flex items-center gap-2 text-xs font-semibold text-[#059669]">
-                    <Check className="w-4 h-4 shrink-0" />
-                    <span>{stepTwoSnippets[stepTwoMode].highlight}</span>
+                  <div className="flex items-center gap-1 p-1 bg-white border border-[#DCE9FD] rounded-xl">
+                    <button
+                      type="button"
+                      onClick={() => setComparisonMode('before')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                        comparisonMode === 'before'
+                          ? 'bg-[#050A38] text-white'
+                          : 'text-[#4B5675] hover:text-[#050A38]'
+                      }`}
+                    >
+                      {isEn ? 'Before' : 'Avant'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setComparisonMode('after')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                        comparisonMode === 'after'
+                          ? 'bg-[#050A38] text-white'
+                          : 'text-[#4B5675] hover:text-[#050A38]'
+                      }`}
+                    >
+                      {isEn ? 'After WEMANTCHE' : 'Après WEMANTCHE'}
+                    </button>
                   </div>
                 </div>
-              </div>
-            </div>
 
-            {/* Step 3 — Soft Indigo Ice (#EEF2FF) with Motion Presentation Video */}
-            <div data-reveal className="wm-reveal rounded-[28px] bg-[#EEF2FF] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
-              <div className="lg:col-span-5 space-y-3">
-                <div className="font-display text-4xl font-bold text-[#4F46E5] tabular-nums">3.</div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#050A38] leading-tight">
-                  {isEn ? 'Final PDF & Word in 24–48h' : 'Livraison PDF & Word sous 24–48h'}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
-                  {t.howItWorks.steps[3].description}
-                </p>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-[#DCE4FE] space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-1 p-1 bg-[#EEF2FF] rounded-lg">
-                      {(['cv', 'devis', 'redaction'] as const).map((packId) => {
-                        const active = activePack === packId;
-                        return (
-                          <button
-                            key={packId}
-                            type="button"
-                            onClick={() => setActivePack(packId)}
-                            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
-                              active
-                                ? 'bg-white text-[#050A38] shadow-xs'
-                                : 'text-[#4B5675] hover:text-[#050A38]'
-                            }`}
-                          >
-                            {stepThreePacks[packId].tabLabel}
-                          </button>
-                        );
-                      })}
+                {/* Live Document Comparison Sheet */}
+                <div
+                  key={`${activeCase}-${comparisonMode}`}
+                  className="rounded-2xl bg-white p-5 sm:p-7 border border-[#E2ECFD] shadow-sm space-y-5 wm-fade-up"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EBF1FA]">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-9 h-9 rounded-xl ${activeCaseData.accentBg} flex items-center justify-center shrink-0`}>
+                        <svg width="22" height="16" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                          <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#0B56A4" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#050A38" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-[#050A38]">
+                          {comparisonMode === 'before' ? activeCaseData.beforeTitle : activeCaseData.afterTitle}
+                        </div>
+                        <div className="text-xs text-[#4B5675]">
+                          {activeCaseData.division} · {activeCaseData.sla}
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="flex items-center gap-1 p-1 bg-[#F4F7FC] rounded-lg">
-                      {(['pdf', 'docx'] as const).map((fmt) => {
-                        const active = activeFormat === fmt;
-                        return (
-                          <button
-                            key={fmt}
-                            type="button"
-                            onClick={() => setActiveFormat(fmt)}
-                            className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                              active
-                                ? 'bg-[#050A38] text-white'
-                                : 'text-[#4B5675] hover:text-[#050A38]'
-                            }`}
-                          >
-                            {fmt === 'pdf' ? 'PDF HD' : 'Word (.docx)'}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setComparisonMode((m) => (m === 'after' ? 'before' : 'after'))}
+                      className={`text-xs font-semibold ${activeCaseData.accentText} hover:underline cursor-pointer whitespace-nowrap shrink-0`}
+                    >
+                      {comparisonMode === 'after'
+                        ? isEn
+                          ? 'Compare raw draft'
+                          : 'Voir le brouillon initial'
+                        : isEn
+                          ? 'See WEMANTCHE version'
+                          : 'Voir la version WEMANTCHE'}
+                    </button>
                   </div>
 
-                  <div key={`${activePack}-${activeFormat}`} className="pt-4 border-t border-[#DCE4FE] space-y-4 wm-fade-up">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#EFF6FE] flex items-center justify-center shrink-0">
-                          <svg width="24" height="18" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                            <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#0B56A4" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#050A38" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-[#050A38]">{activePackData.title}</div>
-                          <div className="mt-0.5 text-xs text-[#4B5675] flex flex-wrap items-center gap-1.5">
-                            <span className="font-mono text-[#0B56A4]">
-                              {activePackData.fileBase}.{activeFormat}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                            <span>{activeFormat === 'pdf' ? activePackData.pdfSpecs : activePackData.docxSpecs}</span>
-                          </div>
-                        </div>
-                      </div>
+                  {/* Excerpt Block */}
+                  <div
+                    className={`rounded-xl p-4 sm:p-5 text-sm leading-relaxed transition-colors ${
+                      comparisonMode === 'before'
+                        ? 'bg-[#F8FAFC] text-[#64748B] border border-dashed border-[#CBD5E1]'
+                        : 'bg-[#F8FBFF] text-[#050A38] font-medium border border-[#DCE9FD]'
+                    }`}
+                  >
+                    {comparisonMode === 'before' ? activeCaseData.beforeExcerpt : activeCaseData.afterExcerpt}
+                  </div>
 
-                      <div className="text-xs font-semibold text-[#4F46E5] tabular-nums whitespace-nowrap shrink-0">
-                        {activePackData.division} · {activePackData.sla}
-                      </div>
+                  {/* Diagnostic / Upgrades List */}
+                  <div className="space-y-2.5">
+                    <div className="text-xs font-semibold text-[#4B5675]">
+                      {comparisonMode === 'before'
+                        ? isEn
+                          ? 'Why this draft gets ignored:'
+                          : 'Ce qui bloque les retours sur ce brouillon :'
+                        : isEn
+                          ? 'What WEMANTCHE builds into this file:'
+                          : 'Ce que nos spécialistes intègrent dans le livrable :'}
                     </div>
-
-                    <ul className="space-y-2.5 pt-1">
-                      {activePackData.items.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#050A38]">
-                          <Check className="w-4 h-4 text-[#0B56A4] shrink-0 mt-0.5" />
-                          <span>{item}</span>
+                    <ul className="space-y-2">
+                      {(comparisonMode === 'before' ? activeCaseData.beforeIssues : activeCaseData.afterGains).map((line) => (
+                        <li key={line} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#050A38]">
+                          {comparisonMode === 'before' ? (
+                            <Minus className="w-4 h-4 text-[#94A3B8] shrink-0 mt-0.5" />
+                          ) : (
+                            <Check className={`w-4 h-4 ${activeCaseData.accentText} shrink-0 mt-0.5`} />
+                          )}
+                          <span>{line}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="pt-3 border-t border-[#DCE4FE] flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-[#EBF1FA] flex flex-wrap items-center justify-between gap-3">
                     <span className="text-xs text-[#4B5675]">
-                      {isEn ? 'PDF + editable Word included' : 'Fichiers PDF + Word éditable inclus'}
+                      {isEn ? 'Cotonou · Abidjan · Dakar · International' : 'Cotonou · Abidjan · Dakar · International'}
                     </span>
                     <button
                       type="button"
-                      onClick={() => scrollToContact(activePackData.subject)}
-                      className="h-9 px-4 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] active:scale-[0.98] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                      onClick={() => scrollToContact(activeCaseData.subject)}
+                      className="text-xs font-semibold text-[#0B56A4] hover:text-[#050A38] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
-                      <span>{isEn ? 'Order this deliverable' : 'Commander ce livrable'}</span>
+                      <span>{isEn ? 'Request this service' : 'Demander cette refonte'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
