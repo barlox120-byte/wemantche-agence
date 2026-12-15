@@ -1241,198 +1241,243 @@ export function LandingPage() {
         </section>
       </main>
 
-      {/* SECTION 10: Crisp White Minimal Footer with 2x3 Directional Strip */}
-      <footer className="bg-white text-[#5D5370] pt-10 pb-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          {/* 2x3 Directional Arrow Link Strip matching Pwrite Footer */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4 pb-10 border-b border-[#EAE2F3] text-xs sm:text-sm font-medium text-[#1D0B3A]">
-            <a
-              href={t.footer.contactWhatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
-            >
-              <span className="inline-flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-[#9D62EE]" />
-                <span>WhatsApp · {t.footer.contactWhatsapp}</span>
-              </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
-            </a>
+      {/* SECTION 10: Flame Silhouette & Peeking Mascot Footer */}
+      <footer className="bg-white text-[#1D0B3A] mt-6">
+        {/* Flame Silhouette Wave + Proportional Peeking Mascot */}
+        <div className="relative w-full overflow-hidden pt-16 sm:pt-24">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 220"
+            preserveAspectRatio="none"
+            className="w-full h-28 sm:h-40 md:h-48 block"
+            fill="none"
+          >
+            <path
+              d="M0,120 C35,45 12,18 42,6 C52,55 88,82 96,122 C110,90 135,70 148,118 C178,130 225,85 210,32 C245,45 272,88 268,128 C295,108 320,62 308,16 C355,44 378,96 362,148 C392,142 422,102 440,136 C470,152 520,165 565,168 L875,168 C925,165 968,145 985,105 C1012,126 1022,150 1052,138 C1048,96 1072,56 1105,36 C1094,76 1118,108 1148,118 C1154,84 1178,52 1208,34 C1196,74 1218,114 1252,128 C1268,80 1296,42 1330,14 C1314,68 1344,108 1378,122 C1392,82 1412,50 1440,34 L1440,220 L0,220 Z"
+              fill="#9D62EE"
+            />
+          </svg>
 
-            <a
-              href={REDACTION_PLATFORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
-            >
-              <span className="inline-flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#9D62EE]" />
-                <span>Wemantche Rédaction</span>
-              </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
-            </a>
+          {/* Centered Peeking Mascot (fixed aspect ratio so it never distorts) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 320 190"
+            className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-56 sm:w-72 md:w-80 h-auto block"
+            fill="none"
+          >
+            {/* Outer Flame Body of Mascot */}
+            <path
+              d="M66 176 C56 146 66 116 86 98 C82 78 92 58 108 46 C106 66 114 78 122 76 C126 42 146 18 164 8 C156 32 168 48 184 54 C198 44 210 58 206 76 C224 74 236 92 232 114 C248 128 256 152 248 176 Z"
+              fill="#1D0B3A"
+              stroke="#9D62EE"
+              strokeWidth="6"
+              strokeLinejoin="round"
+            />
 
-            <a
-              href={t.footer.contactFacebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#9D62EE]" />
-                <span>{t.footer.contactFacebookLabel}</span>
-              </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
-            </a>
+            {/* Floating Exclamation Mark */}
+            <g className="wm-float-slow">
+              <path
+                d="M214 14 L234 18 L224 58 L208 55 Z"
+                fill="#1D0B3A"
+                stroke="#9D62EE"
+                strokeWidth="5"
+                strokeLinejoin="round"
+              />
+              <circle
+                cx="213"
+                cy="72"
+                r="8"
+                fill="#1D0B3A"
+                stroke="#9D62EE"
+                strokeWidth="5"
+              />
+            </g>
 
-            <a
-              href={`mailto:${t.footer.contactEmail}`}
-              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#9D62EE]" />
-                <span>{t.footer.contactEmail}</span>
-              </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
-            </a>
+            {/* Expressive Squinting Eyes & Grin */}
+            <path
+              d="M126 130 Q138 118 150 130"
+              stroke="#9D62EE"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M170 130 Q182 118 194 130"
+              stroke="#9D62EE"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M140 144 H180 C180 164 166 170 160 170 C154 170 140 164 140 144 Z"
+              fill="#9D62EE"
+            />
+            <line x1="160" y1="144" x2="160" y2="170" stroke="#1D0B3A" strokeWidth="3" />
 
-            <div className="py-2.5 border-b border-[#F2ECF8] flex items-center justify-between">
-              <span className="inline-flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#9D62EE]" />
-                <span>{t.footer.contactAddress}</span>
-              </span>
-              <span className="text-xs text-[#7D7391]">BJ</span>
-            </div>
+            {/* Left & Right Peeking Paws Gripping Top Edge */}
+            <rect
+              x="54"
+              y="152"
+              width="38"
+              height="26"
+              rx="8"
+              transform="rotate(-10 54 152)"
+              fill="#1D0B3A"
+              stroke="#9D62EE"
+              strokeWidth="5"
+            />
+            <rect
+              x="228"
+              y="146"
+              width="38"
+              height="26"
+              rx="8"
+              transform="rotate(10 228 146)"
+              fill="#1D0B3A"
+              stroke="#9D62EE"
+              strokeWidth="5"
+            />
+          </svg>
+        </div>
 
-            <a
-              href="#contact"
-              className="group py-2.5 border-b border-[#F2ECF8] flex items-center justify-between hover:text-[#8146DC] transition-colors"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Receipt className="w-4 h-4 text-[#9D62EE]" />
-                <span>{isEn ? 'Request a custom quote' : 'Demander un devis'}</span>
-              </span>
-              <ArrowRight className="w-4 h-4 text-[#7D7391] transition-transform group-hover:translate-x-1 group-hover:text-[#8146DC]" />
-            </a>
-          </div>
-
-          <div className="pt-10 grid sm:grid-cols-2 lg:grid-cols-12 gap-8 text-xs">
-            <div className="lg:col-span-5 space-y-3">
-              <div className="flex items-center gap-2.5 font-display text-base font-extrabold text-[#1D0B3A]">
-                <img
-                  src="/assets/wemantche-logo.png"
-                  alt={t.brand.name}
-                  width={26}
-                  height={26}
-                  decoding="async"
-                  className="w-6 h-6 rounded-md object-contain"
-                />
-                <span>{t.brand.name}</span>
+        {/* Vibrant Lavender Footer Content Body */}
+        <div className="bg-[#9D62EE] text-[#1D0B3A]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-8 sm:pb-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+              {/* Left Column: Navigation */}
+              <div className="space-y-3">
+                <div className="font-display text-sm font-bold text-[#1D0B3A]">
+                  Navigation
+                </div>
+                <ul className="space-y-1.5 text-sm font-medium text-[#1D0B3A]/90">
+                  <li>
+                    <a href="#agence" className="hover:text-white transition-colors">
+                      {t.nav.agency}
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#services" className="hover:text-white transition-colors">
+                      {t.nav.services}
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#methode" className="hover:text-white transition-colors">
+                      {t.nav.method}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={REDACTION_PLATFORM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                    >
+                      <span>Wemantche Rédaction</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#faq" className="hover:text-white transition-colors">
+                      {t.nav.faq}
+                    </a>
+                  </li>
+                </ul>
               </div>
-              <p className="text-[#5D5370] leading-relaxed max-w-sm">
-                {t.footer.description}
-              </p>
-              <div className="text-[#5D5370]">
-                <span className="font-semibold text-[#1D0B3A]">{t.footer.coverageTitle} :</span>{' '}
-                <span>{t.footer.coverageValue}</span>
-              </div>
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
-                  className="h-8 px-3 rounded-lg bg-[#FAF2FF] hover:bg-[#EFE2FC] text-xs font-semibold text-[#1D0B3A] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>{locale === 'fr' ? 'FR / EN' : 'EN / FR'}</span>
-                </button>
-              </div>
-            </div>
 
-            <div className="lg:col-span-2 space-y-2.5">
-              <div className="font-bold text-[#1D0B3A]">{t.nav.agency}</div>
-              <ul className="space-y-2">
-                <li>
-                  <a href="#agence" className="hover:text-[#1D0B3A] transition-colors">
-                    {t.nav.agency}
+              {/* Center Column: Say Hi! + Pill Chat CTA */}
+              <div className="md:text-center space-y-3">
+                <div className="font-display text-sm font-bold text-[#1D0B3A]">
+                  {isEn ? 'Say Hi!' : 'Disons bonjour !'}
+                </div>
+                <p className="text-sm font-medium text-[#1D0B3A]/90">
+                  {isEn ? 'Interested in working with us?' : 'Un projet de rédaction, CV ou devis ?'}
+                </p>
+                <div className="pt-1">
+                  <a
+                    href={t.footer.contactWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold px-7 py-3 shadow-sm transition-all whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>{isEn ? "Let's Chat!" : 'Discutons !'}</span>
                   </a>
-                </li>
-                <li>
-                  <a href="#services" className="hover:text-[#1D0B3A] transition-colors">
-                    {t.nav.services}
+                </div>
+                <div className="pt-1 text-xs font-medium text-[#1D0B3A]/85">
+                  <a href={`mailto:${t.footer.contactEmail}`} className="hover:underline">
+                    {t.footer.contactEmail}
                   </a>
-                </li>
-                <li>
-                  <a href="#methode" className="hover:text-[#1D0B3A] transition-colors">
-                    {t.nav.method}
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="hover:text-[#1D0B3A] transition-colors">
-                    {t.nav.faq}
-                  </a>
-                </li>
-              </ul>
-            </div>
+                  <span className="mx-2" aria-hidden="true">·</span>
+                  <span>{t.footer.contactWhatsapp}</span>
+                </div>
+              </div>
 
-            <div className="lg:col-span-3 space-y-2.5">
-              <div className="font-bold text-[#1D0B3A]">{t.footer.polesTitle}</div>
-              <ul className="space-y-2">
-                <li>
+              {/* Right Column: Circular Social Icons, Copyright & Location Badge */}
+              <div className="md:text-right flex flex-col md:items-end gap-3.5">
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={t.footer.contactWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="w-10 h-10 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 text-white flex items-center justify-center transition-all"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={t.footer.contactFacebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t.footer.contactFacebookLabel}
+                    className="w-10 h-10 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 text-white flex items-center justify-center transition-all font-display font-extrabold text-sm"
+                  >
+                    f
+                  </a>
+                  <a
+                    href={`mailto:${t.footer.contactEmail}`}
+                    aria-label={t.footer.contactEmail}
+                    className="w-10 h-10 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 text-white flex items-center justify-center transition-all"
+                  >
+                    <Mail className="w-4 h-4" />
+                  </a>
                   <a
                     href={REDACTION_PLATFORM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#1D0B3A] transition-colors inline-flex items-center gap-1"
+                    aria-label="Wemantche Rédaction"
+                    className="w-10 h-10 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 text-white flex items-center justify-center transition-all"
                   >
-                    <span>Wemantche Rédaction</span>
-                    <ArrowUpRight className="w-3 h-3" />
+                    <Globe className="w-4 h-4" />
                   </a>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => scrollToContact('Wemantche CV')}
-                    className="hover:text-[#1D0B3A] transition-colors cursor-pointer"
-                  >
-                    Wemantche CV
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => scrollToContact('Wemantche Devis')}
-                    className="hover:text-[#1D0B3A] transition-colors cursor-pointer"
-                  >
-                    Wemantche Devis
-                  </button>
-                </li>
-              </ul>
-            </div>
+                </div>
 
-            <div className="lg:col-span-2 space-y-2.5">
-              <div className="font-bold text-[#1D0B3A]">{t.footer.contactTitle}</div>
-              <ul className="space-y-2">
-                <li>{t.footer.contactWhatsapp}</li>
-                <li>
-                  <a href={`mailto:${t.footer.contactEmail}`} className="hover:text-[#1D0B3A] transition-colors">
-                    {t.footer.contactEmail}
-                  </a>
-                </li>
-                <li>{t.footer.contactAddress}</li>
-              </ul>
+                <div className="text-xs sm:text-sm font-bold text-[#1D0B3A]">
+                  {t.footer.copyright}
+                </div>
+
+                <div className="flex flex-wrap items-center md:justify-end gap-2">
+                  <span className="inline-flex items-center gap-1.5 border border-[#1D0B3A]/75 rounded-md px-3 py-1.5 text-xs font-semibold text-[#1D0B3A]">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>{t.footer.contactAddress}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
+                    className="border border-[#1D0B3A]/75 hover:bg-[#1D0B3A] hover:text-white rounded-md px-2.5 py-1.5 text-xs font-bold text-[#1D0B3A] transition-colors cursor-pointer"
+                  >
+                    {locale === 'fr' ? 'FR / EN' : 'EN / FR'}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-[#EAE2F3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#7D7391]">
-            <div>{t.footer.copyright}</div>
-            <div className="flex flex-wrap items-center gap-5">
-              <a href="#agence" className="hover:text-[#1D0B3A]">
-                {t.footer.legalLinks.terms}
-              </a>
-              <a href="#agence" className="hover:text-[#1D0B3A]">
-                {t.footer.legalLinks.privacy}
-              </a>
-              <span>{t.footer.legalLinks.quality}</span>
+          {/* Giant Full-Width Edge-to-Edge Wordmark matching Reference Footer */}
+          <div className="max-w-7xl mx-auto px-2 sm:px-4 pt-2 pb-4 sm:pb-6 overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="font-display font-black uppercase tracking-[-0.04em] text-[#1D0B3A] text-center leading-[0.84] select-none w-full"
+              style={{ fontSize: 'clamp(3.1rem, 14.5vw, 12.2rem)' }}
+            >
+              WEMANTCHE
             </div>
           </div>
         </div>
