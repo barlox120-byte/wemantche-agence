@@ -916,27 +916,7 @@ export function LandingPage() {
             <div className="lg:col-span-7">
               <div className="rounded-[28px] bg-[#F5F9FF] border border-[#DCE9FD] p-5 sm:p-7 space-y-5">
                 {/* Workbench Controls Row */}
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-1 p-1 bg-white border border-[#DCE9FD] rounded-xl">
-                    {(['cv', 'devis', 'redaction'] as const).map((caseId) => {
-                      const active = activeCase === caseId;
-                      return (
-                        <button
-                          key={caseId}
-                          type="button"
-                          onClick={() => setActiveCase(caseId)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
-                            active
-                              ? 'bg-[#0B56A4] text-white shadow-xs'
-                              : 'text-[#4B5675] hover:text-[#050A38]'
-                          }`}
-                        >
-                          {transformationCases[caseId].tabLabel}
-                        </button>
-                      );
-                    })}
-                  </div>
-
+                <div className="flex flex-wrap items-center justify-end gap-3">
                   <div className="flex items-center gap-1 p-1 bg-white border border-[#DCE9FD] rounded-xl">
                     <button
                       type="button"
