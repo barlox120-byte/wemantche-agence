@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import type { AgencyServiceStatus } from '../i18n/types';
-import editorialWriterPortrait from '../assets/images/editorial_writer_portrait_1797329790754.jpg';
+import wemantcheWriterBlue from '../assets/images/wemantche_writer_blue_1797331339480.jpg';
 import editorialCareerSpecialist from '../assets/images/editorial_career_specialist_1797329791988.jpg';
 
 interface AgencyPole {
@@ -42,6 +42,7 @@ interface AgencyPole {
   href?: string;
   pastelBg: string;
   accentColor: string;
+  barColor: string;
 }
 
 type ToneId = 'formal' | 'persuasive' | 'executive' | 'commercial';
@@ -59,8 +60,9 @@ const AGENCY_POLES: AgencyPole[] = [
     categoryEn: 'Editorial Division',
     status: 'FEATURED',
     href: REDACTION_PLATFORM_URL,
-    pastelBg: 'bg-[#FAF2FF]',
-    accentColor: 'text-[#8146DC]',
+    pastelBg: 'bg-[#EFF6FE]',
+    accentColor: 'text-[#0B56A4]',
+    barColor: 'bg-[#0B56A4]',
     descriptionFr:
       'Rédaction d’articles de fond, pages web, discours, dossiers de présentation et courriers officiels adaptés à votre voix.',
     descriptionEn:
@@ -74,8 +76,9 @@ const AGENCY_POLES: AgencyPole[] = [
     categoryFr: 'Pôle Carrière',
     categoryEn: 'Career Division',
     status: 'FEATURED',
-    pastelBg: 'bg-[#EFF6FE]',
-    accentColor: 'text-[#3B76E1]',
+    pastelBg: 'bg-[#EEF2FF]',
+    accentColor: 'text-[#4F46E5]',
+    barColor: 'bg-[#4F46E5]',
     descriptionFr:
       'Conception de CV percutants optimisés pour les recruteurs et logiciels ATS, avec lettres ciblées et profil LinkedIn.',
     descriptionEn:
@@ -89,8 +92,9 @@ const AGENCY_POLES: AgencyPole[] = [
     categoryFr: 'Pôle Commercial',
     categoryEn: 'Commercial Division',
     status: 'ACTIVE',
-    pastelBg: 'bg-[#FDF4EE]',
-    accentColor: 'text-[#D66C3E]',
+    pastelBg: 'bg-[#ECFDF5]',
+    accentColor: 'text-[#059669]',
+    barColor: 'bg-[#10B981]',
     descriptionFr:
       'Montage de devis structurés, factures proformas et propositions commerciales claires pour signer vos clients plus vite.',
     descriptionEn:
@@ -348,12 +352,12 @@ export function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-[#1D0B3A]">
+    <div className="min-h-screen bg-white text-[#050A38]">
       {/* Strict 3-Zone Editorial Top Bar */}
       <header
         className={`sticky top-0 z-50 transition-[background-color,border-color] duration-200 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-[#EFEAF6]'
+            ? 'bg-white/95 backdrop-blur-md border-b border-[#E5EEFB]'
             : 'bg-white/95 backdrop-blur-md border-b border-transparent'
         }`}
       >
@@ -361,7 +365,7 @@ export function LandingPage() {
           {/* Zone 1: Brand mark + single-line wordmark */}
           <a
             href="#top"
-            className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight text-[#1D0B3A] whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight text-[#050A38] whitespace-nowrap shrink-0"
           >
             <img
               src="/assets/wemantche-logo.png"
@@ -377,18 +381,18 @@ export function LandingPage() {
           {/* Zone 2: Clean single-line text navigation links */}
           <nav
             aria-label={isEn ? 'Primary navigation' : 'Navigation principale'}
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#5D5370]"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#4B5675]"
           >
-            <a href="#agence" className="hover:text-[#1D0B3A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <a href="#agence" className="hover:text-[#050A38] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.agency}
             </a>
-            <a href="#services" className="hover:text-[#1D0B3A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <a href="#services" className="hover:text-[#050A38] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.services}
             </a>
-            <a href="#methode" className="hover:text-[#1D0B3A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <a href="#methode" className="hover:text-[#050A38] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.method}
             </a>
-            <a href="#faq" className="hover:text-[#1D0B3A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <a href="#faq" className="hover:text-[#050A38] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.faq}
             </a>
           </nav>
@@ -398,7 +402,7 @@ export function LandingPage() {
             <button
               type="button"
               onClick={() => scrollToContact()}
-              className="hidden md:inline-flex h-10 px-5 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs font-semibold items-center justify-center transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex h-10 px-5 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs font-semibold items-center justify-center transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               {t.nav.discoverServices}
             </button>
@@ -407,7 +411,7 @@ export function LandingPage() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-[#E7DFF3] text-[#1D0B3A] cursor-pointer"
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-[#DCE7F8] text-[#050A38] cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -416,8 +420,8 @@ export function LandingPage() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-b border-[#EFEAF6] px-4 py-4 space-y-3 text-sm wm-fade-up">
-            <nav className="flex flex-col gap-2 font-medium text-[#1D0B3A]">
+          <div className="md:hidden bg-white border-b border-[#E5EEFB] px-4 py-4 space-y-3 text-sm wm-fade-up">
+            <nav className="flex flex-col gap-2 font-medium text-[#050A38]">
               <a href="#agence" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
                 {t.nav.agency}
               </a>
@@ -437,7 +441,7 @@ export function LandingPage() {
                 setMobileMenuOpen(false);
                 scrollToContact();
               }}
-              className="w-full h-11 rounded-full bg-[#1D0B3A] text-white text-xs font-semibold cursor-pointer"
+              className="w-full h-11 rounded-full bg-[#050A38] text-white text-xs font-semibold cursor-pointer"
             >
               {t.nav.discoverServices}
             </button>
@@ -446,30 +450,30 @@ export function LandingPage() {
       </header>
 
       <main>
-        {/* SECTION 1: Pure White Editorial Hero with Lavender Orbital Arc */}
+        {/* SECTION 1: Pure White Editorial Hero with WEMANTCHE Sapphire Orbital Arc */}
         <section
           id="top"
           className="relative overflow-hidden bg-white pt-16 pb-20 sm:pt-24 sm:pb-28"
         >
-          {/* Soft Lavender Concentric Orbital Ring & Crescent Arc */}
+          {/* Soft Sapphire Concentric Orbital Ring & Crescent Arc */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] rounded-full wm-hero-crescent"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] sm:w-[700px] sm:h-[700px] rounded-full border border-dashed border-[#E6DAF7] wm-spin-slow"
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] sm:w-[700px] sm:h-[700px] rounded-full border border-dashed border-[#D6E5FC] wm-spin-slow"
           />
 
           {/* Subtle Minimal Editorial Vector Doodles around Perimeter (Desktop) */}
           <svg
             aria-hidden="true"
             viewBox="0 0 40 40"
-            className="hidden lg:block pointer-events-none absolute top-20 left-[14%] w-8 h-8 text-[#9D62EE] wm-float-slow"
+            className="hidden lg:block pointer-events-none absolute top-20 left-[14%] w-8 h-8 wm-float-slow"
             fill="none"
           >
-            <path d="M6 20L33 7L24 33L18 22L6 20Z" stroke="#1D0B3A" strokeWidth="1.8" strokeLinejoin="round" />
-            <path d="M18 22L33 7" stroke="#9D62EE" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M6 20L33 7L24 33L18 22L6 20Z" stroke="#050A38" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M18 22L33 7" stroke="#0B56A4" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
           <svg
             aria-hidden="true"
@@ -477,8 +481,8 @@ export function LandingPage() {
             className="hidden lg:block pointer-events-none absolute top-28 right-[15%] w-8 h-8 wm-float-reverse"
             fill="none"
           >
-            <path d="M29 7L33 11L15 29L8 31L10 24L29 7Z" stroke="#1D0B3A" strokeWidth="1.8" strokeLinejoin="round" />
-            <path d="M24 12L28 16" stroke="#9D62EE" strokeWidth="1.8" />
+            <path d="M29 7L33 11L15 29L8 31L10 24L29 7Z" stroke="#050A38" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M24 12L28 16" stroke="#0B56A4" strokeWidth="1.8" />
           </svg>
           <svg
             aria-hidden="true"
@@ -486,31 +490,31 @@ export function LandingPage() {
             className="hidden lg:block pointer-events-none absolute bottom-16 left-[19%] w-7 h-7 wm-float-slow"
             fill="none"
           >
-            <rect x="7" y="5" width="22" height="26" rx="3" stroke="#1D0B3A" strokeWidth="1.7" />
-            <path d="M12 13H24M12 19H21M12 24H17" stroke="#9D62EE" strokeWidth="1.7" strokeLinecap="round" />
+            <rect x="7" y="5" width="22" height="26" rx="3" stroke="#050A38" strokeWidth="1.7" />
+            <path d="M12 13H24M12 19H21M12 24H17" stroke="#0B56A4" strokeWidth="1.7" strokeLinecap="round" />
           </svg>
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <h1
-              className="font-display font-bold tracking-tight text-[#1D0B3A] leading-[1.06] wm-fade-up"
+              className="font-display font-bold tracking-tight text-[#050A38] leading-[1.06] wm-fade-up"
               style={{ fontSize: 'clamp(2.45rem, 5.2vw, 4.1rem)', textWrap: 'balance' }}
             >
               {isEn ? (
                 <>
-                  Copy that <span className="text-[#9D62EE]">persuades,</span>
+                  Copy that <span className="text-[#0B56A4]">persuades,</span>
                   <br />
-                  resumes &amp; quotes <span className="text-[#9D62EE]">that win.</span>
+                  resumes &amp; quotes <span className="text-[#0B56A4]">that win.</span>
                 </>
               ) : (
                 <>
-                  Des écrits qui <span className="text-[#9D62EE]">convainquent,</span>
+                  Des écrits qui <span className="text-[#0B56A4]">convainquent,</span>
                   <br />
-                  des CV &amp; devis <span className="text-[#9D62EE]">gagnants.</span>
+                  des CV &amp; devis <span className="text-[#0B56A4]">gagnants.</span>
                 </>
               )}
             </h1>
 
-            <p className="mt-6 text-sm sm:text-base text-[#5D5370] leading-relaxed max-w-xl mx-auto wm-fade-up-delay">
+            <p className="mt-6 text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-xl mx-auto wm-fade-up-delay">
               {t.hero.subtitle}
             </p>
 
@@ -518,7 +522,7 @@ export function LandingPage() {
               <button
                 type="button"
                 onClick={() => scrollToContact()}
-                className="h-12 px-8 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-sm font-semibold inline-flex items-center justify-center transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-12 px-8 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-sm font-semibold inline-flex items-center justify-center transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.hero.primaryCta}
               </button>
@@ -526,19 +530,19 @@ export function LandingPage() {
                 href={REDACTION_PLATFORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group text-sm font-semibold text-[#1D0B3A] hover:text-[#8146DC] inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="group text-sm font-semibold text-[#050A38] hover:text-[#0B56A4] inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Wemantche Rédaction</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[#5D5370] wm-fade-up-delay-2">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[#4B5675] wm-fade-up-delay-2">
               <a
                 href={REDACTION_PLATFORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#8146DC] transition-colors"
+                className="hover:text-[#0B56A4] transition-colors"
               >
                 Wemantche Rédaction
               </a>
@@ -553,48 +557,48 @@ export function LandingPage() {
         </section>
 
         {/* SECTION 2: Asymmetric Split Header + 6-Capability Minimal Grid */}
-        <section id="agence" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#F2ECF8]">
+        <section id="agence" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#EBF1FA]">
           <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
               <h2
-                className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#1D0B3A] leading-[1.12]"
+                className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#050A38] leading-[1.12]"
                 style={{ textWrap: 'balance' }}
               >
                 {isEn ? (
                   <>
-                    How <span className="text-[#9D62EE]">WEMANTCHE</span> Sharpens Your Documents
+                    How <span className="text-[#0B56A4]">WEMANTCHE</span> Sharpens Your Documents
                   </>
                 ) : (
                   <>
-                    Comment <span className="text-[#9D62EE]">WEMANTCHE</span> valorise vos écrits et dossiers
+                    Comment <span className="text-[#0B56A4]">WEMANTCHE</span> valorise vos écrits et dossiers
                   </>
                 )}
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#5D5370] leading-relaxed max-w-xl">
+              <p className="mt-4 text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-xl">
                 {t.bento.subtitle}
               </p>
               <div className="mt-6">
                 <a
                   href="#services"
-                  className="h-11 px-7 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-all whitespace-nowrap shrink-0"
+                  className="h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-all whitespace-nowrap shrink-0"
                 >
                   {isEn ? 'Explore 3 divisions' : 'Découvrir nos 3 pôles'}
                 </a>
               </div>
             </div>
 
-            {/* Minimal Editorial Pen-Writing SVG Accent matching Pwrite's Split Illustration */}
+            {/* Minimal Editorial Pen-Writing SVG Accent in WEMANTCHE Ice & Sapphire */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end" aria-hidden="true">
-              <div className="w-full max-w-xs rounded-[28px] bg-[#FAF2FF] p-8 flex items-center justify-center">
+              <div className="w-full max-w-xs rounded-[28px] bg-[#EFF6FE] p-8 flex items-center justify-center">
                 <svg viewBox="0 0 220 140" className="w-full h-auto" fill="none">
-                  <rect x="24" y="22" width="128" height="96" rx="12" fill="#FFFFFF" stroke="#E7D9FA" strokeWidth="1.5" />
-                  <path d="M44 48H126" stroke="#1D0B3A" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M44 64H112" stroke="#9D62EE" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M44 80H98" stroke="#D9C7F5" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M44 96H86" stroke="#D9C7F5" strokeWidth="3" strokeLinecap="round" />
+                  <rect x="24" y="22" width="128" height="96" rx="12" fill="#FFFFFF" stroke="#D3E4FC" strokeWidth="1.5" />
+                  <path d="M44 48H126" stroke="#050A38" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M44 64H112" stroke="#0B56A4" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M44 80H98" stroke="#BFD8FB" strokeWidth="3" strokeLinecap="round" />
+                  <path d="M44 96H86" stroke="#BFD8FB" strokeWidth="3" strokeLinecap="round" />
                   <g className="wm-pen-write">
-                    <path d="M188 18L202 32L144 90L124 96L130 76L188 18Z" fill="#9D62EE" stroke="#1D0B3A" strokeWidth="2" strokeLinejoin="round" />
-                    <path d="M174 32L188 46" stroke="#1D0B3A" strokeWidth="2" />
+                    <path d="M188 18L202 32L144 90L124 96L130 76L188 18Z" fill="#0B56A4" stroke="#050A38" strokeWidth="2" strokeLinejoin="round" />
+                    <path d="M174 32L188 46" stroke="#050A38" strokeWidth="2" />
                   </g>
                 </svg>
               </div>
@@ -609,15 +613,15 @@ export function LandingPage() {
                   key={cap.title}
                   data-reveal
                   style={{ transitionDelay: `${index * 65}ms` }}
-                  className="wm-reveal group space-y-2.5 rounded-2xl p-3 -m-3 hover:bg-[#FAF6FF] transition-colors duration-200"
+                  className="wm-reveal group space-y-2.5 rounded-2xl p-3 -m-3 hover:bg-[#F5F9FF] transition-colors duration-200"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#FAF2FF] text-[#1D0B3A] flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
+                  <div className="w-9 h-9 rounded-xl bg-[#EFF6FE] text-[#0B56A4] flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <h3 className="font-display text-base font-bold text-[#1D0B3A]">
+                  <h3 className="font-display text-base font-bold text-[#050A38]">
                     {cap.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#5D5370] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
                     {cap.desc}
                   </p>
                 </div>
@@ -634,7 +638,7 @@ export function LandingPage() {
                 {!writerImgFailed ? (
                   <div className="overflow-hidden rounded-[24px]">
                     <img
-                      src={editorialWriterPortrait}
+                      src={wemantcheWriterBlue}
                       alt={isEn ? 'Wemantche Rédaction copywriting specialist' : 'Rédactrice professionnelle Wemantche Rédaction'}
                       width={720}
                       height={720}
@@ -645,14 +649,14 @@ export function LandingPage() {
                     />
                   </div>
                 ) : (
-                  <div className="w-full aspect-square rounded-[24px] bg-[#FAF2FF] flex flex-col items-center justify-center gap-3 text-[#1D0B3A]">
-                    <FileText className="w-10 h-10 text-[#9D62EE]" />
+                  <div className="w-full aspect-square rounded-[24px] bg-[#EFF6FE] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                    <FileText className="w-10 h-10 text-[#0B56A4]" />
                     <span className="font-display font-bold text-sm">Wemantche Rédaction</span>
                   </div>
                 )}
 
-                {/* Crisp Lavender Document Snippet matching Reference */}
-                <div className="sm:absolute sm:bottom-6 sm:left-0 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#9D62EE] text-white p-4 shadow-lg shadow-[#9D62EE]/25 wm-float-card">
+                {/* Crisp Sapphire Brand Snippet */}
+                <div className="sm:absolute sm:bottom-6 sm:left-0 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#0B56A4] text-white p-4 shadow-lg shadow-[#0B56A4]/25 wm-float-card">
                   <div className="text-xs font-semibold leading-snug">
                     {isEn ? 'Web copy, articles & formal letters' : 'Rédaction web, articles & courriers pro'}
                   </div>
@@ -665,20 +669,20 @@ export function LandingPage() {
 
             <div className="lg:col-span-6 space-y-5">
               <h2
-                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A] leading-[1.12]"
+                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
                 style={{ textWrap: 'balance' }}
               >
                 {isEn ? (
                   <>
-                    Dedicated <span className="text-[#9D62EE]">Copywriting</span> Platform
+                    Dedicated <span className="text-[#0B56A4]">Copywriting</span> Platform
                   </>
                 ) : (
                   <>
-                    Plateforme <span className="text-[#9D62EE]">Rédaction Pro</span> &amp; Contenus
+                    Plateforme <span className="text-[#0B56A4]">Rédaction Pro</span> &amp; Contenus
                   </>
                 )}
               </h2>
-              <p className="text-sm sm:text-base text-[#5D5370] leading-relaxed max-w-lg">
+              <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
                 {isEn
                   ? 'Order website pages, long-form articles, academic or business documents, and official correspondence directly through our dedicated Wemantche Rédaction platform.'
                   : 'Commandez vos articles de fond, textes de sites web, dossiers professionnels ou académiques et courriers officiels directement depuis notre plateforme dédiée Wemantche Rédaction.'}
@@ -688,7 +692,7 @@ export function LandingPage() {
                   href={REDACTION_PLATFORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group h-11 px-7 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
+                  className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
                 >
                   <span>{isEn ? 'Open Wemantche Rédaction' : 'Accéder à la plateforme'}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -703,20 +707,20 @@ export function LandingPage() {
           <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
               <h2
-                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A] leading-[1.12]"
+                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
                 style={{ textWrap: 'balance' }}
               >
                 {isEn ? (
                   <>
-                    Craft, Structure, and <span className="text-[#9D62EE]">Close Faster</span>
+                    Craft, Structure, and <span className="text-[#0B56A4]">Close Faster</span>
                   </>
                 ) : (
                   <>
-                    Rédiger, structurer et <span className="text-[#9D62EE]">convaincre plus vite</span>
+                    Rédiger, structurer et <span className="text-[#0B56A4]">convaincre plus vite</span>
                   </>
                 )}
               </h2>
-              <p className="text-sm sm:text-base text-[#5D5370] leading-relaxed max-w-lg">
+              <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
                 {isEn
                   ? 'From ATS-ready resumes and targeted cover letters to itemized FCFA client quotes and proforma invoices, our specialists deliver polished PDF and Word files within 24 to 48 hours.'
                   : 'Du CV optimisé ATS et sa lettre de motivation jusqu’aux devis et factures proformas chiffrés en FCFA, nos spécialistes livrent vos documents prêts à convaincre en 24 à 48h.'}
@@ -725,7 +729,7 @@ export function LandingPage() {
                 <button
                   type="button"
                   onClick={() => scrollToContact('Wemantche CV / Devis')}
-                  className="group h-11 px-7 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{isEn ? 'Request a resume or quote' : 'Commander un CV ou devis'}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -749,18 +753,18 @@ export function LandingPage() {
                     />
                   </div>
                 ) : (
-                  <div className="w-full aspect-square rounded-[24px] bg-[#EFF6FE] flex flex-col items-center justify-center gap-3 text-[#1D0B3A]">
-                    <Briefcase className="w-10 h-10 text-[#3B76E1]" />
+                  <div className="w-full aspect-square rounded-[24px] bg-[#EFF6FE] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                    <Briefcase className="w-10 h-10 text-[#0B56A4]" />
                     <span className="font-display font-bold text-sm">Wemantche CV &amp; Devis</span>
                   </div>
                 )}
 
                 {/* Sleek Document Formatting Card */}
-                <div className="sm:absolute sm:bottom-5 sm:right-0 mt-4 sm:mt-0 w-full sm:w-64 rounded-2xl bg-[#9D62EE] text-white p-4 shadow-lg shadow-[#9D62EE]/25 space-y-2 wm-float-card">
+                <div className="sm:absolute sm:bottom-5 sm:right-0 mt-4 sm:mt-0 w-full sm:w-64 rounded-2xl bg-[#050A38] text-white p-4 shadow-lg shadow-[#050A38]/20 space-y-2 wm-float-card">
                   <div className="text-xs font-semibold">
                     {isEn ? 'ATS & Proforma Ready' : 'Structure ATS & Devis'}
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-white/90">
+                  <div className="flex items-center gap-2 text-[11px] text-white/85">
                     <span>PDF HD</span>
                     <span aria-hidden="true">·</span>
                     <span>Word (.docx)</span>
@@ -773,47 +777,47 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 5: Interactive 3-Step Pastel Stacked Showcase */}
+        {/* SECTION 5: Interactive 3-Step Stacked Showcase */}
         <section id="methode" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
           <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
             <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A]"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
               style={{ textWrap: 'balance' }}
             >
               {isEn ? (
                 <>
-                  How <span className="text-[#9D62EE]">WEMANTCHE</span> works for you
+                  How <span className="text-[#0B56A4]">WEMANTCHE</span> works for you
                 </>
               ) : (
                 <>
-                  Comment travailler avec <span className="text-[#9D62EE]">WEMANTCHE</span>
+                  Comment travailler avec <span className="text-[#0B56A4]">WEMANTCHE</span>
                 </>
               )}
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#5D5370]">
+            <p className="mt-3 text-sm sm:text-base text-[#4B5675]">
               {t.howItWorks.subtitle}
             </p>
           </div>
 
           <div className="mt-12 space-y-6">
-            {/* Step 1 — Soft Lavender (#FAF2FF) with Interactive Tone Selector */}
-            <div data-reveal className="wm-reveal rounded-[28px] bg-[#FAF2FF] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
+            {/* Step 1 — Soft Sapphire Ice (#EFF6FE) with Interactive Tone Selector */}
+            <div data-reveal className="wm-reveal rounded-[28px] bg-[#EFF6FE] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
               <div className="lg:col-span-5 space-y-3">
-                <div className="font-display text-4xl font-bold text-[#9D62EE] tabular-nums">1.</div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1D0B3A] leading-tight">
+                <div className="font-display text-4xl font-bold text-[#0B56A4] tabular-nums">1.</div>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#050A38] leading-tight">
                   {isEn ? 'Define your brief & tone' : 'Précisez votre besoin et votre ton'}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5D5370] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
                   {t.howItWorks.steps[0].description}
                 </p>
               </div>
 
               <div className="lg:col-span-7">
-                <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-[#EFE3FC] space-y-4">
-                  <div className="text-xs font-semibold text-[#5D5370]">
+                <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-[#DCE9FD] space-y-4">
+                  <div className="text-xs font-semibold text-[#4B5675]">
                     {isEn ? 'Select a target tone to preview:' : 'Choisissez un registre pour prévisualiser :'}
                   </div>
-                  <p key={activeTone} className="text-xs sm:text-sm text-[#1D0B3A] leading-relaxed min-h-[3.25rem] wm-fade-up">
+                  <p key={activeTone} className="text-xs sm:text-sm text-[#050A38] leading-relaxed min-h-[3.25rem] wm-fade-up">
                     {isEn ? activeToneData.sampleEn : activeToneData.sampleFr}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -826,8 +830,8 @@ export function LandingPage() {
                           onClick={() => setActiveTone(tone.id)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                             active
-                              ? 'bg-[#9D62EE] text-white shadow-xs'
-                              : 'bg-[#FAF2FF] text-[#1D0B3A] hover:bg-[#EFE2FC]'
+                              ? 'bg-[#0B56A4] text-white shadow-xs'
+                              : 'bg-[#EFF6FE] text-[#050A38] hover:bg-[#DFECFD]'
                           }`}
                         >
                           {isEn ? tone.labelEn : tone.labelFr}
@@ -839,21 +843,21 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Step 2 — Soft Peach (#FDF4EE) with Interactive Deliverable Preview */}
-            <div data-reveal className="wm-reveal rounded-[28px] bg-[#FDF4EE] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
+            {/* Step 2 — Soft Emerald Mint (#ECFDF5) with Interactive Deliverable Preview */}
+            <div data-reveal className="wm-reveal rounded-[28px] bg-[#ECFDF5] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
               <div className="lg:col-span-5 space-y-3">
-                <div className="font-display text-4xl font-bold text-[#E48964] tabular-nums">2.</div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1D0B3A] leading-tight">
+                <div className="font-display text-4xl font-bold text-[#059669] tabular-nums">2.</div>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#050A38] leading-tight">
                   {isEn ? 'Drafting, ATS & customization' : 'Rédaction, structure & sur-mesure'}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5D5370] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
                   {t.howItWorks.steps[2].description}
                 </p>
               </div>
 
               <div className="lg:col-span-7">
-                <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-[#F7E3D7] space-y-4">
-                  <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#FDF4EE] rounded-lg w-fit">
+                <div className="rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-[#D1FAE5] space-y-4">
+                  <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#ECFDF5] rounded-lg w-fit">
                     {(
                       [
                         { id: 'ats', label: isEn ? 'ATS Check' : 'Optimiser ATS' },
@@ -867,8 +871,8 @@ export function LandingPage() {
                         onClick={() => setStepTwoMode(tab.id)}
                         className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
                           stepTwoMode === tab.id
-                            ? 'bg-white text-[#1D0B3A] shadow-xs'
-                            : 'text-[#5D5370] hover:text-[#1D0B3A]'
+                            ? 'bg-white text-[#050A38] shadow-xs'
+                            : 'text-[#4B5675] hover:text-[#050A38]'
                         }`}
                       >
                         {tab.label}
@@ -877,15 +881,15 @@ export function LandingPage() {
                   </div>
 
                   <div key={stepTwoMode} className="wm-fade-up">
-                    <div className="text-sm font-bold text-[#1D0B3A]">
+                    <div className="text-sm font-bold text-[#050A38]">
                       {stepTwoSnippets[stepTwoMode].title}
                     </div>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#5D5370] leading-relaxed">
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#4B5675] leading-relaxed">
                       {stepTwoSnippets[stepTwoMode].body}
                     </p>
                   </div>
 
-                  <div className="pt-2 border-t border-[#F7E3D7] flex items-center gap-2 text-xs font-semibold text-[#1FA866]">
+                  <div className="pt-2 border-t border-[#D1FAE5] flex items-center gap-2 text-xs font-semibold text-[#059669]">
                     <Check className="w-4 h-4 shrink-0" />
                     <span>{stepTwoSnippets[stepTwoMode].highlight}</span>
                   </div>
@@ -893,20 +897,20 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Step 3 — Soft Sky Blue (#EFF6FE) with Motion Presentation Video */}
-            <div data-reveal className="wm-reveal rounded-[28px] bg-[#EFF6FE] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
+            {/* Step 3 — Soft Indigo Ice (#EEF2FF) with Motion Presentation Video */}
+            <div data-reveal className="wm-reveal rounded-[28px] bg-[#EEF2FF] p-7 sm:p-11 grid lg:grid-cols-12 gap-8 items-center transition-transform duration-300 hover:-translate-y-1">
               <div className="lg:col-span-5 space-y-3">
-                <div className="font-display text-4xl font-bold text-[#4B8BF5] tabular-nums">3.</div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1D0B3A] leading-tight">
+                <div className="font-display text-4xl font-bold text-[#4F46E5] tabular-nums">3.</div>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#050A38] leading-tight">
                   {isEn ? 'Final PDF & Word in 24–48h' : 'Livraison PDF & Word sous 24–48h'}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5D5370] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
                   {t.howItWorks.steps[3].description}
                 </p>
               </div>
 
               <div className="lg:col-span-7">
-                <div className="rounded-2xl bg-white border border-[#DCEAFD] overflow-hidden shadow-sm relative">
+                <div className="rounded-2xl bg-white border border-[#DCE4FE] overflow-hidden shadow-sm relative">
                   <video
                     ref={promoVideoRef}
                     src="/assets/wemantche-motion-promo.mp4"
@@ -919,7 +923,7 @@ export function LandingPage() {
                     onPlay={() => setIsPromoPlaying(true)}
                     onPause={() => setIsPromoPlaying(false)}
                     onClick={togglePromoPlay}
-                    className="w-full aspect-video object-cover block bg-[#F7F8FD] cursor-pointer"
+                    className="w-full aspect-video object-cover block bg-[#F7F9FE] cursor-pointer"
                   />
 
                   <div className="absolute bottom-3 right-3 z-20 flex items-center gap-2">
@@ -928,7 +932,7 @@ export function LandingPage() {
                         type="button"
                         onClick={restartPromoVideo}
                         aria-label={isEn ? 'Restart video' : 'Recommencer la vidéo'}
-                        className="h-9 w-9 rounded-full bg-[#1D0B3A]/85 hover:bg-[#1D0B3A] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                        className="h-9 w-9 rounded-full bg-[#050A38]/85 hover:bg-[#050A38] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
                       >
                         <RotateCcw className="w-4 h-4" />
                       </button>
@@ -946,7 +950,7 @@ export function LandingPage() {
                             ? 'Play video'
                             : 'Lire la vidéo'
                       }
-                      className="h-9 w-9 rounded-full bg-[#1D0B3A]/85 hover:bg-[#1D0B3A] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                      className="h-9 w-9 rounded-full bg-[#050A38]/85 hover:bg-[#050A38] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
                     >
                       {isPromoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
                     </button>
@@ -956,8 +960,8 @@ export function LandingPage() {
                       onClick={togglePromoSound}
                       className={`h-9 px-3.5 rounded-full text-xs font-semibold inline-flex items-center gap-2 shadow-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         isPromoMuted
-                          ? 'bg-[#9D62EE] hover:bg-[#8146DC] text-white'
-                          : 'bg-[#1D0B3A]/85 hover:bg-[#1D0B3A] text-white'
+                          ? 'bg-[#0B56A4] hover:bg-[#094788] text-white'
+                          : 'bg-[#050A38]/85 hover:bg-[#050A38] text-white'
                       }`}
                     >
                       {isPromoMuted ? (
@@ -979,24 +983,24 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 6: 3 Pastel Agency Divisions Showcase (Wemantche Rédaction, CV, Devis) */}
-        <section id="services" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#F2ECF8]">
+        {/* SECTION 6: 3 Official WEMANTCHE Divisions Showcase */}
+        <section id="services" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#EBF1FA]">
           <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
             <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A]"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
               style={{ textWrap: 'balance' }}
             >
               {isEn ? (
                 <>
-                  More impact across <span className="text-[#9D62EE]">every deliverable.</span>
+                  More impact across <span className="text-[#0B56A4]">every deliverable.</span>
                 </>
               ) : (
                 <>
-                  Trois pôles experts pour <span className="text-[#9D62EE]">tous vos documents.</span>
+                  Trois pôles experts pour <span className="text-[#0B56A4]">tous vos documents.</span>
                 </>
               )}
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#5D5370]">
+            <p className="mt-3 text-sm sm:text-base text-[#4B5675]">
               {t.servicesSection.subtitle}
             </p>
           </div>
@@ -1011,7 +1015,7 @@ export function LandingPage() {
                   key={pole.id}
                   data-reveal
                   style={{ transitionDelay: `${index * 90}ms` }}
-                  className={`wm-reveal group ${pole.pastelBg} rounded-[24px] p-7 flex flex-col justify-between text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#9D62EE]/10`}
+                  className={`wm-reveal group ${pole.pastelBg} rounded-[24px] p-7 flex flex-col justify-between text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#0B56A4]/10`}
                 >
                   <div className="space-y-4">
                     <div className="w-12 h-12 rounded-2xl bg-white mx-auto flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
@@ -1020,19 +1024,21 @@ export function LandingPage() {
                       {pole.id === 'devis' && <Receipt className={`w-5 h-5 ${pole.accentColor}`} />}
                     </div>
 
-                    <div className="flex items-center justify-center gap-2 text-xs text-[#5D5370]">
+                    <div className="flex items-center justify-center gap-2 text-xs text-[#4B5675]">
                       <span>{category}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-semibold text-[#1D0B3A]">{statusText}</span>
+                      <span className="font-semibold text-[#050A38]">{statusText}</span>
                     </div>
 
-                    <h3 className="font-display text-xl font-bold text-[#1D0B3A]">
+                    <h3 className="font-display text-xl font-bold text-[#050A38]">
                       {pole.name}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-[#5D5370] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
                       {description}
                     </p>
+
+                    <div className={`h-1 w-16 mx-auto rounded-full ${pole.barColor} opacity-80 transition-all duration-300 group-hover:w-24`} />
                   </div>
 
                   <div className="mt-7">
@@ -1041,7 +1047,7 @@ export function LandingPage() {
                         href={pole.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full h-11 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                        className="w-full h-11 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                       >
                         <span>{isEn ? 'Open platform' : 'Accéder à la plateforme'}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -1050,7 +1056,7 @@ export function LandingPage() {
                       <button
                         type="button"
                         onClick={() => scrollToContact(pole.name)}
-                        className="w-full h-11 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] active:scale-[0.98] text-white text-xs font-semibold inline-flex items-center justify-center transition-all cursor-pointer whitespace-nowrap"
+                        className="w-full h-11 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] active:scale-[0.98] text-white text-xs font-semibold inline-flex items-center justify-center transition-all cursor-pointer whitespace-nowrap"
                       >
                         {t.servicesSection.orderAction}
                       </button>
@@ -1063,19 +1069,19 @@ export function LandingPage() {
         </section>
 
         {/* SECTION 7: Regional Client Proof Strip (Cotonou, Dakar, Abidjan) */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 border-t border-[#F2ECF8]">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 border-t border-[#EBF1FA]">
           <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
             <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A]"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
               style={{ textWrap: 'balance' }}
             >
               {isEn ? (
                 <>
-                  Trusted across <span className="text-[#9D62EE]">West Africa &amp; beyond</span>
+                  Trusted across <span className="text-[#0B56A4]">West Africa &amp; beyond</span>
                 </>
               ) : (
                 <>
-                  Adopté par les professionnels <span className="text-[#9D62EE]">de la région</span>
+                  Adopté par les professionnels <span className="text-[#0B56A4]">de la région</span>
                 </>
               )}
             </h2>
@@ -1087,16 +1093,16 @@ export function LandingPage() {
                 key={item.name}
                 data-reveal
                 style={{ transitionDelay: `${index * 80}ms` }}
-                className="wm-reveal p-6 rounded-[20px] bg-white border border-[#EBE3F5] space-y-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#D3BCF7] hover:shadow-md hover:shadow-[#9D62EE]/10"
+                className="wm-reveal p-6 rounded-[20px] bg-white border border-[#E1EAF8] space-y-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#A9C9FA] hover:shadow-md hover:shadow-[#0B56A4]/10"
               >
-                <div className="flex items-center justify-between text-xs text-[#5D5370]">
-                  <span className="font-bold text-[#1D0B3A]">{item.name}</span>
+                <div className="flex items-center justify-between text-xs text-[#4B5675]">
+                  <span className="font-bold text-[#050A38]">{item.name}</span>
                   <span>{item.service}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#5D5370] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
                   “{item.quote}”
                 </p>
-                <div className="text-xs text-[#7D7391]">{item.role}</div>
+                <div className="text-xs text-[#6E7996]">{item.role}</div>
               </div>
             ))}
           </div>
@@ -1106,25 +1112,25 @@ export function LandingPage() {
         <section id="faq" className="scroll-mt-24 max-w-3xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
           <div data-reveal className="wm-reveal text-center mb-10">
             <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A]"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
               style={{ textWrap: 'balance' }}
             >
               {isEn ? (
                 <>
-                  Frequently asked <span className="text-[#9D62EE]">Questions</span>
+                  Frequently asked <span className="text-[#0B56A4]">Questions</span>
                 </>
               ) : (
                 <>
-                  Questions <span className="text-[#9D62EE]">fréquentes</span>
+                  Questions <span className="text-[#0B56A4]">fréquentes</span>
                 </>
               )}
             </h2>
-            <p className="mt-2.5 text-sm text-[#5D5370]">
+            <p className="mt-2.5 text-sm text-[#4B5675]">
               {t.faqSection.subtitle}
             </p>
           </div>
 
-          <div data-reveal className="wm-reveal divide-y divide-[#EAE2F3] border-y border-[#EAE2F3]">
+          <div data-reveal className="wm-reveal divide-y divide-[#E1EAF8] border-y border-[#E1EAF8]">
             {t.faqSection.items.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -1135,15 +1141,15 @@ export function LandingPage() {
                     aria-expanded={isOpen}
                     className="w-full py-5 text-left flex items-center justify-between gap-4 cursor-pointer group"
                   >
-                    <span className="font-display text-sm sm:text-base font-semibold text-[#1D0B3A] group-hover:text-[#8146DC] transition-colors">
+                    <span className="font-display text-sm sm:text-base font-semibold text-[#050A38] group-hover:text-[#0B56A4] transition-colors">
                       {item.question}
                     </span>
-                    <span className="text-[#1D0B3A] shrink-0 transition-transform duration-200 group-hover:scale-110">
+                    <span className="text-[#050A38] shrink-0 transition-transform duration-200 group-hover:scale-110">
                       {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="pb-5 text-sm text-[#5D5370] leading-relaxed wm-fade-up">
+                    <div className="pb-5 text-sm text-[#4B5675] leading-relaxed wm-fade-up">
                       {item.answer}
                     </div>
                   )}
@@ -1153,28 +1159,28 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 9: Signature Lavender Bottom CTA Card (matching Pwrite #B484F6 block) */}
+        {/* SECTION 9: WEMANTCHE Sapphire Ice Bottom CTA Card */}
         <section id="contact" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-8">
-          <div data-reveal className="wm-reveal rounded-[28px] bg-[#B484F6] px-6 sm:px-14 py-14 sm:py-16 text-center">
+          <div data-reveal className="wm-reveal rounded-[28px] bg-[#E7F0FF] border border-[#C6DCFD] px-6 sm:px-14 py-14 sm:py-16 text-center">
             <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1D0B3A] max-w-xl mx-auto leading-[1.12]"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] max-w-xl mx-auto leading-[1.12]"
               style={{ textWrap: 'balance' }}
             >
               {t.bottomCta.title}
             </h2>
-            <p className="mt-3 text-sm text-[#1D0B3A]/85 max-w-lg mx-auto">
+            <p className="mt-3 text-sm text-[#4B5675] max-w-lg mx-auto">
               {t.bottomCta.subtitle}
             </p>
 
             {selectedSubject && !contactDone && (
-              <div className="mt-4 text-xs font-semibold text-[#1D0B3A]">
+              <div className="mt-4 text-xs font-semibold text-[#0B56A4]">
                 {isEn ? 'Selected request:' : 'Demande sélectionnée :'} {selectedSubject}
               </div>
             )}
 
             <form
               onSubmit={handleContactSubmit}
-              className="mt-7 max-w-md mx-auto bg-white rounded-full p-1.5 flex items-center gap-2 shadow-md"
+              className="mt-7 max-w-md mx-auto bg-white rounded-full p-1.5 flex items-center gap-2 shadow-md border border-[#D4E3FC]"
             >
               <input
                 id="contact-email"
@@ -1187,32 +1193,32 @@ export function LandingPage() {
                 }}
                 placeholder={t.bottomCta.contactPlaceholder}
                 aria-label={t.bottomCta.contactPlaceholder}
-                className="flex-1 min-w-0 h-10 pl-4 pr-2 bg-transparent text-xs sm:text-sm text-[#1D0B3A] placeholder:text-[#7D7391] focus:outline-none"
+                className="flex-1 min-w-0 h-10 pl-4 pr-2 bg-transparent text-xs sm:text-sm text-[#050A38] placeholder:text-[#6E7996] focus:outline-none"
               />
               <button
                 type="submit"
-                className="h-10 px-5 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                className="h-10 px-5 rounded-full bg-[#0B56A4] hover:bg-[#094788] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
               >
                 {t.bottomCta.contactButton}
               </button>
             </form>
 
             {contactError && (
-              <p className="mt-3 text-xs font-semibold text-[#1D0B3A]">
+              <p className="mt-3 text-xs font-semibold text-[#050A38]">
                 {isEn ? 'Please enter a valid email address.' : 'Veuillez saisir une adresse e-mail valide.'}
               </p>
             )}
 
             {contactDone && (
-              <p className="mt-3 text-xs font-semibold text-[#1D0B3A]">
+              <p className="mt-3 text-xs font-semibold text-[#059669]">
                 {t.bottomCta.contactSuccess}
                 {selectedSubject ? ` (${selectedSubject})` : ''}
               </p>
             )}
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#1D0B3A]/90">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#050A38]/85">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0B56A4]" />
                 <span>{isEn ? 'Reply within 24h, 7 days a week' : 'Réponse sous 24h, 7j/7'}</span>
               </span>
               <a
@@ -1227,13 +1233,13 @@ export function LandingPage() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-[#0B56A4] transition-colors"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
+                <MessageCircle className="w-3.5 h-3.5 text-[#0B56A4]" />
                 <span>WhatsApp {t.footer.contactWhatsapp}</span>
               </a>
               <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-3.5 h-3.5 text-[#059669]" />
                 <span>{isEn ? 'Free custom quote' : 'Devis gratuit sans engagement'}</span>
               </span>
             </div>
@@ -1241,9 +1247,9 @@ export function LandingPage() {
         </section>
       </main>
 
-      {/* SECTION 10: Smooth Wave & Peeking Document Footer */}
-      <footer className="bg-white text-[#1D0B3A] mt-6">
-        {/* Smooth Lavender Wave + Proportional Peeking Document Dossier */}
+      {/* SECTION 10: WEMANTCHE Official Brand Wave & Peeking Document Footer */}
+      <footer className="bg-white text-white mt-6">
+        {/* Smooth Sapphire Blue Wave + Proportional Peeking WEMANTCHE Document */}
         <div className="relative w-full overflow-hidden pt-16 sm:pt-24">
           <svg
             aria-hidden="true"
@@ -1254,11 +1260,11 @@ export function LandingPage() {
           >
             <path
               d="M0,120 C240,185 460,165 720,138 C980,110 1210,182 1440,108 L1440,220 L0,220 Z"
-              fill="#9D62EE"
+              fill="#0B56A4"
             />
           </svg>
 
-          {/* Centered Peeking Document Dossier (fixed aspect ratio so it never distorts) */}
+          {/* Centered Peeking WEMANTCHE Document Dossier */}
           <svg
             aria-hidden="true"
             viewBox="0 0 320 190"
@@ -1273,8 +1279,8 @@ export function LandingPage() {
               height="160"
               rx="14"
               transform="rotate(-7 74 34)"
-              fill="#FAF2FF"
-              stroke="#1D0B3A"
+              fill="#EFF6FE"
+              stroke="#050A38"
               strokeWidth="5"
               strokeLinejoin="round"
             />
@@ -1283,7 +1289,7 @@ export function LandingPage() {
             <path
               d="M96 22 H200 L236 58 V192 H96 C88.268 192 82 185.732 82 178 V36 C82 28.268 88.268 22 96 22 Z"
               fill="#FFFFFF"
-              stroke="#1D0B3A"
+              stroke="#050A38"
               strokeWidth="5.5"
               strokeLinejoin="round"
             />
@@ -1291,21 +1297,37 @@ export function LandingPage() {
             {/* Folded Top-Right Corner */}
             <path
               d="M200 22 V50 C200 54.418 203.582 58 208 58 H236 L200 22 Z"
-              fill="#E7D8FB"
-              stroke="#1D0B3A"
+              fill="#DCEBFF"
+              stroke="#050A38"
               strokeWidth="5"
               strokeLinejoin="round"
             />
 
-            {/* Structured Document Header & Lines */}
-            <rect x="106" y="48" width="68" height="10" rx="5" fill="#1D0B3A" />
-            <rect x="106" y="72" width="104" height="7" rx="3.5" fill="#9D62EE" />
-            <rect x="106" y="90" width="90" height="7" rx="3.5" fill="#D9C7F5" />
-            <rect x="106" y="108" width="98" height="7" rx="3.5" fill="#D9C7F5" />
-            <rect x="106" y="126" width="70" height="7" rx="3.5" fill="#D9C7F5" />
+            {/* Authentic WEMANTCHE M+W Chevron Logo on Document Header */}
+            <path
+              d="M111 49 L118 39 L124 49 L130 39 L137 49"
+              stroke="#0B56A4"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M105 52 L112 62 L118 52 L124 62 L131 52"
+              stroke="#050A38"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <rect x="144" y="45" width="44" height="9" rx="4.5" fill="#050A38" />
 
-            {/* Approved Checkmark Seal Badge */}
-            <circle cx="122" cy="156" r="15" fill="#1D0B3A" />
+            {/* Structured Document Content Lines */}
+            <rect x="106" y="75" width="104" height="7" rx="3.5" fill="#0B56A4" />
+            <rect x="106" y="92" width="90" height="7" rx="3.5" fill="#C7DCFC" />
+            <rect x="106" y="109" width="98" height="7" rx="3.5" fill="#C7DCFC" />
+            <rect x="106" y="126" width="70" height="7" rx="3.5" fill="#C7DCFC" />
+
+            {/* Verified Emerald Seal Badge */}
+            <circle cx="122" cy="156" r="15" fill="#10B981" />
             <path
               d="M115.5 156 L120 160.5 L129 151.5"
               stroke="#FFFFFF"
@@ -1314,42 +1336,42 @@ export function LandingPage() {
               strokeLinejoin="round"
             />
 
-            {/* Animated Floating Pen */}
+            {/* Animated Sapphire Pen */}
             <g className="wm-pen-write">
               <path
                 d="M248 26 L266 44 L214 96 L188 104 L196 78 L248 26 Z"
-                fill="#9D62EE"
-                stroke="#1D0B3A"
+                fill="#0B56A4"
+                stroke="#050A38"
                 strokeWidth="4.5"
                 strokeLinejoin="round"
               />
-              <path d="M234 40 L252 58" stroke="#1D0B3A" strokeWidth="4" />
+              <path d="M234 40 L252 58" stroke="#050A38" strokeWidth="4" />
             </g>
           </svg>
         </div>
 
-        {/* Vibrant Lavender Footer Content Body */}
-        <div className="bg-[#9D62EE] text-[#1D0B3A]">
+        {/* Official WEMANTCHE Sapphire Blue Footer Body */}
+        <div className="bg-[#0B56A4] text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-8 sm:pb-10">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
               {/* Left Column: Navigation */}
               <div className="space-y-3">
-                <div className="font-display text-sm font-bold text-[#1D0B3A]">
+                <div className="font-display text-sm font-bold text-white">
                   Navigation
                 </div>
-                <ul className="space-y-1.5 text-sm font-medium text-[#1D0B3A]/90">
+                <ul className="space-y-1.5 text-sm font-medium text-white/90">
                   <li>
-                    <a href="#agence" className="hover:text-white transition-colors">
+                    <a href="#agence" className="hover:text-[#BFDBFE] transition-colors">
                       {t.nav.agency}
                     </a>
                   </li>
                   <li>
-                    <a href="#services" className="hover:text-white transition-colors">
+                    <a href="#services" className="hover:text-[#BFDBFE] transition-colors">
                       {t.nav.services}
                     </a>
                   </li>
                   <li>
-                    <a href="#methode" className="hover:text-white transition-colors">
+                    <a href="#methode" className="hover:text-[#BFDBFE] transition-colors">
                       {t.nav.method}
                     </a>
                   </li>
@@ -1358,14 +1380,14 @@ export function LandingPage() {
                       href={REDACTION_PLATFORM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1 hover:text-[#BFDBFE] transition-colors"
                     >
                       <span>Wemantche Rédaction</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </li>
                   <li>
-                    <a href="#faq" className="hover:text-white transition-colors">
+                    <a href="#faq" className="hover:text-[#BFDBFE] transition-colors">
                       {t.nav.faq}
                     </a>
                   </li>
@@ -1374,10 +1396,10 @@ export function LandingPage() {
 
               {/* Center Column: Say Hi! + Pill Chat CTA */}
               <div className="md:text-center space-y-3">
-                <div className="font-display text-sm font-bold text-[#1D0B3A]">
+                <div className="font-display text-sm font-bold text-white">
                   {isEn ? 'Say Hi!' : 'Disons bonjour !'}
                 </div>
-                <p className="text-sm font-medium text-[#1D0B3A]/90">
+                <p className="text-sm font-medium text-white/90">
                   {isEn ? 'Interested in working with us?' : 'Un projet de rédaction, CV ou devis ?'}
                 </p>
                 <div className="pt-1">
@@ -1385,13 +1407,13 @@ export function LandingPage() {
                     href={t.footer.contactWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold px-7 py-3 shadow-sm transition-all whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#050A38] hover:bg-[#091252] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold px-7 py-3 shadow-sm transition-all whitespace-nowrap"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>{isEn ? "Let's Chat!" : 'Discutons !'}</span>
                   </a>
                 </div>
-                <div className="pt-1 text-xs font-medium text-[#1D0B3A]/85">
+                <div className="pt-1 text-xs font-medium text-white/85">
                   <a href={`mailto:${t.footer.contactEmail}`} className="hover:underline">
                     {t.footer.contactEmail}
                   </a>
@@ -1408,7 +1430,7 @@ export function LandingPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp"
-                    className="w-10 h-10 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 text-white flex items-center justify-center transition-all"
+                    className="w-10 h-10 rounded-full bg-[#050A38] hover:bg-[#091252] border border-white/20 hover:-translate-y-0.5 text-white flex items-center justify-center transition-all"
                   >
                     <MessageCircle className="w-4 h-4" />
                   </a>
@@ -1417,14 +1439,14 @@ export function LandingPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.footer.contactFacebookLabel}
-                    className="w-10 h-10 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 text-white flex items-center justify-center transition-all font-display font-extrabold text-sm"
+                    className="w-10 h-10 rounded-full bg-[#050A38] hover:bg-[#091252] border border-white/20 hover:-translate-y-0.5 text-white flex items-center justify-center transition-all font-display font-extrabold text-sm"
                   >
                     f
                   </a>
                   <a
                     href={`mailto:${t.footer.contactEmail}`}
                     aria-label={t.footer.contactEmail}
-                    className="w-10 h-10 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 text-white flex items-center justify-center transition-all"
+                    className="w-10 h-10 rounded-full bg-[#050A38] hover:bg-[#091252] border border-white/20 hover:-translate-y-0.5 text-white flex items-center justify-center transition-all"
                   >
                     <Mail className="w-4 h-4" />
                   </a>
@@ -1433,25 +1455,25 @@ export function LandingPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Wemantche Rédaction"
-                    className="w-10 h-10 rounded-full bg-[#1D0B3A] hover:bg-[#31155F] hover:-translate-y-0.5 text-white flex items-center justify-center transition-all"
+                    className="w-10 h-10 rounded-full bg-[#050A38] hover:bg-[#091252] border border-white/20 hover:-translate-y-0.5 text-white flex items-center justify-center transition-all"
                   >
                     <Globe className="w-4 h-4" />
                   </a>
                 </div>
 
-                <div className="text-xs sm:text-sm font-bold text-[#1D0B3A]">
+                <div className="text-xs sm:text-sm font-bold text-white">
                   {t.footer.copyright}
                 </div>
 
                 <div className="flex flex-wrap items-center md:justify-end gap-2">
-                  <span className="inline-flex items-center gap-1.5 border border-[#1D0B3A]/75 rounded-md px-3 py-1.5 text-xs font-semibold text-[#1D0B3A]">
+                  <span className="inline-flex items-center gap-1.5 border border-white/45 rounded-md px-3 py-1.5 text-xs font-semibold text-white">
                     <MapPin className="w-3.5 h-3.5" />
                     <span>{t.footer.contactAddress}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
-                    className="border border-[#1D0B3A]/75 hover:bg-[#1D0B3A] hover:text-white rounded-md px-2.5 py-1.5 text-xs font-bold text-[#1D0B3A] transition-colors cursor-pointer"
+                    className="border border-white/45 hover:bg-white hover:text-[#050A38] rounded-md px-2.5 py-1.5 text-xs font-bold text-white transition-colors cursor-pointer"
                   >
                     {locale === 'fr' ? 'FR / EN' : 'EN / FR'}
                   </button>
@@ -1460,11 +1482,11 @@ export function LandingPage() {
             </div>
           </div>
 
-          {/* Giant Full-Width Edge-to-Edge Wordmark matching Reference Footer */}
+          {/* Giant Full-Width Edge-to-Edge WEMANTCHE Brand Wordmark */}
           <div className="max-w-7xl mx-auto px-2 sm:px-4 pt-2 pb-4 sm:pb-6 overflow-hidden">
             <div
               aria-hidden="true"
-              className="font-display font-black uppercase tracking-[-0.04em] text-[#1D0B3A] text-center leading-[0.84] select-none w-full"
+              className="font-display font-black uppercase tracking-[-0.04em] text-white text-center leading-[0.84] select-none w-full"
               style={{ fontSize: 'clamp(3.1rem, 14.5vw, 12.2rem)' }}
             >
               WEMANTCHE

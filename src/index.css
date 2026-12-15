@@ -16,7 +16,7 @@
     scroll-behavior: smooth;
     color-scheme: light only;
     background-color: #ffffff;
-    color: #1d0b3a;
+    color: #050a38;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -146,11 +146,11 @@
 .wm-hero-crescent {
   background: conic-gradient(
     from 110deg at 50% 50%,
-    rgba(164, 108, 245, 0.24) 0deg,
-    rgba(199, 166, 250, 0.15) 110deg,
+    rgba(11, 86, 164, 0.2) 0deg,
+    rgba(91, 155, 248, 0.16) 110deg,
     rgba(255, 255, 255, 0) 215deg,
-    rgba(164, 108, 245, 0.06) 310deg,
-    rgba(164, 108, 245, 0.24) 360deg
+    rgba(11, 86, 164, 0.06) 310deg,
+    rgba(11, 86, 164, 0.2) 360deg
   );
   -webkit-mask-image: radial-gradient(circle, transparent 41%, #000 42%, #000 68%, transparent 69%);
   mask-image: radial-gradient(circle, transparent 41%, #000 42%, #000 68%, transparent 69%);
