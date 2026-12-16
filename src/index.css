@@ -166,13 +166,13 @@
 .wm-hero-fluted-ribs {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.22) 0px,
-    rgba(191, 219, 254, 0.16) 2px,
-    rgba(147, 197, 253, 0.05) 7px,
-    rgba(5, 10, 56, 0.12) 13px,
-    rgba(2, 5, 29, 0.54) 19px,
-    rgba(2, 4, 24, 0.72) 22px,
-    rgba(255, 255, 255, 0.22) 23px
+    rgba(255, 255, 255, 0.2) 0px,
+    rgba(191, 219, 254, 0.14) 5px,
+    rgba(147, 197, 253, 0.04) 18px,
+    rgba(5, 10, 56, 0.16) 36px,
+    rgba(2, 5, 29, 0.5) 54px,
+    rgba(2, 4, 24, 0.68) 62px,
+    rgba(255, 255, 255, 0.2) 64px
   );
   mix-blend-mode: hard-light;
 }
@@ -181,10 +181,10 @@
   background-image:
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.09) 0px,
-      rgba(255, 255, 255, 0) 6px,
-      rgba(3, 6, 36, 0.26) 17px,
-      rgba(255, 255, 255, 0.09) 23px
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0) 18px,
+      rgba(3, 6, 36, 0.24) 48px,
+      rgba(255, 255, 255, 0.08) 64px
     ),
     radial-gradient(ellipse 68% 60% at 50% 48%, rgba(5, 10, 56, 0.44) 0%, rgba(5, 10, 56, 0.16) 65%, rgba(5, 10, 56, 0.32) 100%);
 }
