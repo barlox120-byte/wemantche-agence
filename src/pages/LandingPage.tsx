@@ -890,11 +890,11 @@ export function LandingPage() {
               >
                 {isEn ? (
                   <>
-                    Client Quotes &amp; <span className="text-[#059669]">Proformas Built to Close</span>
+                    Client Quotes &amp; <span className="text-[#0B56A4]">Proformas Built to Close</span>
                   </>
                 ) : (
                   <>
-                    Devis &amp; Proformas <span className="text-[#059669]">prêts à signer</span>
+                    Devis &amp; Proformas <span className="text-[#0B56A4]">prêts à signer</span>
                   </>
                 )}
               </h2>
