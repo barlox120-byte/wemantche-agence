@@ -152,6 +152,14 @@
   }
 }
 
+.wm-hero-editorial-canvas {
+  background-color: #ebf3ff;
+  background-image:
+    radial-gradient(ellipse 62% 58% at 14% 18%, rgba(255, 255, 255, 0.85) 0%, rgba(235, 243, 255, 0) 70%),
+    radial-gradient(ellipse 52% 58% at 88% 22%, rgba(191, 219, 254, 0.52) 0%, rgba(220, 233, 255, 0) 72%),
+    linear-gradient(145deg, #f3f8ff 0%, #e5f0ff 54%, #dce9ff 100%);
+}
+
 .wm-hero-fluted-wave {
   background-color: #050a38;
   background-image:
@@ -174,8 +182,6 @@
     rgba(2, 4, 24, 0.64) 62px,
     rgba(255, 255, 255, 0.24) 64px
   );
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 92%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 92%);
   mix-blend-mode: hard-light;
 }
 
@@ -189,8 +195,6 @@
       rgba(255, 255, 255, 0.08) 64px
     ),
     radial-gradient(ellipse 75% 68% at 50% 60%, rgba(5, 10, 56, 0.24) 0%, rgba(5, 10, 56, 0.14) 65%, rgba(5, 10, 56, 0.36) 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 94%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 94%);
 }
 
 @keyframes wmLightBreathe {
@@ -345,30 +349,14 @@
 
 .wm-agence-surface {
   background-color: #ffffff;
-  background-image: radial-gradient(
-    ellipse 70% 240px at 50% 0%,
-    rgba(219, 234, 254, 0.42) 0%,
-    rgba(239, 246, 255, 0.22) 48%,
-    rgba(255, 255, 255, 0) 100%
-  );
-}
-
-.wm-agence-studio-band {
-  background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 68% 180px at 50% 170px, rgba(56, 189, 248, 0.22) 0%, rgba(11, 86, 164, 0.16) 46%, rgba(5, 10, 56, 0) 80%),
-    radial-gradient(ellipse 64% 180px at 50% calc(100% - 170px), rgba(56, 189, 248, 0.16) 0%, rgba(11, 86, 164, 0.12) 48%, rgba(255, 255, 255, 0) 80%),
+    radial-gradient(ellipse 68% 36% at 50% 42%, rgba(191, 219, 254, 0.34) 0%, rgba(219, 234, 254, 0.16) 48%, rgba(255, 255, 255, 0) 78%),
     linear-gradient(
       180deg,
-      #ffffff 0px,
-      #e6f0fe 44px,
-      #93c5fd 100px,
-      #0b2c6b 168px,
-      #040822 244px,
-      #040822 calc(100% - 280px),
-      #0b2c6b calc(100% - 196px),
-      #93c5fd calc(100% - 116px),
-      #e6f0fe calc(100% - 54px),
+      #e4eeff 0%,
+      #eef4ff 14%,
+      #f5f9ff 34%,
+      #f8fbff 66%,
       #ffffff 100%
     );
 }

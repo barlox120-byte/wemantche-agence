@@ -1,6 +1,8 @@
 {
   "name": "WEMANTCHE Core",
-  "description": "Plateforme-mère SaaS centralisant les comptes utilisateurs, le SSO multi-sous-domaines, le portefeuille de points unifié, les paiements et le catalogue d'outils.",
+  "description": "Plateforme-mère SaaS centralisant les comptes utilisateurs, le SSO multi-sous-domaines, le portefeuille de points unifié, les paiements et le catalogue d\u0027outils.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
