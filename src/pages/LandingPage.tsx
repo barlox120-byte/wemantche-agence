@@ -383,33 +383,6 @@ export function LandingPage() {
     },
   ];
 
-  const regionalProof = [
-    {
-      name: 'Koffi A.',
-      role: isEn ? 'Commercial Director · Cotonou' : 'Directeur commercial · Cotonou',
-      service: 'Wemantche Devis',
-      quote: isEn
-        ? 'Our proforma templates and B2B offer decks were delivered in 36 hours with zero rework needed. Prospects reply noticeably faster.'
-        : 'Nos modèles de proformas et notre offre B2B ont été livrés en 36h, clairs et immédiatement exploitables devant nos clients.',
-    },
-    {
-      name: 'Aïssatou D.',
-      role: isEn ? 'Finance Manager · Dakar' : 'Responsable financière · Dakar',
-      service: 'Wemantche CV',
-      quote: isEn
-        ? 'My ATS resume and cover letter transformed my application callback rate across international NGOs within two weeks.'
-        : 'Mon CV ATS et ma lettre de motivation ont débloqué plusieurs entretiens auprès d’organisations internationales en deux semaines.',
-    },
-    {
-      name: 'Marc-Antoine K.',
-      role: isEn ? 'Founder · Abidjan' : 'Dirigeant PME · Abidjan',
-      service: 'Wemantche Rédaction',
-      quote: isEn
-        ? 'Ordering our website copy and corporate letters through redaction.wemantche.com was straightforward, crisp, and delivered on time.'
-        : 'La rédaction de nos pages web et courriers officiels via redaction.wemantche.com a été fluide, rigoureuse et livrée dans les temps.',
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-white text-[#050A38]">
       {/* Strict 3-Zone Floating Glass Editorial Header */}
@@ -1246,46 +1219,6 @@ export function LandingPage() {
                 </article>
               );
             })}
-          </div>
-        </section>
-
-        {/* SECTION 7: Regional Client Proof Strip (Cotonou, Dakar, Abidjan) */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 border-t border-[#EBF1FA]">
-          <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
-            <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
-              style={{ textWrap: 'balance' }}
-            >
-              {isEn ? (
-                <>
-                  Trusted across <span className="text-[#0B56A4]">West Africa &amp; beyond</span>
-                </>
-              ) : (
-                <>
-                  Adopté par les professionnels <span className="text-[#0B56A4]">de la région</span>
-                </>
-              )}
-            </h2>
-          </div>
-
-          <div className="mt-10 grid md:grid-cols-3 gap-6">
-            {regionalProof.map((item, index) => (
-              <div
-                key={item.name}
-                data-reveal
-                style={{ transitionDelay: `${index * 80}ms` }}
-                className="wm-reveal p-6 rounded-[20px] bg-white border border-[#E1EAF8] space-y-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#A9C9FA] hover:shadow-md hover:shadow-[#0B56A4]/10"
-              >
-                <div className="flex items-center justify-between text-xs text-[#4B5675]">
-                  <span className="font-bold text-[#050A38]">{item.name}</span>
-                  <span>{item.service}</span>
-                </div>
-                <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
-                  “{item.quote}”
-                </p>
-                <div className="text-xs text-[#6E7996]">{item.role}</div>
-              </div>
-            ))}
           </div>
         </section>
 
