@@ -129,6 +129,17 @@ export interface TranslationDictionary {
     selectButton: string;
     note: string;
   };
+  testimonialsSection: {
+    heading: string;
+    subtitle: string;
+    items: {
+      pole: string;
+      deliverable: string;
+      quote: string;
+      author: string;
+      role: string;
+    }[];
+  };
   faqSection: {
     heading: string;
     subtitle: string;

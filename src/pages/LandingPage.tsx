@@ -174,43 +174,43 @@ export function LandingPage() {
       icon: PenTool,
       title: isEn ? 'Web & Corporate Copywriting' : 'Rédaction web & corporate',
       desc: isEn
-        ? 'Articles, landing pages, executive speeches, and formal letters crafted to match your exact audience.'
-        : 'Articles, pages d’entreprise, discours et courriers officiels rédigés avec précision selon votre audience.',
+        ? 'SEO articles, website pages, executive speeches, and formal letters written in the exact voice of your organization.'
+        : 'Articles SEO, pages web, discours et courriers officiels rédigés avec justesse selon la voix de votre organisation.',
     },
     {
       icon: Briefcase,
-      title: isEn ? 'ATS-Optimized Resumes' : 'CV modernes compatibles ATS',
+      title: isEn ? 'ATS-Optimized Resumes' : 'CV stratégiques compatibles ATS',
       desc: isEn
-        ? 'Clean typography engineered to pass automated recruitment software while standing out to hiring managers.'
-        : 'Mise en page claire conçue pour passer les logiciels de tri ATS et convaincre les recruteurs dès le premier coup d’œil.',
+        ? 'Structured layout engineered to clear automated ATS filters and convince hiring managers within seconds.'
+        : 'Architecture claire conçue pour passer les filtres automatiques ATS et retenir l’attention des recruteurs en quelques secondes.',
     },
     {
       icon: Receipt,
       title: isEn ? 'Itemized Quotes & Proformas' : 'Devis & proformas prêts à signer',
       desc: isEn
-        ? 'Structured commercial proposals and itemized FCFA budgets that accelerate client approval.'
-        : 'Propositions commerciales structurées et chiffrées en FCFA pour accélérer la signature de vos prospects.',
+        ? 'Line-by-line FCFA or EUR proposals with clear terms and timelines built to turn inquiries into signed contracts.'
+        : 'Propositions chiffrées en FCFA ou EUR avec délais et conditions nettes pour transformer chaque demande en contrat signé.',
     },
     {
       icon: FileCheck2,
       title: isEn ? 'Senior Human Proofreading' : 'Relecture senior & ton maîtrisé',
       desc: isEn
-        ? 'Every sentence is reviewed for spelling, clarity, and persuasive rhythm before delivery.'
-        : 'Chaque phrase est relue et affinée sur le plan orthographique, syntaxique et argumentatif avant envoi.',
+        ? 'Every draft is reviewed line by line for spelling, flow, and persuasive clarity before delivery.'
+        : 'Chaque texte est relu ligne par ligne sur le plan orthotypographique, stylistique et argumentatif avant remise.',
     },
     {
       icon: Clock,
-      title: isEn ? 'Fast 24h–48h Turnaround' : 'Livraison rapide sous 24h à 48h',
+      title: isEn ? 'Reliable 24h–48h Turnaround' : 'Livraison fiable sous 24h à 48h',
       desc: isEn
-        ? 'Receive ready-to-use high-definition PDF and editable Word files on a reliable schedule.'
-        : 'Recevez vos livrables finalisés en PDF haute définition et Word modifiable dans des délais tenus.',
+        ? 'Receive print-ready HD PDF and editable Word files on a firm schedule with zero follow-up stress.'
+        : 'Recevez vos fichiers finalisés en PDF haute définition et Word modifiable dans des délais tenus à la lettre.',
     },
     {
       icon: Globe,
       title: isEn ? 'Benin, West Africa & Global' : 'Bénin, Afrique de l’Ouest & Monde',
       desc: isEn
-        ? 'Serving Cotonou, Abidjan, Dakar, Lomé, and international clients with seamless online coordination.'
-        : 'Accompagnement fluide à Cotonou, Abidjan, Dakar, Lomé et à l’international, 100 % à distance.',
+        ? 'Seamless remote coordination across Cotonou, Abidjan, Dakar, Lomé, and international diaspora markets.'
+        : 'Coordination fluide 100 % à distance à Cotonou, Abidjan, Dakar, Lomé et auprès de la diaspora internationale.',
     },
   ];
 
@@ -372,13 +372,13 @@ export function LandingPage() {
                 <>
                   Copy that <span className="text-[#7DD3FC]">persuades,</span>
                   <br />
-                  resumes &amp; quotes <span className="text-[#7DD3FC]">that win.</span>
+                  resumes &amp; quotes <span className="text-[#7DD3FC]">that close.</span>
                 </>
               ) : (
                 <>
                   Des écrits qui <span className="text-[#7DD3FC]">convainquent,</span>
                   <br />
-                  des CV &amp; devis <span className="text-[#7DD3FC]">gagnants.</span>
+                  des CV &amp; devis <span className="text-[#7DD3FC]">qui concluent.</span>
                 </>
               )}
             </h1>
@@ -435,11 +435,11 @@ export function LandingPage() {
               >
                 {isEn ? (
                   <>
-                    How <span className="text-[#0B56A4]">WEMANTCHE</span> Sharpens Your Documents
+                    How <span className="text-[#0B56A4]">WEMANTCHE</span> gives weight to every file
                   </>
                 ) : (
                   <>
-                    Comment <span className="text-[#0B56A4]">WEMANTCHE</span> valorise vos écrits et dossiers
+                    Comment <span className="text-[#0B56A4]">WEMANTCHE</span> donne du poids à chaque document
                   </>
                 )}
               </h2>
@@ -451,7 +451,7 @@ export function LandingPage() {
                   href="#services"
                   className="h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-all whitespace-nowrap shrink-0"
                 >
-                  {isEn ? 'Explore 3 divisions' : 'Découvrir nos 3 pôles'}
+                  {isEn ? 'Explore our 3 divisions' : 'Découvrir nos 3 pôles'}
                 </a>
               </div>
             </div>
@@ -497,456 +497,27 @@ export function LandingPage() {
               );
             })}
           </div>
-        </section>
 
-        {/* SECTION 3: Spotlight Card 1 — Wemantche Rédaction */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-5 lg:py-7">
+          {/* Key Metrics Strip (Social Proof & Quantitative Precision) */}
           <div
             data-reveal
-            className="wm-reveal wm-card-3d-blue group/card relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F4F8FF] to-[#E6F0FE] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#CFE1FD]"
+            className="wm-reveal mt-16 pt-12 border-t border-[#EBF1FA] grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10"
           >
-            {/* Ambient Luminous Sapphire Glow Halos */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#60A5FA]/30 blur-3xl opacity-75 transition-opacity duration-500 group-hover/card:opacity-100"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -left-12 w-72 h-72 rounded-full bg-[#0B56A4]/15 blur-3xl opacity-70 transition-opacity duration-500 group-hover/card:opacity-95"
-            />
-
-            <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-5 relative flex justify-center">
-                <div className="group relative w-full max-w-sm transition-transform duration-300 group-hover/card:-translate-y-1">
-                  {!writerImgFailed ? (
-                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#DCE9FD] shadow-[0_18px_38px_-14px_rgba(11,86,164,0.28)]">
-                      <img
-                        src={wemantcheWriterBlue}
-                        alt={isEn ? 'Wemantche Rédaction copywriting specialist' : 'Rédactrice professionnelle Wemantche Rédaction'}
-                        width={720}
-                        height={720}
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        onError={() => setWriterImgFailed(true)}
-                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#DCE9FD] flex flex-col items-center justify-center gap-3 text-[#050A38]">
-                      <FileText className="w-10 h-10 text-[#0B56A4]" />
-                      <span className="font-display font-bold text-sm">Wemantche Rédaction</span>
-                    </div>
-                  )}
-
-                  {/* Crisp Glowing Sapphire Brand Snippet */}
-                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#0B56A4] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(11,86,164,0.5)] wm-float-card">
-                    <div className="text-xs font-semibold leading-snug">
-                      {isEn ? 'Web copy, articles & formal letters' : 'Rédaction web, articles & courriers pro'}
-                    </div>
-                    <div className="mt-1.5 text-[11px] text-white/85">
-                      redaction.wemantche.com
-                    </div>
-                  </div>
+            {t.bento.whyMetrics.map((metric) => (
+              <div key={metric.value} className="space-y-2">
+                <div className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#050A38] tabular-nums">
+                  {metric.value}
                 </div>
-              </div>
-
-              <div className="lg:col-span-7 space-y-5">
-                <h2
-                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
-                  style={{ textWrap: 'balance' }}
-                >
-                  {isEn ? (
-                    <>
-                      Dedicated <span className="text-[#0B56A4]">Copywriting</span> Platform
-                    </>
-                  ) : (
-                    <>
-                      Plateforme <span className="text-[#0B56A4]">Rédaction Pro</span> &amp; Contenus
-                    </>
-                  )}
-                </h2>
-                <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
-                  {isEn
-                    ? 'Order website pages, long-form articles, academic or business documents, and official correspondence directly through our dedicated Wemantche Rédaction platform.'
-                    : 'Commandez vos articles de fond, textes de sites web, dossiers professionnels ou académiques et courriers officiels directement depuis notre plateforme dédiée Wemantche Rédaction.'}
+                <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
+                  {metric.description}
                 </p>
-                <div className="pt-1">
-                  <a
-                    href={REDACTION_PLATFORM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0B56A4] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_24px_-8px_rgba(11,86,164,0.45)] whitespace-nowrap shrink-0"
-                  >
-                    <span>{isEn ? 'Open Wemantche Rédaction' : 'Accéder à la plateforme'}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </a>
-                </div>
               </div>
-            </div>
+            ))}
           </div>
         </section>
 
-        {/* SECTION 4: Spotlight Card 2 — Wemantche CV */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-5 lg:py-7">
-          <div
-            data-reveal
-            className="wm-reveal wm-card-3d-indigo group/card relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F5F6FF] to-[#E8EBFE] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#D4DAFE]"
-          >
-            {/* Ambient Luminous Indigo Glow Halos */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -left-16 w-80 h-80 rounded-full bg-[#818CF8]/30 blur-3xl opacity-75 transition-opacity duration-500 group-hover/card:opacity-100"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -right-12 w-72 h-72 rounded-full bg-[#4F46E5]/15 blur-3xl opacity-70 transition-opacity duration-500 group-hover/card:opacity-95"
-            />
-
-            <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
-                <h2
-                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
-                  style={{ textWrap: 'balance' }}
-                >
-                  {isEn ? (
-                    <>
-                      ATS-Ready <span className="text-[#4F46E5]">Resumes</span> &amp; Cover Letters
-                    </>
-                  ) : (
-                    <>
-                      CV modernes <span className="text-[#4F46E5]">compatibles ATS</span> &amp; Lettres
-                    </>
-                  )}
-                </h2>
-                <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
-                  {isEn
-                    ? 'From executive ATS-compatible resumes to targeted cover letters and LinkedIn summaries, our career specialists highlight your measurable impact within 24 to 48 hours.'
-                    : 'Du CV exécutif optimisé pour les logiciels de recrutement ATS jusqu’à la lettre de motivation ciblée, nos spécialistes valorisent votre parcours pour décrocher plus d’entretiens en 24 à 48h.'}
-                </p>
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={() => scrollToContact('Wemantche CV')}
-                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#4F46E5] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_24px_-8px_rgba(79,70,229,0.45)] whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>{isEn ? 'Order an ATS resume' : 'Commander mon CV ATS'}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 relative flex justify-center order-1 lg:order-2">
-                <div className="group relative w-full max-w-sm transition-transform duration-300 group-hover/card:-translate-y-1">
-                  {!careerImgFailed ? (
-                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#DDE3FE] shadow-[0_18px_38px_-14px_rgba(79,70,229,0.28)]">
-                      <img
-                        src={editorialCareerSpecialist}
-                        alt={isEn ? 'Wemantche CV specialist' : 'Spécialiste CV ATS Wemantche CV'}
-                        width={720}
-                        height={720}
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        onError={() => setCareerImgFailed(true)}
-                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#DDE3FE] flex flex-col items-center justify-center gap-3 text-[#050A38]">
-                      <Briefcase className="w-10 h-10 text-[#4F46E5]" />
-                      <span className="font-display font-bold text-sm">Wemantche CV</span>
-                    </div>
-                  )}
-
-                  {/* Sleek Glowing Indigo Career Card */}
-                  <div className="sm:absolute sm:-bottom-4 sm:-right-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#4F46E5] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(79,70,229,0.5)] space-y-1.5 wm-float-card">
-                    <div className="text-xs font-semibold">
-                      {isEn ? 'ATS & Recruiter Ready' : 'Structure ATS & Carrière'}
-                    </div>
-                    <div className="flex items-center gap-2 text-[11px] text-white/85">
-                      <span>PDF HD</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Word (.docx)</span>
-                      <span aria-hidden="true">·</span>
-                      <span>24–48h</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4B: Spotlight Card 3 — Wemantche Devis */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16 lg:pt-7 lg:pb-24">
-          <div
-            data-reveal
-            className="wm-reveal wm-card-3d-emerald group/card relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F2FBF7] to-[#E2F7EE] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#C3EEDB]"
-          >
-            {/* Ambient Luminous Emerald Glow Halos */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#34D399]/30 blur-3xl opacity-75 transition-opacity duration-500 group-hover/card:opacity-100"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -left-12 w-72 h-72 rounded-full bg-[#059669]/15 blur-3xl opacity-70 transition-opacity duration-500 group-hover/card:opacity-95"
-            />
-
-            <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-5 relative flex justify-center">
-                <div className="group relative w-full max-w-sm transition-transform duration-300 group-hover/card:-translate-y-1">
-                  {!devisImgFailed ? (
-                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#D4F2E5] shadow-[0_18px_38px_-14px_rgba(5,150,105,0.26)]">
-                      <img
-                        src={wemantcheDevisEmerald}
-                        alt={isEn ? 'Wemantche Devis B2B proposal and proforma specialist' : 'Spécialiste devis et factures proformas Wemantche Devis'}
-                        width={720}
-                        height={720}
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        onError={() => setDevisImgFailed(true)}
-                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#D4F2E5] flex flex-col items-center justify-center gap-3 text-[#050A38]">
-                      <Receipt className="w-10 h-10 text-[#059669]" />
-                      <span className="font-display font-bold text-sm">Wemantche Devis</span>
-                    </div>
-                  )}
-
-                  {/* Crisp Glowing Emerald Commercial Card */}
-                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#059669] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(5,150,105,0.5)] space-y-1.5 wm-float-card">
-                    <div className="text-xs font-semibold leading-snug">
-                      {isEn ? 'Quotes, Proformas & B2B Offers' : 'Devis, Proformas & Offres B2B'}
-                    </div>
-                    <div className="flex items-center gap-2 text-[11px] text-white/85">
-                      <span>FCFA / EUR</span>
-                      <span aria-hidden="true">·</span>
-                      <span>PDF &amp; Word</span>
-                      <span aria-hidden="true">·</span>
-                      <span>24–48h</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 space-y-5">
-                <h2
-                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
-                  style={{ textWrap: 'balance' }}
-                >
-                  {isEn ? (
-                    <>
-                      Client Quotes &amp; <span className="text-[#059669]">Proformas Built to Close</span>
-                    </>
-                  ) : (
-                    <>
-                      Devis &amp; Proformas <span className="text-[#059669]">prêts à signer</span>
-                    </>
-                  )}
-                </h2>
-                <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
-                  {isEn
-                    ? 'Itemized line-by-line FCFA or EUR breakdowns, milestone schedules, clear payment terms, and executive formatting designed to turn prospects into signed contracts.'
-                    : 'Chiffrage détaillé en FCFA ou EUR, calendrier d’exécution, conditions de règlement nettes et mise en page soignée : transformez chaque demande de prix en offre B2B qui rassure et conclut.'}
-                </p>
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={() => scrollToContact('Wemantche Devis')}
-                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#059669] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_24px_-8px_rgba(5,150,105,0.45)] whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>{isEn ? 'Request a B2B quote' : 'Demander un devis pro'}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 5: WEMANTCHE Midnight Navy Staggered Pinboard Method Flow */}
-        <section
-          id="methode"
-          className="scroll-mt-24 relative overflow-hidden bg-[#050A38] text-white py-20 sm:py-24 lg:py-28"
-        >
-          {/* Atmospheric Sapphire & Indigo Ambient Glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage:
-                'radial-gradient(ellipse 65% 42% at 50% 8%, rgba(11, 86, 164, 0.36) 0%, rgba(5, 10, 56, 0) 72%), radial-gradient(ellipse 52% 45% at 85% 78%, rgba(79, 70, 229, 0.22) 0%, rgba(5, 10, 56, 0) 72%), radial-gradient(ellipse 46% 38% at 15% 58%, rgba(16, 185, 129, 0.14) 0%, rgba(5, 10, 56, 0) 70%)',
-            }}
-          />
-
-          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
-            {/* Centered Header */}
-            <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
-              <h2
-                className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.12]"
-                style={{ textWrap: 'balance' }}
-              >
-                {isEn ? (
-                  <>
-                    4 clear steps, <span className="text-[#60A5FA]">in order.</span>
-                  </>
-                ) : (
-                  <>
-                    Les 4 étapes, <span className="text-[#60A5FA]">dans l’ordre.</span>
-                  </>
-                )}
-              </h2>
-              <p className="mt-3.5 text-sm sm:text-base text-[#BFD7FA]/85 max-w-xl mx-auto leading-relaxed">
-                {t.howItWorks.subtitle}
-              </p>
-            </div>
-
-            {/* Staggered Zigzag Pinboard Cards with Curved Dashed Connectors */}
-            <div className="mt-14 sm:mt-16 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-24 lg:gap-x-32 md:gap-y-0">
-              {t.howItWorks.steps.map((step, index) => {
-                const isRight = index % 2 === 1;
-                const hasNext = index < t.howItWorks.steps.length - 1;
-
-                const pinStyles = [
-                  {
-                    bg: 'radial-gradient(circle at 32% 30%, #93C5FD 0%, #0B56A4 55%, #051E4A 100%)',
-                    glow: '0 6px 14px rgba(11, 86, 164, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
-                    numColor: 'text-[#60A5FA]/50',
-                  },
-                  {
-                    bg: 'radial-gradient(circle at 32% 30%, #C7D2FE 0%, #4F46E5 55%, #27227A 100%)',
-                    glow: '0 6px 14px rgba(79, 70, 229, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
-                    numColor: 'text-[#818CF8]/55',
-                  },
-                  {
-                    bg: 'radial-gradient(circle at 32% 30%, #A7F3D0 0%, #059669 55%, #024331 100%)',
-                    glow: '0 6px 14px rgba(5, 150, 105, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
-                    numColor: 'text-[#34D399]/50',
-                  },
-                  {
-                    bg: 'radial-gradient(circle at 32% 30%, #BAE6FD 0%, #0284C7 55%, #052D58 100%)',
-                    glow: '0 6px 14px rgba(56, 189, 248, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
-                    numColor: 'text-[#38BDF8]/50',
-                  },
-                ];
-                const pin = pinStyles[index % pinStyles.length];
-
-                const gridPlacement =
-                  index === 0
-                    ? 'md:col-start-1 md:row-start-1 md:-rotate-[1.2deg]'
-                    : index === 1
-                      ? 'md:col-start-2 md:row-start-2 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]'
-                      : index === 2
-                        ? 'md:col-start-1 md:row-start-3 md:-mt-10 lg:-mt-12 md:-rotate-[1deg]'
-                        : 'md:col-start-2 md:row-start-4 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]';
-
-                return (
-                  <div
-                    key={step.number}
-                    data-reveal
-                    style={{ transitionDelay: `${index * 90}ms` }}
-                    className={`wm-reveal relative ${gridPlacement}`}
-                  >
-                    {/* Curved Dashed SVG Connector Bridging Center Gutter */}
-                    {hasNext && !isRight && (
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 120 110"
-                        fill="none"
-                        className="pointer-events-none hidden md:block absolute left-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#60A5FA]/45"
-                      >
-                        <path
-                          d="M4 14 C 52 14, 58 92, 112 92"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeDasharray="4 5"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M105 87 L113 92 L106 97"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    )}
-
-                    {hasNext && isRight && (
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 120 110"
-                        fill="none"
-                        className="pointer-events-none hidden md:block absolute right-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#60A5FA]/45"
-                      >
-                        <path
-                          d="M116 14 C 68 14, 62 92, 8 92"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeDasharray="4 5"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M15 87 L7 92 L14 97"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    )}
-
-                    {/* Double-Bordered Studio Pinboard Card */}
-                    <div className="group relative rounded-[20px] bg-[#08124A]/95 border border-[#253C8A]/85 p-2.5 shadow-[0_26px_54px_-16px_rgba(2,5,29,0.85)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1.5 hover:border-[#60A5FA]/60">
-                      {/* Glossy 3D Brand Pushpin */}
-                      <span
-                        aria-hidden="true"
-                        className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full z-20 transition-transform duration-300 group-hover:scale-110"
-                        style={{
-                          background: pin.bg,
-                          boxShadow: pin.glow,
-                        }}
-                      />
-
-                      {/* Inner Recessed Hairline Frame */}
-                      <div className="rounded-[13px] border border-white/[0.08] bg-[#0B175B]/55 px-6 py-6 sm:px-7 sm:py-7 text-left">
-                        <div className={`font-display text-3xl sm:text-[2.1rem] font-extrabold tabular-nums tracking-tight leading-none ${pin.numColor}`}>
-                          {step.number.replace('.', '')}
-                        </div>
-                        <h3 className="mt-3 font-display text-lg sm:text-xl font-bold text-white leading-snug">
-                          {step.title}
-                        </h3>
-                        <p className="mt-2 text-xs sm:text-sm text-[#C7D7F2]/85 leading-relaxed">
-                          {step.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Bottom Method CTA */}
-            <div className="mt-14 sm:mt-16 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => scrollToContact()}
-                className="group h-11 px-7 rounded-full bg-white hover:bg-[#EFF6FE] hover:-translate-y-0.5 active:scale-[0.98] text-[#050A38] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer shadow-[0_14px_32px_-8px_rgba(96,165,250,0.4)] whitespace-nowrap shrink-0"
-              >
-                <span>{isEn ? 'Submit my brief' : 'Confier mon document'}</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-              <span className="text-xs font-medium text-[#BFDBFE]/80">
-                {isEn ? 'PDF & Word · 2 revisions included' : 'PDF HD & Word · 2 retouches incluses'}
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 6: 3 Official WEMANTCHE Divisions Showcase */}
-        <section id="services" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#EBF1FA]">
+        {/* SECTION 3: 3 Official WEMANTCHE Divisions Overview */}
+        <section id="services" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-10 lg:pt-24 lg:pb-12 border-t border-[#EBF1FA]">
           <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
             <h2
               className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
@@ -954,11 +525,11 @@ export function LandingPage() {
             >
               {isEn ? (
                 <>
-                  More impact across <span className="text-[#0B56A4]">every deliverable.</span>
+                  Three specialized divisions, <span className="text-[#0B56A4]">one standard.</span>
                 </>
               ) : (
                 <>
-                  Trois pôles experts pour <span className="text-[#0B56A4]">tous vos documents.</span>
+                  Trois pôles spécialisés, <span className="text-[#0B56A4]">une même exigence.</span>
                 </>
               )}
             </h2>
@@ -1317,7 +888,512 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 8: Minimalist + / - Hairline FAQ Accordion */}
+        {/* SECTION 4A: Spotlight Card 1 — Wemantche Rédaction */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-5 lg:pt-6 lg:pb-7">
+          <div
+            data-reveal
+            className="wm-reveal wm-card-3d-blue group/card relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F4F8FF] to-[#E6F0FE] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#CFE1FD]"
+          >
+            {/* Ambient Luminous Sapphire Glow Halos */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#60A5FA]/30 blur-3xl opacity-75 transition-opacity duration-500 group-hover/card:opacity-100"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-12 w-72 h-72 rounded-full bg-[#0B56A4]/15 blur-3xl opacity-70 transition-opacity duration-500 group-hover/card:opacity-95"
+            />
+
+            <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-5 relative flex justify-center">
+                <div className="group relative w-full max-w-sm transition-transform duration-300 group-hover/card:-translate-y-1">
+                  {!writerImgFailed ? (
+                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#DCE9FD] shadow-[0_18px_38px_-14px_rgba(11,86,164,0.28)]">
+                      <img
+                        src={wemantcheWriterBlue}
+                        alt={isEn ? 'Wemantche Rédaction copywriting specialist' : 'Rédactrice professionnelle Wemantche Rédaction'}
+                        width={720}
+                        height={720}
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() => setWriterImgFailed(true)}
+                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#DCE9FD] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                      <FileText className="w-10 h-10 text-[#0B56A4]" />
+                      <span className="font-display font-bold text-sm">Wemantche Rédaction</span>
+                    </div>
+                  )}
+
+                  {/* Crisp Glowing Sapphire Brand Snippet */}
+                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#0B56A4] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(11,86,164,0.5)] wm-float-card">
+                    <div className="text-xs font-semibold leading-snug">
+                      {isEn ? 'Web copy, articles & formal letters' : 'Rédaction web, articles & courriers pro'}
+                    </div>
+                    <div className="mt-1.5 text-[11px] text-white/85">
+                      redaction.wemantche.com
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <h2
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {isEn ? (
+                    <>
+                      Dedicated <span className="text-[#0B56A4]">Copywriting</span> Platform
+                    </>
+                  ) : (
+                    <>
+                      Plateforme <span className="text-[#0B56A4]">Rédaction Pro</span> &amp; Contenus
+                    </>
+                  )}
+                </h2>
+                <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
+                  {isEn
+                    ? 'Order SEO articles, website copy, executive dossiers, and official correspondence directly on our dedicated Wemantche Rédaction platform—crafted to match your exact tone.'
+                    : 'Commandez vos articles SEO, pages de site web, dossiers institutionnels et courriers officiels directement sur notre espace dédié Wemantche Rédaction, rédigés sur mesure dans le ton de votre marque.'}
+                </p>
+                <div className="pt-1">
+                  <a
+                    href={REDACTION_PLATFORM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0B56A4] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_24px_-8px_rgba(11,86,164,0.45)] whitespace-nowrap shrink-0"
+                  >
+                    <span>{isEn ? 'Open Wemantche Rédaction' : 'Accéder à la plateforme'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4B: Spotlight Card 2 — Wemantche CV */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-5 lg:py-7">
+          <div
+            data-reveal
+            className="wm-reveal wm-card-3d-indigo group/card relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F5F6FF] to-[#E8EBFE] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#D4DAFE]"
+          >
+            {/* Ambient Luminous Indigo Glow Halos */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -left-16 w-80 h-80 rounded-full bg-[#818CF8]/30 blur-3xl opacity-75 transition-opacity duration-500 group-hover/card:opacity-100"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-12 w-72 h-72 rounded-full bg-[#4F46E5]/15 blur-3xl opacity-70 transition-opacity duration-500 group-hover/card:opacity-95"
+            />
+
+            <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
+                <h2
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {isEn ? (
+                    <>
+                      ATS-Ready <span className="text-[#4F46E5]">Resumes</span> &amp; Cover Letters
+                    </>
+                  ) : (
+                    <>
+                      CV stratégiques <span className="text-[#4F46E5]">compatibles ATS</span> &amp; Lettres
+                    </>
+                  )}
+                </h2>
+                <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
+                  {isEn
+                    ? 'An ATS-structured resume built to pass automated filters, paired with a targeted cover letter and results-driven LinkedIn summary—delivered in 24 to 48 hours.'
+                    : 'Un CV structuré pour franchir les filtres automatiques des recruteurs (ATS), accompagné d’une lettre de motivation ciblée et d’un résumé LinkedIn orienté résultats, livrés en 24 à 48h.'}
+                </p>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => scrollToContact('Wemantche CV')}
+                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#4F46E5] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_24px_-8px_rgba(79,70,229,0.45)] whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>{isEn ? 'Order an ATS resume' : 'Commander mon CV ATS'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 relative flex justify-center order-1 lg:order-2">
+                <div className="group relative w-full max-w-sm transition-transform duration-300 group-hover/card:-translate-y-1">
+                  {!careerImgFailed ? (
+                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#DDE3FE] shadow-[0_18px_38px_-14px_rgba(79,70,229,0.28)]">
+                      <img
+                        src={editorialCareerSpecialist}
+                        alt={isEn ? 'Wemantche CV specialist' : 'Spécialiste CV ATS Wemantche CV'}
+                        width={720}
+                        height={720}
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() => setCareerImgFailed(true)}
+                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#DDE3FE] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                      <Briefcase className="w-10 h-10 text-[#4F46E5]" />
+                      <span className="font-display font-bold text-sm">Wemantche CV</span>
+                    </div>
+                  )}
+
+                  {/* Sleek Glowing Indigo Career Card */}
+                  <div className="sm:absolute sm:-bottom-4 sm:-right-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#4F46E5] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(79,70,229,0.5)] space-y-1.5 wm-float-card">
+                    <div className="text-xs font-semibold">
+                      {isEn ? 'ATS & Recruiter Ready' : 'Structure ATS & Carrière'}
+                    </div>
+                    <div className="flex items-center gap-2 text-[11px] text-white/85">
+                      <span>PDF HD</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Word (.docx)</span>
+                      <span aria-hidden="true">·</span>
+                      <span>24–48h</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4C: Spotlight Card 3 — Wemantche Devis */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16 lg:pt-7 lg:pb-24">
+          <div
+            data-reveal
+            className="wm-reveal wm-card-3d-emerald group/card relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F2FBF7] to-[#E2F7EE] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#C3EEDB]"
+          >
+            {/* Ambient Luminous Emerald Glow Halos */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#34D399]/30 blur-3xl opacity-75 transition-opacity duration-500 group-hover/card:opacity-100"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-12 w-72 h-72 rounded-full bg-[#059669]/15 blur-3xl opacity-70 transition-opacity duration-500 group-hover/card:opacity-95"
+            />
+
+            <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-5 relative flex justify-center">
+                <div className="group relative w-full max-w-sm transition-transform duration-300 group-hover/card:-translate-y-1">
+                  {!devisImgFailed ? (
+                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#D4F2E5] shadow-[0_18px_38px_-14px_rgba(5,150,105,0.26)]">
+                      <img
+                        src={wemantcheDevisEmerald}
+                        alt={isEn ? 'Wemantche Devis B2B proposal and proforma specialist' : 'Spécialiste devis et factures proformas Wemantche Devis'}
+                        width={720}
+                        height={720}
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() => setDevisImgFailed(true)}
+                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#D4F2E5] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                      <Receipt className="w-10 h-10 text-[#059669]" />
+                      <span className="font-display font-bold text-sm">Wemantche Devis</span>
+                    </div>
+                  )}
+
+                  {/* Crisp Glowing Emerald Commercial Card */}
+                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#059669] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(5,150,105,0.5)] space-y-1.5 wm-float-card">
+                    <div className="text-xs font-semibold leading-snug">
+                      {isEn ? 'Quotes, Proformas & B2B Offers' : 'Devis, Proformas & Offres B2B'}
+                    </div>
+                    <div className="flex items-center gap-2 text-[11px] text-white/85">
+                      <span>FCFA / EUR</span>
+                      <span aria-hidden="true">·</span>
+                      <span>PDF &amp; Word</span>
+                      <span aria-hidden="true">·</span>
+                      <span>24–48h</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <h2
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {isEn ? (
+                    <>
+                      Client Quotes &amp; <span className="text-[#059669]">Proformas Built to Close</span>
+                    </>
+                  ) : (
+                    <>
+                      Devis &amp; Proformas <span className="text-[#059669]">prêts à signer</span>
+                    </>
+                  )}
+                </h2>
+                <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
+                  {isEn
+                    ? 'Line-by-line FCFA or EUR pricing, clear delivery milestones, and clean commercial terms: send B2B proposals that reassure decision-makers and close deals faster.'
+                    : 'Chiffrage ligne par ligne en FCFA ou EUR, échéancier clair et conditions commerciales nettes : envoyez des propositions B2B qui rassurent vos prospects et accélèrent la signature.'}
+                </p>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => scrollToContact('Wemantche Devis')}
+                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#059669] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_24px_-8px_rgba(5,150,105,0.45)] whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>{isEn ? 'Request a B2B quote' : 'Demander un devis pro'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 5: WEMANTCHE Seamless Architectural Studio Pinboard Method Flow */}
+        <section
+          id="methode"
+          className="scroll-mt-24 bg-gradient-to-b from-white via-[#F3F7FF] to-white py-10 sm:py-14 lg:py-20"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="relative overflow-hidden rounded-[32px] wm-methode-surface border border-[#1E3A8A]/45 text-white px-5 py-14 sm:px-10 sm:py-20 lg:px-14 lg:py-24">
+              {/* Subtle Radial-Masked Architectural Pinboard Grid */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 wm-methode-dots"
+              />
+              {/* Soft Top Sapphire Horizon Glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[36rem] h-56 rounded-full bg-[#60A5FA]/15 blur-3xl"
+              />
+
+              <div className="relative z-10 max-w-5xl mx-auto">
+                {/* Centered Header */}
+                <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
+                  <h2
+                    className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.12]"
+                    style={{ textWrap: 'balance' }}
+                  >
+                    {isEn ? (
+                      <>
+                        From rough notes to your <span className="text-[#7DD3FC]">decisive document.</span>
+                      </>
+                    ) : (
+                      <>
+                        De votre idée brute au <span className="text-[#7DD3FC]">document décisif.</span>
+                      </>
+                    )}
+                  </h2>
+                  <p className="mt-3.5 text-sm sm:text-base text-[#CBDDFB] max-w-xl mx-auto leading-relaxed">
+                    {t.howItWorks.subtitle}
+                  </p>
+                </div>
+
+                {/* Staggered Zigzag Pinboard Cards with Curved Dashed Connectors */}
+                <div className="mt-14 sm:mt-16 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-24 lg:gap-x-32 md:gap-y-0">
+                  {t.howItWorks.steps.map((step, index) => {
+                    const isRight = index % 2 === 1;
+                    const hasNext = index < t.howItWorks.steps.length - 1;
+
+                    const pinStyles = [
+                      {
+                        bg: 'radial-gradient(circle at 32% 30%, #93C5FD 0%, #0B56A4 55%, #051E4A 100%)',
+                        glow: '0 6px 14px rgba(11, 86, 164, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
+                        numColor: 'text-[#60A5FA]/60',
+                      },
+                      {
+                        bg: 'radial-gradient(circle at 32% 30%, #C7D2FE 0%, #4F46E5 55%, #27227A 100%)',
+                        glow: '0 6px 14px rgba(79, 70, 229, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
+                        numColor: 'text-[#818CF8]/65',
+                      },
+                      {
+                        bg: 'radial-gradient(circle at 32% 30%, #A7F3D0 0%, #059669 55%, #024331 100%)',
+                        glow: '0 6px 14px rgba(5, 150, 105, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
+                        numColor: 'text-[#34D399]/60',
+                      },
+                      {
+                        bg: 'radial-gradient(circle at 32% 30%, #BAE6FD 0%, #0284C7 55%, #052D58 100%)',
+                        glow: '0 6px 14px rgba(56, 189, 248, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
+                        numColor: 'text-[#38BDF8]/60',
+                      },
+                    ];
+                    const pin = pinStyles[index % pinStyles.length];
+
+                    const gridPlacement =
+                      index === 0
+                        ? 'md:col-start-1 md:row-start-1 md:-rotate-[1.2deg]'
+                        : index === 1
+                          ? 'md:col-start-2 md:row-start-2 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]'
+                          : index === 2
+                            ? 'md:col-start-1 md:row-start-3 md:-mt-10 lg:-mt-12 md:-rotate-[1deg]'
+                            : 'md:col-start-2 md:row-start-4 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]';
+
+                    return (
+                      <div
+                        key={step.number}
+                        data-reveal
+                        style={{ transitionDelay: `${index * 90}ms` }}
+                        className={`wm-reveal relative ${gridPlacement}`}
+                      >
+                        {/* Curved Dashed SVG Connector Bridging Center Gutter */}
+                        {hasNext && !isRight && (
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 120 110"
+                            fill="none"
+                            className="pointer-events-none hidden md:block absolute left-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#60A5FA]/55"
+                          >
+                            <path
+                              d="M4 14 C 52 14, 58 92, 112 92"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeDasharray="4 5"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M105 87 L113 92 L106 97"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        )}
+
+                        {hasNext && isRight && (
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 120 110"
+                            fill="none"
+                            className="pointer-events-none hidden md:block absolute right-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#60A5FA]/55"
+                          >
+                            <path
+                              d="M116 14 C 68 14, 62 92, 8 92"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeDasharray="4 5"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M15 87 L7 92 L14 97"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        )}
+
+                        {/* Double-Bordered Studio Pinboard Card */}
+                        <div className="group relative rounded-[20px] bg-[#08124A]/95 border border-[#2D479E]/80 p-2.5 shadow-[0_26px_54px_-16px_rgba(2,5,29,0.85)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1.5 hover:border-[#7DD3FC]/70">
+                          {/* Glossy 3D Brand Pushpin */}
+                          <span
+                            aria-hidden="true"
+                            className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full z-20 transition-transform duration-300 group-hover:scale-110"
+                            style={{
+                              background: pin.bg,
+                              boxShadow: pin.glow,
+                            }}
+                          />
+
+                          {/* Inner Recessed Hairline Frame */}
+                          <div className="rounded-[13px] border border-white/[0.09] bg-[#0B175B]/55 px-6 py-6 sm:px-7 sm:py-7 text-left">
+                            <div className={`font-display text-3xl sm:text-[2.1rem] font-extrabold tabular-nums tracking-tight leading-none ${pin.numColor}`}>
+                              {step.number.replace('.', '')}
+                            </div>
+                            <h3 className="mt-3 font-display text-lg sm:text-xl font-bold text-white leading-snug">
+                              {step.title}
+                            </h3>
+                            <p className="mt-2 text-xs sm:text-sm text-[#D6E4FA] leading-relaxed">
+                              {step.description}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Bottom Method CTA */}
+                <div className="mt-14 sm:mt-16 flex flex-wrap items-center justify-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => scrollToContact()}
+                    className="group h-11 px-7 rounded-full bg-white hover:bg-[#EFF6FE] hover:-translate-y-0.5 active:scale-[0.98] text-[#050A38] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer shadow-[0_14px_32px_-8px_rgba(96,165,250,0.35)] whitespace-nowrap shrink-0"
+                  >
+                    <span>{isEn ? 'Start your brief' : 'Démarrer ma demande'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                  <span className="text-xs font-medium text-[#CBDDFB]">
+                    {isEn ? '24h reply · HD PDF & Word · 2 revisions included' : 'Réponse sous 24h · PDF HD & Word · 2 retouches incluses'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 6: Attributable Client Testimonials */}
+        <section id="temoignages" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-b border-[#EBF1FA]">
+          <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
+            <h2
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
+              style={{ textWrap: 'balance' }}
+            >
+              {isEn ? (
+                <>
+                  Measurable outcomes <span className="text-[#0B56A4]">for our clients.</span>
+                </>
+              ) : (
+                <>
+                  Des résultats concrets <span className="text-[#0B56A4]">pour nos clients.</span>
+                </>
+              )}
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#4B5675]">
+              {t.testimonialsSection.subtitle}
+            </p>
+          </div>
+
+          <div className="mt-12 grid md:grid-cols-3 gap-6 lg:gap-7">
+            {t.testimonialsSection.items.map((item, idx) => (
+              <article
+                key={item.author}
+                data-reveal
+                style={{ transitionDelay: `${idx * 80}ms` }}
+                className="wm-reveal rounded-2xl bg-[#F8FAFF] border border-[#DCE9FD] p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-200 hover:border-[#0B56A4]/40"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#0B56A4]">
+                    <span className="font-semibold">{item.pole}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-[#4B5675]">{item.deliverable}</span>
+                  </div>
+                  <p className="text-sm text-[#050A38] leading-relaxed">
+                    {item.quote}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#E1EAF8]">
+                  <div className="font-display text-sm font-bold text-[#050A38]">
+                    {item.author}
+                  </div>
+                  <div className="mt-0.5 text-xs text-[#4B5675]">
+                    {item.role}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 7: Minimalist + / - Hairline FAQ Accordion */}
         <section id="faq" className="scroll-mt-24 max-w-3xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
           <div data-reveal className="wm-reveal text-center mb-10">
             <h2

@@ -16,7 +16,7 @@ export const en: TranslationDictionary = {
     services: 'Divisions',
     offers: 'Pricing',
     faq: 'FAQ',
-    discoverServices: 'Start a brief',
+    discoverServices: 'Start a project',
     viewOffers: 'View pricing',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -24,8 +24,8 @@ export const en: TranslationDictionary = {
   hero: {
     title: 'Copy that persuades, resumes that open doors, quotes that close deals.',
     subtitle:
-      'Headquartered in Benin and serving Francophone West Africa and international clients, WEMANTCHE brings together three specialist divisions—Copywriting, Resumes, and Quotes—with 24–48h turnaround.',
-    primaryCta: 'Explore our 3 divisions',
+      'Based in Cotonou and serving Francophone West Africa and international clients, WEMANTCHE unites three specialist divisions—Copywriting, ATS Resumes, and Quotes—with 24–48h delivery.',
+    primaryCta: 'Start your brief',
     secondaryCta: 'View pricing',
     floatingTags: [
       'Wemantche Rédaction',
@@ -62,7 +62,7 @@ export const en: TranslationDictionary = {
   bento: {
     heading: 'Editorial precision and commercial clarity built to elevate your brand.',
     subtitle:
-      'Founders, SMEs, NGOs, and executives across Benin, Côte d’Ivoire, Senegal, and worldwide rely on one dedicated partner.',
+      'Founders, executives, NGOs, and ambitious professionals: turn rough notes into structured documents that earn trust at first glance.',
     card1Title: 'Three specialized divisions, one quality standard',
     card1Desc:
       'Keep your business writing, career applications, and client proposals aligned under an experienced team that speaks your decision-makers’ language.',
@@ -113,16 +113,16 @@ export const en: TranslationDictionary = {
         description: 'Dedicated divisions under one roof: Wemantche Rédaction, Wemantche CV, and Wemantche Devis.',
       },
       {
-        value: '48h',
-        description: 'Standard turnaround for resumes, cover letters, and structured commercial quotes.',
+        value: '24–48h',
+        description: 'Standard turnaround for ATS resumes, tailored cover letters, and sign-ready quotes.',
       },
       {
         value: '100%',
-        description: 'Human-crafted copywriting, senior proofreading, and included refinement rounds.',
+        description: 'Human-crafted copywriting, senior proofreading, and two revision rounds included.',
       },
       {
-        value: '1',
-        description: 'Single point of contact from Cotonou to Abidjan, Dakar, Lomé, and worldwide.',
+        value: '6+',
+        description: 'Countries served remotely across Benin, Côte d’Ivoire, Senegal, Togo, Burkina, and diaspora.',
       },
     ],
   },
@@ -130,14 +130,14 @@ export const en: TranslationDictionary = {
     kicker: 'Benin · West Africa · International',
     title: 'Move faster with documents worthy of your ambitions',
     subtitle:
-      'Strategic copywriting, ATS resume design, or high-converting commercial quotes: get a prompt response and tailored execution.',
+      'Leave your email to receive a free estimate and same-day availability, or message our team directly on WhatsApp.',
     button: 'Start your request',
     contactTitle: 'Launch an assignment with WEMANTCHE',
     contactSubtitle:
       'Enter your email to check same-day availability or request a free tailored quote.',
     contactPlaceholder: 'Your work email address',
-    contactButton: 'Request callback',
-    contactSuccess: 'Thank you! Our team will follow up shortly.',
+    contactButton: 'Get my free quote',
+    contactSuccess: 'Thank you! Our team will follow up shortly with a clear proposal.',
   },
   presentation: {
     pillars: [
@@ -152,43 +152,43 @@ export const en: TranslationDictionary = {
     ],
   },
   howItWorks: {
-    heading: 'A fast, frictionless four-step process',
+    heading: 'From rough notes to your decisive document.',
     subtitle:
-      'From your raw notes to polished, persuasive documents delivered directly to your inbox.',
+      'A focused four-stage workflow designed to get straight to the point—without unnecessary meetings or endless revisions.',
     activePolesTitle: 'Coverage & capacity',
     activePolesValue: '3 divisions · 100% remote-ready',
     activePolesTag: 'Benin · WAEMU · Global',
     steps: [
       {
         number: '01.',
-        title: 'Share your brief',
+        title: 'Share your context',
         description:
-          'Specify whether you need copywriting, a resume makeover, or a quote and upload your background notes securely.',
+          'Tell us your goal—article, ATS resume, or client quote—and send over your notes or existing drafts in strict confidence.',
       },
       {
         number: '02.',
-        title: 'Confirm your package',
+        title: 'Align on scope & fixed fee',
         description:
-          'Pick one of our transparent fixed-rate packages or request a custom quote with zero obligation.',
+          'Within hours, we confirm the editorial angle, transparent pricing in FCFA or EUR, and an exact delivery deadline.',
       },
       {
         number: '03.',
-        title: 'Writing, structure & layout',
+        title: 'Expert writing & layout',
         description:
-          'Our specialists draft, organize, and format your document around your industry standards and target audience.',
+          'A dedicated specialist structures your message, refines the tone, and formats a crisp deliverable tailored to your industry.',
       },
       {
         number: '04.',
-        title: 'Delivery & included revisions',
+        title: '24–48h delivery & refinements',
         description:
-          'Receive your finished PDF and Word deliverables within 24–48h, with refinement rounds included until sign-off.',
+          'Receive print-ready HD PDF and editable Word files, backed by two included revision rounds until final sign-off.',
       },
     ],
   },
   servicesSection: {
-    heading: 'The three WEMANTCHE agency divisions',
+    heading: 'Three specialized divisions, one standard.',
     subtitle:
-      'Focused service lines designed to accelerate business revenue and strengthen candidate profiles in Benin and worldwide.',
+      'Each division pairs dedicated writers and consultants to strengthen your business presence or accelerate your career in Benin and worldwide.',
     orderAction: 'Request this service',
     statusLabels: {
       ACTIVE: 'Available',
@@ -202,40 +202,71 @@ export const en: TranslationDictionary = {
     selectButton: 'Select this package',
     note: 'Available across Benin, Francophone West Africa & worldwide · Free custom quote upon request',
   },
+  testimonialsSection: {
+    heading: 'Measurable outcomes from our clients',
+    subtitle:
+      'Executives, directors, and founders across Benin, Côte d’Ivoire, and Senegal share how their deliverables performed.',
+    items: [
+      {
+        pole: 'Wemantche CV',
+        deliverable: 'Career Pack · 36h',
+        quote:
+          '“My old three-page resume kept getting filtered out online. After receiving the ATS overhaul and targeted cover letter in 36 hours, I landed three executive interviews within two weeks.”',
+        author: 'Mireille Houngbédji',
+        role: 'Finance Manager · Groupe Atlantique Logistics, Cotonou',
+      },
+      {
+        pole: 'Wemantche Rédaction',
+        deliverable: 'Web copy & B2B deck',
+        quote:
+          '“Our corporate materials lacked clarity when bidding on regional tenders. The team rewrote our web pages and company profile in 48 hours with crisp, decision-ready messaging.”',
+        author: 'Koffi Amani',
+        role: 'Managing Partner · Horizon Conseil & BTP, Abidjan',
+      },
+      {
+        pole: 'Wemantche Devis',
+        deliverable: 'FCFA quote & proforma',
+        quote:
+          '“Our previous quotes left too much ambiguity around milestones and payment terms. Right after switching to WEMANTCHE’s structured proformas, two prospects signed off on first follow-up.”',
+        author: 'Aminata Ndiaye',
+        role: 'Founder · Studio Teranga Digital, Dakar',
+      },
+    ],
+  },
   faqSection: {
     heading: 'Frequently asked questions',
     subtitle:
-      'Direct answers on our writing platform, ATS resume design, commercial quotes, pricing, and regional coverage.',
+      'Everything you need to know about our Copywriting, ATS Resume, and Quotes divisions, turnaround times, and remote workflow.',
     items: [
       {
         question: 'What services does the WEMANTCHE agency offer?',
         answer:
-          'WEMANTCHE operates three specialist divisions: Wemantche Rédaction (available at redaction.wemantche.com for web copy, articles, academic/business documents, and formal letters), Wemantche CV (modern ATS-optimized resumes, cover letters, and LinkedIn profiles), and Wemantche Devis (itemized quotes, proforma invoices, and commercial proposals).',
+          'WEMANTCHE operates three specialist divisions: Wemantche Rédaction (available at redaction.wemantche.com for web copy, articles, academic or business documents, and formal letters), Wemantche CV (modern ATS-optimized resumes, cover letters, and LinkedIn profiles), and Wemantche Devis (itemized quotes, proforma invoices, and commercial proposals).',
       },
       {
         question: 'Which countries and regions does WEMANTCHE serve?',
         answer:
-          'Headquartered in Benin (Cotonou, Abomey-Calavi, Porto-Novo), WEMANTCHE serves clients across Francophone West Africa (Côte d’Ivoire, Senegal, Togo, Burkina Faso, Mali) as well as international clients and diaspora professionals via seamless remote delivery.',
+          'Headquartered in Cotonou, Benin, WEMANTCHE serves individuals and organizations across Francophone West Africa (Côte d’Ivoire, Senegal, Togo, Burkina Faso, Mali) as well as Europe, North America, and diaspora professionals through seamless remote delivery.',
       },
       {
         question: 'How much do WEMANTCHE packages cost?',
         answer:
-          'Fixed-price packages start at 10,000 FCFA (Express Resume Pack), 18,000 FCFA (Complete Career Pack with resume, cover letter & LinkedIn), 25,000 FCFA (Pro Copywriting Pack), and 35,000 FCFA (Business & Quotes Pack). Custom quotes are free upon request.',
+          'Fixed-price packages start at 10,000 FCFA (Express ATS Resume), 18,000 FCFA (Complete Career Pack with resume, cover letter & LinkedIn), 25,000 FCFA (Pro Copywriting Pack), and 35,000 FCFA (Business & Quotes Pack). Custom estimates are always free.',
       },
       {
         question: 'Are your resumes compatible with ATS recruitment software?',
         answer:
-          'Yes. Every resume designed by Wemantche CV follows a clean, ATS-readable structure paired with executive visual typography so it passes automated screening while impressing human recruiters. Both PDF and Word files are delivered.',
+          'Yes. Every resume designed by Wemantche CV uses an ATS-readable structure paired with executive visual hierarchy so it passes automated screening while impressing human recruiters. You receive both HD PDF and Word (.docx) files.',
       },
       {
         question: 'What are your delivery times and revision policy?',
         answer:
-          'Most resumes, cover letters, and commercial quotes are delivered within 24 to 48 business hours. Larger editorial assignments include an upfront delivery schedule. Revisions are included to ensure complete satisfaction.',
+          'Most resumes, cover letters, and commercial quotes are delivered within 24 to 48 business hours. Larger editorial assignments include a firm delivery date upfront, and two revision rounds are included after delivery.',
       },
       {
         question: 'How do I order a document or contact WEMANTCHE?',
         answer:
-          'For copywriting and ready-made or custom documents, visit https://redaction.wemantche.com/ directly. For resumes, commercial quotes, or custom agency briefs, reach us on WhatsApp at +229 01 49 48 98 71, by email at contact@wemantche.com, or via the footer form (reply within 24h, 7 days a week).',
+          'For copywriting assignments, order directly at https://redaction.wemantche.com/. For resumes, commercial quotes, or custom agency briefs, message us on WhatsApp at +229 01 49 48 98 71, email contact@wemantche.com, or use the bottom form (reply within 24h, 7 days a week).',
       },
     ],
   },
