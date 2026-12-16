@@ -1340,89 +1340,171 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 9: WEMANTCHE Sapphire Ice Bottom CTA Card */}
+        {/* SECTION 9: WEMANTCHE Luminous Sapphire-Indigo Bottom CTA Card with Peeking 3D Envelopes */}
         <section id="contact" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-8">
-          <div data-reveal className="wm-reveal rounded-[28px] bg-[#E7F0FF] border border-[#C6DCFD] px-6 sm:px-14 py-14 sm:py-16 text-center">
-            <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] max-w-xl mx-auto leading-[1.12]"
-              style={{ textWrap: 'balance' }}
+          <div
+            data-reveal
+            className="wm-reveal group/cta relative overflow-hidden rounded-[28px] sm:rounded-[32px] wm-cta-mesh border border-white/65 px-5 sm:px-14 pt-12 pb-14 sm:py-16 md:py-20 text-center"
+          >
+            {/* Bottom-Left 3D Peeking Paper Envelope */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 360 280"
+              fill="none"
+              className="pointer-events-none select-none absolute -bottom-10 -left-10 sm:-bottom-10 sm:-left-8 md:-bottom-8 md:-left-6 w-36 sm:w-56 md:w-64 lg:w-[300px] h-auto z-10 opacity-30 sm:opacity-100 rotate-[12deg] transition-transform duration-500 ease-out group-hover/cta:rotate-[10deg] group-hover/cta:-translate-y-1.5 drop-shadow-[0_18px_30px_rgba(5,10,56,0.28)]"
             >
-              {t.bottomCta.title}
-            </h2>
-            <p className="mt-3 text-sm text-[#4B5675] max-w-lg mx-auto">
-              {t.bottomCta.subtitle}
-            </p>
-
-            {selectedSubject && !contactDone && (
-              <div className="mt-4 text-xs font-semibold text-[#0B56A4]">
-                {isEn ? 'Selected request:' : 'Demande sélectionnée :'} {selectedSubject}
-              </div>
-            )}
-
-            <form
-              onSubmit={handleContactSubmit}
-              className="mt-7 max-w-md mx-auto bg-white rounded-full p-1.5 flex items-center gap-2 shadow-md border border-[#D4E3FC]"
-            >
-              <input
-                id="contact-email"
-                type="email"
-                value={contactEmail}
-                onChange={(e) => {
-                  setContactEmail(e.target.value);
-                  setContactDone(false);
-                  setContactError(false);
-                }}
-                placeholder={t.bottomCta.contactPlaceholder}
-                aria-label={t.bottomCta.contactPlaceholder}
-                className="flex-1 min-w-0 h-10 pl-4 pr-2 bg-transparent text-xs sm:text-sm text-[#050A38] placeholder:text-[#6E7996] focus:outline-none"
+              <defs>
+                <linearGradient id="wm-env-body-l" x1="20" y1="30" x2="310" y2="250" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="68%" stopColor="#F5F8FF" />
+                  <stop offset="100%" stopColor="#E6EEFE" />
+                </linearGradient>
+                <linearGradient id="wm-env-flap-l" x1="180" y1="18" x2="180" y2="178" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#F2F6FF" />
+                </linearGradient>
+                <filter id="wm-env-shadow-l" x="-15%" y="-15%" width="130%" height="145%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#050A38" floodOpacity="0.14" />
+                </filter>
+              </defs>
+              <rect x="16" y="22" width="328" height="236" rx="22" fill="url(#wm-env-body-l)" />
+              {/* Lower envelope fold creases */}
+              <path d="M22 252 L144 134 L216 134 L338 252 Z" fill="#EDF3FE" opacity="0.88" />
+              <path d="M18 40 L144 146 L18 248 Z" fill="#F9FBFF" opacity="0.7" />
+              <path d="M342 40 L216 146 L342 248 Z" fill="#EDF3FE" opacity="0.72" />
+              {/* Top 3D triangular flap with lifted shadow */}
+              <path
+                d="M22 36 C22 26 29 22 38 22 H322 C331 22 338 26 338 36 L201 162 C189 173 171 173 159 162 L22 36 Z"
+                fill="url(#wm-env-flap-l)"
+                filter="url(#wm-env-shadow-l)"
               />
-              <button
-                type="submit"
-                className="h-10 px-5 rounded-full bg-[#0B56A4] hover:bg-[#094788] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            </svg>
+
+            {/* Bottom-Right 3D Peeking Paper Envelope */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 360 280"
+              fill="none"
+              className="pointer-events-none select-none absolute -bottom-10 -right-10 sm:-bottom-10 sm:-right-8 md:-bottom-8 md:-right-6 w-36 sm:w-56 md:w-64 lg:w-[300px] h-auto z-10 opacity-30 sm:opacity-100 -rotate-[12deg] transition-transform duration-500 ease-out group-hover/cta:-rotate-[10deg] group-hover/cta:-translate-y-1.5 drop-shadow-[0_18px_30px_rgba(5,10,56,0.28)]"
+            >
+              <defs>
+                <linearGradient id="wm-env-body-r" x1="340" y1="30" x2="50" y2="250" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="68%" stopColor="#F5F8FF" />
+                  <stop offset="100%" stopColor="#E6EEFE" />
+                </linearGradient>
+                <linearGradient id="wm-env-flap-r" x1="180" y1="18" x2="180" y2="178" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#F2F6FF" />
+                </linearGradient>
+                <filter id="wm-env-shadow-r" x="-15%" y="-15%" width="130%" height="145%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#050A38" floodOpacity="0.14" />
+                </filter>
+              </defs>
+              <rect x="16" y="22" width="328" height="236" rx="22" fill="url(#wm-env-body-r)" />
+              <path d="M22 252 L144 134 L216 134 L338 252 Z" fill="#EDF3FE" opacity="0.88" />
+              <path d="M18 40 L144 146 L18 248 Z" fill="#EDF3FE" opacity="0.72" />
+              <path d="M342 40 L216 146 L342 248 Z" fill="#F9FBFF" opacity="0.7" />
+              <path
+                d="M22 36 C22 26 29 22 38 22 H322 C331 22 338 26 338 36 L201 162 C189 173 171 173 159 162 L22 36 Z"
+                fill="url(#wm-env-flap-r)"
+                filter="url(#wm-env-shadow-r)"
+              />
+            </svg>
+
+            <div className="relative z-20 max-w-xl mx-auto">
+              <h2
+                className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.12] drop-shadow-[0_2px_14px_rgba(5,10,56,0.22)]"
+                style={{ textWrap: 'balance' }}
               >
-                {t.bottomCta.contactButton}
-              </button>
-            </form>
-
-            {contactError && (
-              <p className="mt-3 text-xs font-semibold text-[#050A38]">
-                {isEn ? 'Please enter a valid email address.' : 'Veuillez saisir une adresse e-mail valide.'}
+                {isEn ? (
+                  <>
+                    Move faster with documents{' '}
+                    <span className="font-serif italic font-normal">worthy</span> of your ambitions
+                  </>
+                ) : (
+                  <>
+                    Passez à l’action avec des écrits{' '}
+                    <span className="font-serif italic font-normal">à la hauteur</span> de vos ambitions
+                  </>
+                )}
+              </h2>
+              <p className="mt-3.5 text-sm sm:text-[15px] text-white/90 max-w-md mx-auto leading-relaxed">
+                {t.bottomCta.subtitle}
               </p>
-            )}
 
-            {contactDone && (
-              <p className="mt-3 text-xs font-semibold text-[#059669]">
-                {t.bottomCta.contactSuccess}
-                {selectedSubject ? ` (${selectedSubject})` : ''}
-              </p>
-            )}
+              {selectedSubject && !contactDone && (
+                <div className="mt-4 text-xs font-semibold text-[#DBEAFE]">
+                  {isEn ? 'Selected request:' : 'Demande sélectionnée :'} {selectedSubject}
+                </div>
+              )}
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#050A38]/85">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#0B56A4]" />
-                <span>{isEn ? 'Reply within 24h, 7 days a week' : 'Réponse sous 24h, 7j/7'}</span>
-              </span>
-              <a
-                href={
-                  selectedSubject
-                    ? `${t.footer.contactWhatsappUrl}?text=${encodeURIComponent(
-                        isEn
-                          ? `Hello WEMANTCHE, I would like information about: ${selectedSubject}`
-                          : `Bonjour WEMANTCHE, je souhaite des informations concernant : ${selectedSubject}`,
-                      )}`
-                    : t.footer.contactWhatsappUrl
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-[#0B56A4] transition-colors"
+              <form
+                onSubmit={handleContactSubmit}
+                className="mt-7 max-w-md mx-auto bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-full p-1.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 shadow-[0_18px_40px_-10px_rgba(5,10,56,0.42)] border border-white/80"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#0B56A4]" />
-                <span>WhatsApp {t.footer.contactWhatsapp}</span>
-              </a>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#059669]" />
-                <span>{isEn ? 'Free custom quote' : 'Devis gratuit sans engagement'}</span>
-              </span>
+                <input
+                  id="contact-email"
+                  type="email"
+                  value={contactEmail}
+                  onChange={(e) => {
+                    setContactEmail(e.target.value);
+                    setContactDone(false);
+                    setContactError(false);
+                  }}
+                  placeholder={t.bottomCta.contactPlaceholder}
+                  aria-label={t.bottomCta.contactPlaceholder}
+                  className="flex-1 min-w-0 h-10 pl-4 pr-2 bg-transparent text-xs sm:text-sm text-[#050A38] placeholder:text-[#6E7996] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="h-10 px-5 rounded-xl sm:rounded-full bg-[#050A38] hover:bg-[#0D1A5E] active:scale-[0.98] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer shadow-sm"
+                >
+                  <span>{t.bottomCta.contactButton}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </form>
+
+              {contactError && (
+                <p className="mt-3 text-xs font-semibold text-[#FEF08A]">
+                  {isEn ? 'Please enter a valid email address.' : 'Veuillez saisir une adresse e-mail valide.'}
+                </p>
+              )}
+
+              {contactDone && (
+                <p className="mt-3 text-xs font-semibold text-[#A7F3D0]">
+                  {t.bottomCta.contactSuccess}
+                  {selectedSubject ? ` (${selectedSubject})` : ''}
+                </p>
+              )}
+
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-white/90">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#BAE6FD]" />
+                  <span>{isEn ? 'Reply within 24h, 7 days a week' : 'Réponse sous 24h, 7j/7'}</span>
+                </span>
+                <a
+                  href={
+                    selectedSubject
+                      ? `${t.footer.contactWhatsappUrl}?text=${encodeURIComponent(
+                          isEn
+                            ? `Hello WEMANTCHE, I would like information about: ${selectedSubject}`
+                            : `Bonjour WEMANTCHE, je souhaite des informations concernant : ${selectedSubject}`,
+                        )}`
+                      : t.footer.contactWhatsappUrl
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-[#BAE6FD] transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#BAE6FD]" />
+                  <span>WhatsApp {t.footer.contactWhatsapp}</span>
+                </a>
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#A7F3D0]" />
+                  <span>{isEn ? 'Free custom quote' : 'Devis gratuit sans engagement'}</span>
+                </span>
+              </div>
             </div>
           </div>
         </section>
