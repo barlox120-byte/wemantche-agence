@@ -1165,16 +1165,14 @@ export function LandingPage() {
               const cardTheme =
                 pole.id === 'redaction'
                   ? {
-                      image: wemantcheWriterBlue,
-                      imageAlt: isEn
-                        ? 'Wemantche Rédaction — Editorial copywriting & business documents'
-                        : 'Wemantche Rédaction — Rédaction web et courriers professionnels',
-                      imgFailed: writerImgFailed,
-                      onImgError: () => setWriterImgFailed(true),
-                      fallbackBg: 'bg-gradient-to-br from-[#0B56A4] via-[#073B78] to-[#050A38]',
+                      backdropStyle: {
+                        background:
+                          'radial-gradient(circle at 50% 34%, rgba(125, 211, 252, 0.42) 0%, rgba(11, 86, 164, 0.28) 42%, rgba(5, 10, 56, 0) 72%), linear-gradient(155deg, #1E64B8 0%, #0B56A4 46%, #050A38 100%)',
+                      },
+                      glowColor: 'bg-[#60A5FA]/35',
                       scrimStyle: {
                         background:
-                          'linear-gradient(180deg, rgba(11, 86, 164, 0) 24%, rgba(11, 86, 164, 0.72) 56%, rgba(5, 24, 82, 0.96) 100%)',
+                          'linear-gradient(180deg, rgba(11, 86, 164, 0) 26%, rgba(8, 47, 110, 0.72) 58%, rgba(5, 10, 56, 0.96) 100%)',
                       },
                       cardShadow:
                         'shadow-[0_32px_64px_-16px_rgba(11,86,164,0.45),0_12px_24px_-10px_rgba(5,10,56,0.25)]',
@@ -1187,16 +1185,14 @@ export function LandingPage() {
                     }
                   : pole.id === 'cv'
                     ? {
-                        image: editorialCareerSpecialist,
-                        imageAlt: isEn
-                          ? 'Wemantche CV — ATS resume and cover letter studio'
-                          : 'Wemantche CV — Studio CV ATS et lettres de motivation',
-                        imgFailed: careerImgFailed,
-                        onImgError: () => setCareerImgFailed(true),
-                        fallbackBg: 'bg-gradient-to-br from-[#4F46E5] via-[#3730A3] to-[#1E1B4B]',
+                        backdropStyle: {
+                          background:
+                            'radial-gradient(circle at 50% 34%, rgba(165, 180, 252, 0.46) 0%, rgba(79, 70, 229, 0.3) 44%, rgba(30, 27, 75, 0) 74%), linear-gradient(155deg, #6366F1 0%, #4F46E5 46%, #1E1B4B 100%)',
+                        },
+                        glowColor: 'bg-[#A5B4FC]/35',
                         scrimStyle: {
                           background:
-                            'linear-gradient(180deg, rgba(79, 70, 229, 0) 22%, rgba(67, 56, 202, 0.76) 56%, rgba(30, 27, 94, 0.97) 100%)',
+                            'linear-gradient(180deg, rgba(79, 70, 229, 0) 24%, rgba(55, 48, 163, 0.74) 58%, rgba(23, 20, 74, 0.97) 100%)',
                         },
                         cardShadow:
                           'shadow-[0_36px_72px_-16px_rgba(79,70,229,0.48),0_14px_28px_-10px_rgba(5,10,56,0.28)]',
@@ -1208,16 +1204,14 @@ export function LandingPage() {
                         elevated: true,
                       }
                     : {
-                        image: wemantcheDevisEmerald,
-                        imageAlt: isEn
-                          ? 'Wemantche Devis — Commercial quotes and proformas'
-                          : 'Wemantche Devis — Devis détaillés et proformas B2B',
-                        imgFailed: devisImgFailed,
-                        onImgError: () => setDevisImgFailed(true),
-                        fallbackBg: 'bg-gradient-to-br from-[#059669] via-[#065F46] to-[#022C22]',
+                        backdropStyle: {
+                          background:
+                            'radial-gradient(circle at 50% 34%, rgba(110, 231, 183, 0.42) 0%, rgba(5, 150, 105, 0.3) 44%, rgba(2, 44, 34, 0) 74%), linear-gradient(155deg, #10B981 0%, #059669 46%, #022C22 100%)',
+                        },
+                        glowColor: 'bg-[#6EE7B7]/35',
                         scrimStyle: {
                           background:
-                            'linear-gradient(180deg, rgba(5, 150, 105, 0) 24%, rgba(6, 95, 70, 0.78) 56%, rgba(4, 47, 46, 0.97) 100%)',
+                            'linear-gradient(180deg, rgba(5, 150, 105, 0) 26%, rgba(6, 95, 70, 0.76) 58%, rgba(2, 44, 34, 0.97) 100%)',
                         },
                         cardShadow:
                           'shadow-[0_32px_64px_-16px_rgba(5,150,105,0.44),0_12px_24px_-10px_rgba(4,47,46,0.28)]',
@@ -1242,25 +1236,220 @@ export function LandingPage() {
                       : 'hover:-translate-y-2'
                   }`}
                 >
-                  {/* Full-Bleed Division Photo + Zero-Broken-Image Fallback */}
-                  {!cardTheme.imgFailed ? (
-                    <img
-                      src={cardTheme.image}
-                      alt={cardTheme.imageAlt}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={cardTheme.onImgError}
-                      className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className={`absolute inset-0 ${cardTheme.fallbackBg}`} />
-                  )}
+                  {/* Luminous Division Gradient Backdrop */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={cardTheme.backdropStyle}
+                  />
+
+                  {/* Soft Ambient Halo Behind the 3D Icon */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-52 h-52 rounded-full blur-3xl transition-transform duration-700 group-hover:scale-110 ${cardTheme.glowColor}`}
+                  />
+
+                  {/* Sculpted 3D Modern Vector Icon Behind Lower Frosted Scrim */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute inset-x-0 top-6 flex items-center justify-center z-[2] transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04]"
+                  >
+                    {pole.id === 'redaction' && (
+                      <svg viewBox="0 0 260 240" fill="none" className="w-56 sm:w-60 h-auto drop-shadow-[0_24px_34px_rgba(5,10,56,0.42)]">
+                        <defs>
+                          <linearGradient id="wm3d-red-back" x1="40" y1="30" x2="180" y2="210" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.45" />
+                            <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0.35" />
+                          </linearGradient>
+                          <linearGradient id="wm3d-red-sheet" x1="65" y1="24" x2="195" y2="205" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
+                            <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0.88" />
+                          </linearGradient>
+                          <linearGradient id="wm3d-pen-body" x1="150" y1="34" x2="218" y2="152" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#BAE6FD" />
+                            <stop offset="48%" stopColor="#3B82F6" />
+                            <stop offset="100%" stopColor="#050A38" />
+                          </linearGradient>
+                          <filter id="wm3d-red-shadow" x="-15%" y="-15%" width="135%" height="135%">
+                            <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#050A38" floodOpacity="0.32" />
+                          </filter>
+                        </defs>
+                        {/* Back Tilted Glass Page */}
+                        <rect
+                          x="48"
+                          y="42"
+                          width="126"
+                          height="154"
+                          rx="20"
+                          transform="rotate(-11 48 42)"
+                          fill="url(#wm3d-red-back)"
+                          stroke="rgba(255,255,255,0.45)"
+                          strokeWidth="1.5"
+                        />
+                        {/* Extruded 3D Side Thickness of Front Sheet */}
+                        <rect x="73" y="34" width="128" height="162" rx="22" fill="#93C5FD" fillOpacity="0.45" />
+                        {/* Main Frosted 3D Document Sheet */}
+                        <rect
+                          x="67"
+                          y="28"
+                          width="128"
+                          height="162"
+                          rx="22"
+                          fill="url(#wm3d-red-sheet)"
+                          stroke="rgba(255,255,255,0.9)"
+                          strokeWidth="2"
+                        />
+                        {/* Editorial Lines */}
+                        <rect x="87" y="54" width="54" height="10" rx="5" fill="#0B56A4" />
+                        <rect x="87" y="76" width="88" height="7" rx="3.5" fill="#60A5FA" fillOpacity="0.6" />
+                        <rect x="87" y="92" width="76" height="7" rx="3.5" fill="#93C5FD" fillOpacity="0.7" />
+                        <rect x="87" y="108" width="84" height="7" rx="3.5" fill="#93C5FD" fillOpacity="0.55" />
+                        <rect x="87" y="124" width="60" height="7" rx="3.5" fill="#93C5FD" fillOpacity="0.45" />
+                        {/* Floating 3D Sculpted Fountain Pen */}
+                        <g filter="url(#wm3d-red-shadow)" transform="rotate(28 182 96)">
+                          <rect x="172" y="28" width="20" height="96" rx="10" fill="url(#wm3d-pen-body)" stroke="rgba(255,255,255,0.75)" strokeWidth="1.5" />
+                          <rect x="172" y="98" width="20" height="7" fill="#E0F2FE" />
+                          <path d="M174 124 H190 L182 148 Z" fill="#FFFFFF" stroke="#0B56A4" strokeWidth="1.5" strokeLinejoin="round" />
+                          <circle cx="182" cy="133" r="2.2" fill="#050A38" />
+                        </g>
+                      </svg>
+                    )}
+
+                    {pole.id === 'cv' && (
+                      <svg viewBox="0 0 260 240" fill="none" className="w-56 sm:w-60 h-auto drop-shadow-[0_24px_34px_rgba(30,27,75,0.45)]">
+                        <defs>
+                          <linearGradient id="wm3d-cv-back" x1="40" y1="30" x2="180" y2="210" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#C7D2FE" stopOpacity="0.45" />
+                            <stop offset="100%" stopColor="#312E81" stopOpacity="0.35" />
+                          </linearGradient>
+                          <linearGradient id="wm3d-cv-sheet" x1="64" y1="22" x2="196" y2="205" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
+                            <stop offset="100%" stopColor="#E0E7FF" stopOpacity="0.9" />
+                          </linearGradient>
+                          <linearGradient id="wm3d-cv-orb" x1="168" y1="22" x2="212" y2="66" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#34D399" />
+                            <stop offset="100%" stopColor="#059669" />
+                          </linearGradient>
+                          <filter id="wm3d-cv-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="12" stdDeviation="10" floodColor="#1E1B4B" floodOpacity="0.34" />
+                          </filter>
+                        </defs>
+                        {/* Back Glass Dossier Sheet */}
+                        <rect
+                          x="56"
+                          y="38"
+                          width="126"
+                          height="156"
+                          rx="20"
+                          transform="rotate(9 118 116)"
+                          fill="url(#wm3d-cv-back)"
+                          stroke="rgba(255,255,255,0.45)"
+                          strokeWidth="1.5"
+                        />
+                        {/* Extruded 3D Card Edge */}
+                        <rect x="70" y="34" width="128" height="162" rx="22" fill="#A5B4FC" fillOpacity="0.45" />
+                        {/* Main Frosted 3D ATS Resume Card */}
+                        <rect
+                          x="64"
+                          y="28"
+                          width="128"
+                          height="162"
+                          rx="22"
+                          fill="url(#wm3d-cv-sheet)"
+                          stroke="rgba(255,255,255,0.92)"
+                          strokeWidth="2"
+                        />
+                        {/* Profile Avatar Disc + Name Bars */}
+                        <circle cx="96" cy="64" r="16" fill="#4F46E5" />
+                        <circle cx="96" cy="60" r="5.5" fill="#E0E7FF" />
+                        <path d="M85.5 74 C87.5 68 104.5 68 106.5 74" fill="#E0E7FF" />
+                        <rect x="120" y="55" width="52" height="8" rx="4" fill="#312E81" />
+                        <rect x="120" y="68" width="38" height="6" rx="3" fill="#6366F1" fillOpacity="0.7" />
+                        {/* Structured ATS Skill & Experience Bars */}
+                        <rect x="82" y="96" width="92" height="7" rx="3.5" fill="#818CF8" fillOpacity="0.65" />
+                        <rect x="82" y="112" width="76" height="7" rx="3.5" fill="#A5B4FC" fillOpacity="0.7" />
+                        <rect x="82" y="128" width="84" height="7" rx="3.5" fill="#A5B4FC" fillOpacity="0.55" />
+                        <rect x="82" y="146" width="40" height="12" rx="6" fill="#4F46E5" fillOpacity="0.18" />
+                        <rect x="128" y="146" width="46" height="12" rx="6" fill="#4F46E5" fillOpacity="0.18" />
+                        {/* Floating 3D ATS Verified Check Seal */}
+                        <g filter="url(#wm3d-cv-shadow)">
+                          <circle cx="192" cy="44" r="24" fill="url(#wm3d-cv-orb)" stroke="rgba(255,255,255,0.9)" strokeWidth="2.5" />
+                          <path d="M182 44.5 L189 51.5 L203 37.5" stroke="#FFFFFF" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </g>
+                      </svg>
+                    )}
+
+                    {pole.id === 'devis' && (
+                      <svg viewBox="0 0 260 240" fill="none" className="w-56 sm:w-60 h-auto drop-shadow-[0_24px_34px_rgba(2,44,34,0.45)]">
+                        <defs>
+                          <linearGradient id="wm3d-dev-back" x1="40" y1="30" x2="180" y2="210" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#A7F3D0" stopOpacity="0.45" />
+                            <stop offset="100%" stopColor="#065F46" stopOpacity="0.35" />
+                          </linearGradient>
+                          <linearGradient id="wm3d-dev-sheet" x1="64" y1="22" x2="196" y2="205" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
+                            <stop offset="100%" stopColor="#D1FAE5" stopOpacity="0.9" />
+                          </linearGradient>
+                          <linearGradient id="wm3d-dev-badge" x1="168" y1="100" x2="216" y2="152" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#34D399" />
+                            <stop offset="100%" stopColor="#047857" />
+                          </linearGradient>
+                          <filter id="wm3d-dev-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="12" stdDeviation="10" floodColor="#022C22" floodOpacity="0.34" />
+                          </filter>
+                        </defs>
+                        {/* Back Glass Proforma Sheet */}
+                        <rect
+                          x="48"
+                          y="40"
+                          width="126"
+                          height="156"
+                          rx="20"
+                          transform="rotate(-9 111 118)"
+                          fill="url(#wm3d-dev-back)"
+                          stroke="rgba(255,255,255,0.45)"
+                          strokeWidth="1.5"
+                        />
+                        {/* Extruded 3D Side Thickness */}
+                        <rect x="72" y="34" width="128" height="162" rx="22" fill="#6EE7B7" fillOpacity="0.45" />
+                        {/* Main Frosted 3D Quote/Proforma Slab */}
+                        <rect
+                          x="66"
+                          y="28"
+                          width="128"
+                          height="162"
+                          rx="22"
+                          fill="url(#wm3d-dev-sheet)"
+                          stroke="rgba(255,255,255,0.92)"
+                          strokeWidth="2"
+                        />
+                        {/* Header Bar */}
+                        <rect x="84" y="50" width="50" height="9" rx="4.5" fill="#059669" />
+                        <rect x="148" y="50" width="28" height="9" rx="4.5" fill="#A7F3D0" />
+                        {/* Itemized Line Items + Amounts */}
+                        <rect x="84" y="76" width="58" height="7" rx="3.5" fill="#6EE7B7" fillOpacity="0.85" />
+                        <rect x="152" y="76" width="24" height="7" rx="3.5" fill="#065F46" fillOpacity="0.65" />
+                        <rect x="84" y="94" width="50" height="7" rx="3.5" fill="#A7F3D0" fillOpacity="0.85" />
+                        <rect x="152" y="94" width="24" height="7" rx="3.5" fill="#065F46" fillOpacity="0.55" />
+                        <rect x="84" y="112" width="62" height="7" rx="3.5" fill="#A7F3D0" fillOpacity="0.7" />
+                        <rect x="152" y="112" width="24" height="7" rx="3.5" fill="#065F46" fillOpacity="0.5" />
+                        {/* Highlighted Total Bar */}
+                        <rect x="84" y="136" width="92" height="20" rx="10" fill="#059669" fillOpacity="0.16" />
+                        <rect x="92" y="143" width="38" height="6" rx="3" fill="#065F46" />
+                        <rect x="144" y="143" width="24" height="6" rx="3" fill="#059669" />
+                        {/* Floating 3D Sign-Off Stamp Medallion */}
+                        <g filter="url(#wm3d-dev-shadow)">
+                          <rect x="164" y="108" width="48" height="48" rx="16" fill="url(#wm3d-dev-badge)" stroke="rgba(255,255,255,0.9)" strokeWidth="2.5" />
+                          <path d="M178 132.5 L185.5 140 L199 125.5" stroke="#FFFFFF" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </g>
+                      </svg>
+                    )}
+                  </div>
 
                   {/* Soft Frosted Lower Mist + Color-Matched Scrim */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] backdrop-blur-[3px]"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[54%] z-[4] backdrop-blur-[3px]"
                     style={{
                       WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 46%)',
                       maskImage: 'linear-gradient(to bottom, transparent 0%, black 46%)',
@@ -1268,7 +1457,7 @@ export function LandingPage() {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
+                    className="pointer-events-none absolute inset-0 z-[5]"
                     style={cardTheme.scrimStyle}
                   />
 
