@@ -699,13 +699,23 @@ export function LandingPage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-5 lg:py-7">
           <div
             data-reveal
-            className="wm-reveal relative overflow-hidden rounded-[32px] bg-[#F5F9FF] bg-[radial-gradient(circle_at_top_right,rgba(11,86,164,0.09),transparent_58%)] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#DCE9FD] shadow-[0_18px_40px_-24px_rgba(11,86,164,0.22)] transition-transform duration-300 hover:-translate-y-0.5"
+            className="wm-reveal wm-card-3d-blue group/card relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F4F8FF] to-[#E6F0FE] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#CFE1FD]"
           >
+            {/* Ambient Luminous Sapphire Glow Halos */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#60A5FA]/30 blur-3xl opacity-75 transition-opacity duration-500 group-hover/card:opacity-100"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-12 w-72 h-72 rounded-full bg-[#0B56A4]/15 blur-3xl opacity-70 transition-opacity duration-500 group-hover/card:opacity-95"
+            />
+
             <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 relative flex justify-center">
-                <div className="group relative w-full max-w-sm">
+                <div className="group relative w-full max-w-sm transition-transform duration-300 group-hover/card:-translate-y-1">
                   {!writerImgFailed ? (
-                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#E2ECFD] shadow-sm">
+                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#DCE9FD] shadow-[0_18px_38px_-14px_rgba(11,86,164,0.28)]">
                       <img
                         src={wemantcheWriterBlue}
                         alt={isEn ? 'Wemantche Rédaction copywriting specialist' : 'Rédactrice professionnelle Wemantche Rédaction'}
@@ -718,14 +728,14 @@ export function LandingPage() {
                       />
                     </div>
                   ) : (
-                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#E2ECFD] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#DCE9FD] flex flex-col items-center justify-center gap-3 text-[#050A38]">
                       <FileText className="w-10 h-10 text-[#0B56A4]" />
                       <span className="font-display font-bold text-sm">Wemantche Rédaction</span>
                     </div>
                   )}
 
-                  {/* Crisp Sapphire Brand Snippet */}
-                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#0B56A4] text-white p-4 shadow-lg shadow-[#0B56A4]/25 wm-float-card">
+                  {/* Crisp Glowing Sapphire Brand Snippet */}
+                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#0B56A4] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(11,86,164,0.5)] wm-float-card">
                     <div className="text-xs font-semibold leading-snug">
                       {isEn ? 'Web copy, articles & formal letters' : 'Rédaction web, articles & courriers pro'}
                     </div>
@@ -761,7 +771,7 @@ export function LandingPage() {
                     href={REDACTION_PLATFORM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0B56A4] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
+                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0B56A4] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_24px_-8px_rgba(11,86,164,0.45)] whitespace-nowrap shrink-0"
                   >
                     <span>{isEn ? 'Open Wemantche Rédaction' : 'Accéder à la plateforme'}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -776,8 +786,18 @@ export function LandingPage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-5 lg:py-7">
           <div
             data-reveal
-            className="wm-reveal relative overflow-hidden rounded-[32px] bg-[#F6F7FF] bg-[radial-gradient(circle_at_top_left,rgba(79,70,229,0.08),transparent_58%)] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#E0E4FE] shadow-[0_18px_40px_-24px_rgba(79,70,229,0.2)] transition-transform duration-300 hover:-translate-y-0.5"
+            className="wm-reveal wm-card-3d-indigo group/card relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F5F6FF] to-[#E8EBFE] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#D4DAFE]"
           >
+            {/* Ambient Luminous Indigo Glow Halos */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -left-16 w-80 h-80 rounded-full bg-[#818CF8]/30 blur-3xl opacity-75 transition-opacity duration-500 group-hover/card:opacity-100"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-12 w-72 h-72 rounded-full bg-[#4F46E5]/15 blur-3xl opacity-70 transition-opacity duration-500 group-hover/card:opacity-95"
+            />
+
             <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
                 <h2
@@ -803,7 +823,7 @@ export function LandingPage() {
                   <button
                     type="button"
                     onClick={() => scrollToContact('Wemantche CV')}
-                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#4F46E5] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#4F46E5] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_24px_-8px_rgba(79,70,229,0.45)] whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>{isEn ? 'Order an ATS resume' : 'Commander mon CV ATS'}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -812,9 +832,9 @@ export function LandingPage() {
               </div>
 
               <div className="lg:col-span-5 relative flex justify-center order-1 lg:order-2">
-                <div className="group relative w-full max-w-sm">
+                <div className="group relative w-full max-w-sm transition-transform duration-300 group-hover/card:-translate-y-1">
                   {!careerImgFailed ? (
-                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#E4E8FE] shadow-sm">
+                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#DDE3FE] shadow-[0_18px_38px_-14px_rgba(79,70,229,0.28)]">
                       <img
                         src={editorialCareerSpecialist}
                         alt={isEn ? 'Wemantche CV specialist' : 'Spécialiste CV ATS Wemantche CV'}
@@ -827,14 +847,14 @@ export function LandingPage() {
                       />
                     </div>
                   ) : (
-                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#E4E8FE] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#DDE3FE] flex flex-col items-center justify-center gap-3 text-[#050A38]">
                       <Briefcase className="w-10 h-10 text-[#4F46E5]" />
                       <span className="font-display font-bold text-sm">Wemantche CV</span>
                     </div>
                   )}
 
-                  {/* Sleek Indigo Career Card */}
-                  <div className="sm:absolute sm:-bottom-4 sm:-right-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#4F46E5] text-white p-4 shadow-lg shadow-[#4F46E5]/25 space-y-1.5 wm-float-card">
+                  {/* Sleek Glowing Indigo Career Card */}
+                  <div className="sm:absolute sm:-bottom-4 sm:-right-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#4F46E5] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(79,70,229,0.5)] space-y-1.5 wm-float-card">
                     <div className="text-xs font-semibold">
                       {isEn ? 'ATS & Recruiter Ready' : 'Structure ATS & Carrière'}
                     </div>
@@ -856,13 +876,23 @@ export function LandingPage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16 lg:pt-7 lg:pb-24">
           <div
             data-reveal
-            className="wm-reveal relative overflow-hidden rounded-[32px] bg-[#F3FCF8] bg-[radial-gradient(circle_at_top_right,rgba(5,150,105,0.08),transparent_58%)] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#D1F2E4] shadow-[0_18px_40px_-24px_rgba(5,150,105,0.2)] transition-transform duration-300 hover:-translate-y-0.5"
+            className="wm-reveal wm-card-3d-emerald group/card relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#F2FBF7] to-[#E2F7EE] text-[#050A38] p-6 sm:p-10 lg:p-14 border border-[#C3EEDB]"
           >
+            {/* Ambient Luminous Emerald Glow Halos */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#34D399]/30 blur-3xl opacity-75 transition-opacity duration-500 group-hover/card:opacity-100"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-12 w-72 h-72 rounded-full bg-[#059669]/15 blur-3xl opacity-70 transition-opacity duration-500 group-hover/card:opacity-95"
+            />
+
             <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 relative flex justify-center">
-                <div className="group relative w-full max-w-sm">
+                <div className="group relative w-full max-w-sm transition-transform duration-300 group-hover/card:-translate-y-1">
                   {!devisImgFailed ? (
-                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#DDF4EA] shadow-sm">
+                    <div className="overflow-hidden rounded-[24px] bg-white border border-[#D4F2E5] shadow-[0_18px_38px_-14px_rgba(5,150,105,0.26)]">
                       <img
                         src={wemantcheDevisEmerald}
                         alt={isEn ? 'Wemantche Devis B2B proposal and proforma specialist' : 'Spécialiste devis et factures proformas Wemantche Devis'}
@@ -875,14 +905,14 @@ export function LandingPage() {
                       />
                     </div>
                   ) : (
-                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#DDF4EA] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                    <div className="w-full aspect-square rounded-[24px] bg-white border border-[#D4F2E5] flex flex-col items-center justify-center gap-3 text-[#050A38]">
                       <Receipt className="w-10 h-10 text-[#059669]" />
                       <span className="font-display font-bold text-sm">Wemantche Devis</span>
                     </div>
                   )}
 
-                  {/* Crisp Emerald Commercial Card */}
-                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#059669] text-white p-4 shadow-lg shadow-[#059669]/25 space-y-1.5 wm-float-card">
+                  {/* Crisp Glowing Emerald Commercial Card */}
+                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#059669] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(5,150,105,0.5)] space-y-1.5 wm-float-card">
                     <div className="text-xs font-semibold leading-snug">
                       {isEn ? 'Quotes, Proformas & B2B Offers' : 'Devis, Proformas & Offres B2B'}
                     </div>
@@ -921,7 +951,7 @@ export function LandingPage() {
                   <button
                     type="button"
                     onClick={() => scrollToContact('Wemantche Devis')}
-                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#059669] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#059669] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_10px_24px_-8px_rgba(5,150,105,0.45)] whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>{isEn ? 'Request a B2B quote' : 'Demander un devis pro'}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

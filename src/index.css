@@ -189,6 +189,67 @@
     radial-gradient(ellipse 68% 60% at 50% 48%, rgba(5, 10, 56, 0.44) 0%, rgba(5, 10, 56, 0.16) 65%, rgba(5, 10, 56, 0.32) 100%);
 }
 
+.wm-card-3d-blue,
+.wm-card-3d-indigo,
+.wm-card-3d-emerald {
+  transform: perspective(1200px) rotateX(0deg) translateY(0px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wm-card-3d-blue {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -4px 12px rgba(11, 86, 164, 0.08),
+    0 22px 50px -18px rgba(11, 86, 164, 0.26),
+    0 8px 22px -12px rgba(5, 10, 56, 0.1);
+}
+
+.wm-card-3d-blue:hover {
+  transform: perspective(1200px) rotateX(1deg) translateY(-6px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -4px 14px rgba(11, 86, 164, 0.12),
+    0 32px 68px -16px rgba(11, 86, 164, 0.34),
+    0 12px 28px -10px rgba(59, 130, 246, 0.22);
+}
+
+.wm-card-3d-indigo {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -4px 12px rgba(79, 70, 229, 0.08),
+    0 22px 50px -18px rgba(79, 70, 229, 0.24),
+    0 8px 22px -12px rgba(5, 10, 56, 0.1);
+}
+
+.wm-card-3d-indigo:hover {
+  transform: perspective(1200px) rotateX(1deg) translateY(-6px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -4px 14px rgba(79, 70, 229, 0.12),
+    0 32px 68px -16px rgba(79, 70, 229, 0.32),
+    0 12px 28px -10px rgba(129, 140, 248, 0.24);
+}
+
+.wm-card-3d-emerald {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -4px 12px rgba(5, 150, 105, 0.08),
+    0 22px 50px -18px rgba(5, 150, 105, 0.22),
+    0 8px 22px -12px rgba(5, 10, 56, 0.1);
+}
+
+.wm-card-3d-emerald:hover {
+  transform: perspective(1200px) rotateX(1deg) translateY(-6px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -4px 14px rgba(5, 150, 105, 0.12),
+    0 32px 68px -16px rgba(5, 150, 105, 0.3),
+    0 12px 28px -10px rgba(52, 211, 153, 0.24);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
