@@ -412,27 +412,27 @@ export function LandingPage() {
 
   return (
     <div className="min-h-screen bg-white text-[#050A38]">
-      {/* Strict 3-Zone Editorial Top Bar */}
-      <header
-        className={`sticky top-0 z-50 transition-[background-color,border-color] duration-200 ${
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-[#E5EEFB]'
-            : 'bg-white/95 backdrop-blur-md border-b border-transparent'
-        }`}
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-8">
+      {/* Strict 3-Zone Floating Glass Editorial Header */}
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+        <div
+          className={`max-w-5xl mx-auto pointer-events-auto h-14 pl-3.5 pr-2 sm:pl-5 sm:pr-2 rounded-full flex items-center justify-between gap-6 transition-[background-color,border-color,box-shadow] duration-200 ${
+            isScrolled
+              ? 'bg-white/95 backdrop-blur-xl border border-[#DCE9FD] shadow-[0_14px_34px_-10px_rgba(5,10,56,0.18)]'
+              : 'bg-white/92 backdrop-blur-xl border border-white/60 shadow-[0_12px_32px_-8px_rgba(2,5,29,0.35)]'
+          }`}
+        >
           {/* Zone 1: Brand mark + single-line wordmark */}
           <a
             href="#top"
-            className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight text-[#050A38] whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 font-display text-base sm:text-lg font-extrabold tracking-tight text-[#050A38] whitespace-nowrap shrink-0"
           >
             <img
               src="/assets/wemantche-logo.png"
               alt={`${t.brand.name} — ${t.brand.tagline}`}
-              width={32}
-              height={32}
+              width={28}
+              height={28}
               decoding="async"
-              className="w-8 h-8 rounded-lg object-contain shrink-0"
+              className="w-7 h-7 rounded-lg object-contain shrink-0"
             />
             <span>{t.brand.name}</span>
           </a>
@@ -442,26 +442,26 @@ export function LandingPage() {
             aria-label={isEn ? 'Primary navigation' : 'Navigation principale'}
             className="hidden md:flex items-center gap-7 text-sm font-medium text-[#4B5675]"
           >
-            <a href="#agence" className="hover:text-[#050A38] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <a href="#agence" className="hover:text-[#0B56A4] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.agency}
             </a>
-            <a href="#services" className="hover:text-[#050A38] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <a href="#services" className="hover:text-[#0B56A4] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.services}
             </a>
-            <a href="#methode" className="hover:text-[#050A38] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <a href="#methode" className="hover:text-[#0B56A4] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.method}
             </a>
-            <a href="#faq" className="hover:text-[#050A38] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <a href="#faq" className="hover:text-[#0B56A4] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.faq}
             </a>
           </nav>
 
           {/* Zone 3: Single primary action button (Desktop) + Mobile menu toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => scrollToContact()}
-              className="hidden md:inline-flex h-10 px-5 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs font-semibold items-center justify-center transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex h-10 px-5 rounded-full bg-[#050A38] hover:bg-[#0B56A4] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs font-semibold items-center justify-center transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               {t.nav.discoverServices}
             </button>
@@ -470,27 +470,27 @@ export function LandingPage() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-[#DCE7F8] text-[#050A38] cursor-pointer"
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-[#F4F7FC] hover:bg-[#E7F0FF] text-[#050A38] transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Floating Mobile Drawer Card */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-b border-[#E5EEFB] px-4 py-4 space-y-3 text-sm wm-fade-up">
-            <nav className="flex flex-col gap-2 font-medium text-[#050A38]">
-              <a href="#agence" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
+          <div className="md:hidden mt-2 max-w-5xl mx-auto pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-[#DCE9FD] shadow-[0_18px_40px_-12px_rgba(5,10,56,0.22)] p-4 space-y-3 text-sm wm-fade-up">
+            <nav className="flex flex-col gap-1 font-medium text-[#050A38]">
+              <a href="#agence" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#F5F9FF] transition-colors">
                 {t.nav.agency}
               </a>
-              <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
+              <a href="#services" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#F5F9FF] transition-colors">
                 {t.nav.services}
               </a>
-              <a href="#methode" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
+              <a href="#methode" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#F5F9FF] transition-colors">
                 {t.nav.method}
               </a>
-              <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
+              <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#F5F9FF] transition-colors">
                 {t.nav.faq}
               </a>
             </nav>
@@ -500,7 +500,7 @@ export function LandingPage() {
                 setMobileMenuOpen(false);
                 scrollToContact();
               }}
-              className="w-full h-11 rounded-full bg-[#050A38] text-white text-xs font-semibold cursor-pointer"
+              className="w-full h-11 rounded-full bg-[#050A38] hover:bg-[#0B56A4] text-white text-xs font-semibold transition-colors cursor-pointer"
             >
               {t.nav.discoverServices}
             </button>
@@ -512,7 +512,7 @@ export function LandingPage() {
         {/* SECTION 1: Architectural Fluted Ribbed Glass Hero in Official WEMANTCHE Brand Colors (Pure CSS, Zero Images) */}
         <section
           id="top"
-          className="relative overflow-hidden bg-[#050A38] text-white pt-16 pb-20 sm:pt-24 sm:pb-28"
+          className="relative overflow-hidden bg-[#050A38] text-white pt-28 pb-20 sm:pt-36 sm:pb-28"
         >
           {/* Layer 1: Luminous Brand Wave Mesh (Midnight Navy + Sapphire Blue + Ice Cyan-Blue + Indigo) */}
           <div
