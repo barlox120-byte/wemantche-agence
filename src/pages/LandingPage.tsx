@@ -509,19 +509,25 @@ export function LandingPage() {
       </header>
 
       <main>
-        {/* SECTION 1: Pure White Editorial Hero with WEMANTCHE Sapphire Orbital Arc */}
+        {/* SECTION 1: Architectural Fluted Ribbed Glass Hero in Official WEMANTCHE Brand Colors (Pure CSS, Zero Images) */}
         <section
           id="top"
-          className="relative overflow-hidden bg-white pt-16 pb-20 sm:pt-24 sm:pb-28"
+          className="relative overflow-hidden bg-[#050A38] text-white pt-16 pb-20 sm:pt-24 sm:pb-28"
         >
-          {/* Soft Sapphire Concentric Orbital Ring & Crescent Arc */}
+          {/* Layer 1: Luminous Brand Wave Mesh (Midnight Navy + Sapphire Blue + Ice Cyan-Blue + Indigo) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] rounded-full wm-hero-crescent"
+            className="pointer-events-none absolute -inset-6 wm-hero-fluted-wave"
           />
+          {/* Layer 2: Vertical Fluted Glass Slats (Optical Refraction Ribs) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] sm:w-[700px] sm:h-[700px] rounded-full border border-dashed border-[#D6E5FC] wm-spin-slow"
+            className="pointer-events-none absolute inset-0 wm-hero-fluted-ribs"
+          />
+          {/* Layer 3: Secondary Micro-Flute Sheen + Contrast Scrim */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 wm-hero-fluted-sheen"
           />
 
           {/* Subtle Minimal Editorial Vector Doodles around Perimeter (Desktop) */}
@@ -531,8 +537,8 @@ export function LandingPage() {
             className="hidden lg:block pointer-events-none absolute top-20 left-[14%] w-8 h-8 wm-float-slow"
             fill="none"
           >
-            <path d="M6 20L33 7L24 33L18 22L6 20Z" stroke="#050A38" strokeWidth="1.8" strokeLinejoin="round" />
-            <path d="M18 22L33 7" stroke="#0B56A4" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M6 20L33 7L24 33L18 22L6 20Z" stroke="rgba(255,255,255,0.45)" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M18 22L33 7" stroke="#7DD3FC" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
           <svg
             aria-hidden="true"
@@ -540,8 +546,8 @@ export function LandingPage() {
             className="hidden lg:block pointer-events-none absolute top-28 right-[15%] w-8 h-8 wm-float-reverse"
             fill="none"
           >
-            <path d="M29 7L33 11L15 29L8 31L10 24L29 7Z" stroke="#050A38" strokeWidth="1.8" strokeLinejoin="round" />
-            <path d="M24 12L28 16" stroke="#0B56A4" strokeWidth="1.8" />
+            <path d="M29 7L33 11L15 29L8 31L10 24L29 7Z" stroke="rgba(255,255,255,0.45)" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M24 12L28 16" stroke="#7DD3FC" strokeWidth="1.8" />
           </svg>
           <svg
             aria-hidden="true"
@@ -549,31 +555,31 @@ export function LandingPage() {
             className="hidden lg:block pointer-events-none absolute bottom-16 left-[19%] w-7 h-7 wm-float-slow"
             fill="none"
           >
-            <rect x="7" y="5" width="22" height="26" rx="3" stroke="#050A38" strokeWidth="1.7" />
-            <path d="M12 13H24M12 19H21M12 24H17" stroke="#0B56A4" strokeWidth="1.7" strokeLinecap="round" />
+            <rect x="7" y="5" width="22" height="26" rx="3" stroke="rgba(255,255,255,0.42)" strokeWidth="1.7" />
+            <path d="M12 13H24M12 19H21M12 24H17" stroke="#7DD3FC" strokeWidth="1.7" strokeLinecap="round" />
           </svg>
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <h1
-              className="font-display font-bold tracking-tight text-[#050A38] leading-[1.06] wm-fade-up"
+              className="font-display font-bold tracking-tight text-white leading-[1.06] wm-fade-up"
               style={{ fontSize: 'clamp(2.45rem, 5.2vw, 4.1rem)', textWrap: 'balance' }}
             >
               {isEn ? (
                 <>
-                  Copy that <span className="text-[#0B56A4]">persuades,</span>
+                  Copy that <span className="text-[#7DD3FC]">persuades,</span>
                   <br />
-                  resumes &amp; quotes <span className="text-[#0B56A4]">that win.</span>
+                  resumes &amp; quotes <span className="text-[#7DD3FC]">that win.</span>
                 </>
               ) : (
                 <>
-                  Des écrits qui <span className="text-[#0B56A4]">convainquent,</span>
+                  Des écrits qui <span className="text-[#7DD3FC]">convainquent,</span>
                   <br />
-                  des CV &amp; devis <span className="text-[#0B56A4]">gagnants.</span>
+                  des CV &amp; devis <span className="text-[#7DD3FC]">gagnants.</span>
                 </>
               )}
             </h1>
 
-            <p className="mt-6 text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-xl mx-auto wm-fade-up-delay">
+            <p className="mt-6 text-sm sm:text-base text-[#E2EEFF] leading-relaxed max-w-xl mx-auto wm-fade-up-delay">
               {t.hero.subtitle}
             </p>
 
@@ -581,7 +587,7 @@ export function LandingPage() {
               <button
                 type="button"
                 onClick={() => scrollToContact()}
-                className="h-12 px-8 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-sm font-semibold inline-flex items-center justify-center transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-12 px-8 rounded-full bg-white hover:bg-[#EFF6FE] hover:-translate-y-0.5 active:scale-[0.98] text-[#050A38] text-sm font-semibold inline-flex items-center justify-center transition-all shadow-lg shadow-[#02051D]/30 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.hero.primaryCta}
               </button>
@@ -589,19 +595,19 @@ export function LandingPage() {
                 href={REDACTION_PLATFORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group text-sm font-semibold text-[#050A38] hover:text-[#0B56A4] inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="group h-12 px-6 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-sm font-semibold text-white inline-flex items-center gap-1.5 backdrop-blur-xs transition-all whitespace-nowrap shrink-0"
               >
                 <span>Wemantche Rédaction</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[#4B5675] wm-fade-up-delay-2">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-[#CBDDFB] wm-fade-up-delay-2">
               <a
                 href={REDACTION_PLATFORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#0B56A4] transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Wemantche Rédaction
               </a>

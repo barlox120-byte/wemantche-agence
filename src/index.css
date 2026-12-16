@@ -143,18 +143,50 @@
   transform: translateY(0);
 }
 
-.wm-hero-crescent {
-  background: conic-gradient(
-    from 110deg at 50% 50%,
-    rgba(11, 86, 164, 0.2) 0deg,
-    rgba(91, 155, 248, 0.16) 110deg,
-    rgba(255, 255, 255, 0) 215deg,
-    rgba(11, 86, 164, 0.06) 310deg,
-    rgba(11, 86, 164, 0.2) 360deg
+@keyframes wmFluteDrift {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-2%, 1.5%, 0) scale(1.08);
+  }
+}
+
+.wm-hero-fluted-wave {
+  background-color: #050a38;
+  background-image:
+    radial-gradient(ellipse 48% 85% at 32% 18%, rgba(125, 211, 252, 0.62) 0%, rgba(11, 86, 164, 0.48) 38%, rgba(5, 10, 56, 0) 75%),
+    radial-gradient(ellipse 42% 72% at 80% 78%, rgba(56, 189, 248, 0.45) 0%, rgba(11, 86, 164, 0.55) 42%, rgba(5, 10, 56, 0) 78%),
+    radial-gradient(ellipse 55% 60% at 54% 52%, rgba(79, 70, 229, 0.34) 0%, rgba(11, 86, 164, 0.25) 48%, rgba(5, 10, 56, 0) 80%),
+    linear-gradient(125deg, #030624 0%, #050a38 28%, #0b56a4 56%, #050a38 82%, #02051d 100%);
+  animation: wmFluteDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wm-hero-fluted-ribs {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.22) 0px,
+    rgba(191, 219, 254, 0.16) 2px,
+    rgba(147, 197, 253, 0.05) 7px,
+    rgba(5, 10, 56, 0.12) 13px,
+    rgba(2, 5, 29, 0.54) 19px,
+    rgba(2, 4, 24, 0.72) 22px,
+    rgba(255, 255, 255, 0.22) 23px
   );
-  -webkit-mask-image: radial-gradient(circle, transparent 41%, #000 42%, #000 68%, transparent 69%);
-  mask-image: radial-gradient(circle, transparent 41%, #000 42%, #000 68%, transparent 69%);
-  animation: wmCrescentSpin 10s ease-in-out infinite;
+  mix-blend-mode: hard-light;
+}
+
+.wm-hero-fluted-sheen {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.09) 0px,
+      rgba(255, 255, 255, 0) 6px,
+      rgba(3, 6, 36, 0.26) 17px,
+      rgba(255, 255, 255, 0.09) 23px
+    ),
+    radial-gradient(ellipse 68% 60% at 50% 48%, rgba(5, 10, 56, 0.44) 0%, rgba(5, 10, 56, 0.16) 65%, rgba(5, 10, 56, 0.32) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
