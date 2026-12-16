@@ -172,45 +172,45 @@ export function LandingPage() {
   const capabilities = [
     {
       icon: PenTool,
-      title: isEn ? 'Web & Corporate Copywriting' : 'Rédaction web & corporate',
+      title: isEn ? 'Web, Corporate & Academic Copy' : 'Rédaction web, corporate & académique',
       desc: isEn
-        ? 'SEO articles, website pages, executive speeches, and formal letters written in the exact voice of your organization.'
-        : 'Articles SEO, pages web, discours et courriers officiels rédigés avec justesse selon la voix de votre organisation.',
+        ? 'Articles, company pages, executive speeches, presentation decks, and formal letters written to order on redaction.wemantche.com.'
+        : 'Articles web, pages d’entreprise, documents académiques ou professionnels, discours et courriers officiels sur redaction.wemantche.com.',
     },
     {
       icon: Briefcase,
-      title: isEn ? 'ATS-Optimized Resumes' : 'CV stratégiques compatibles ATS',
+      title: isEn ? 'ATS-Optimized Resumes & LinkedIn' : 'CV modernes ATS & Profil LinkedIn',
       desc: isEn
-        ? 'Structured layout engineered to clear automated ATS filters and convince hiring managers within seconds.'
-        : 'Architecture claire conçue pour passer les filtres automatiques ATS et retenir l’attention des recruteurs en quelques secondes.',
+        ? 'Modern ATS-readable resumes paired with targeted cover letters and LinkedIn optimization—starting at 10,000 FCFA.'
+        : 'CV structurés compatibles ATS, lettres de motivation ciblées et optimisation de profil LinkedIn — dès 10 000 FCFA.',
     },
     {
       icon: Receipt,
-      title: isEn ? 'Itemized Quotes & Proformas' : 'Devis & proformas prêts à signer',
+      title: isEn ? 'Itemized Quotes & Proformas' : 'Devis détaillés & Factures proformas',
       desc: isEn
-        ? 'Line-by-line FCFA or EUR proposals with clear terms and timelines built to turn inquiries into signed contracts.'
-        : 'Propositions chiffrées en FCFA ou EUR avec délais et conditions nettes pour transformer chaque demande en contrat signé.',
+        ? 'Clear FCFA or EUR client quotes, proforma invoices, and commercial proposals built to close deals faster (Business Pack at 35,000 FCFA).'
+        : 'Devis en FCFA ou EUR, proformas conformes et offres commerciales complètes prêtes à signer (Pack Business dès 35 000 FCFA).',
     },
     {
       icon: FileCheck2,
-      title: isEn ? 'Senior Human Proofreading' : 'Relecture senior & ton maîtrisé',
+      title: isEn ? '100% Human Craft & Proofreading' : 'Conception humaine & relecture experte',
       desc: isEn
-        ? 'Every draft is reviewed line by line for spelling, flow, and persuasive clarity before delivery.'
-        : 'Chaque texte est relu ligne par ligne sur le plan orthotypographique, stylistique et argumentatif avant remise.',
+        ? 'Every document is written, structured, and proofread line by line to fit your industry and target decision-makers.'
+        : 'Chaque document est rédigé, hiérarchisé et relu ligne par ligne selon les exigences de votre secteur et de vos décideurs.',
     },
     {
       icon: Clock,
-      title: isEn ? 'Reliable 24h–48h Turnaround' : 'Livraison fiable sous 24h à 48h',
+      title: isEn ? '24h–48h Delivery & 2 Revisions' : 'Livraison 24–48h & retouches incluses',
       desc: isEn
-        ? 'Receive print-ready HD PDF and editable Word files on a firm schedule with zero follow-up stress.'
-        : 'Recevez vos fichiers finalisés en PDF haute définition et Word modifiable dans des délais tenus à la lettre.',
+        ? 'Delivered in print-ready HD PDF and editable Word (.docx), backed by two revision rounds until final sign-off.'
+        : 'Fichiers livrés en PDF haute définition et Word (.docx) modifiable sous 24 à 48h, avec 2 séries de retouches incluses.',
     },
     {
       icon: Globe,
       title: isEn ? 'Benin, West Africa & Global' : 'Bénin, Afrique de l’Ouest & Monde',
       desc: isEn
-        ? 'Seamless remote coordination across Cotonou, Abidjan, Dakar, Lomé, and international diaspora markets.'
-        : 'Coordination fluide 100 % à distance à Cotonou, Abidjan, Dakar, Lomé et auprès de la diaspora internationale.',
+        ? 'Headquartered in Benin (Cotonou, Abomey-Calavi, Porto-Novo) with 100% remote support across Abidjan, Dakar, Lomé, and the diaspora.'
+        : 'Basée au Bénin (Cotonou, Abomey-Calavi, Porto-Novo), avec accompagnement 100 % à distance vers Abidjan, Dakar, Lomé et la diaspora.',
     },
   ];
 
@@ -378,7 +378,7 @@ export function LandingPage() {
                 <>
                   Des écrits qui <span className="text-[#7DD3FC]">convainquent,</span>
                   <br />
-                  des CV &amp; devis <span className="text-[#7DD3FC]">qui concluent.</span>
+                  des CV &amp; devis <span className="text-[#7DD3FC]">qui signent.</span>
                 </>
               )}
             </h1>
@@ -435,11 +435,11 @@ export function LandingPage() {
               >
                 {isEn ? (
                   <>
-                    How <span className="text-[#0B56A4]">WEMANTCHE</span> gives weight to every file
+                    A multi-service <span className="text-[#0B56A4]">WEMANTCHE</span> agency built to stand out
                   </>
                 ) : (
                   <>
-                    Comment <span className="text-[#0B56A4]">WEMANTCHE</span> donne du poids à chaque document
+                    L’exigence <span className="text-[#0B56A4]">WEMANTCHE</span> au service de vos documents
                   </>
                 )}
               </h2>
@@ -556,9 +556,9 @@ export function LandingPage() {
                         'shadow-[0_32px_64px_-16px_rgba(11,86,164,0.45),0_12px_24px_-10px_rgba(5,10,56,0.25)]',
                       emblemBg: 'bg-[#0B56A4]',
                       metaLine: isEn
-                        ? 'Web copy & official letters · 24h–48h'
-                        : 'Articles, web & courriers · 24h–48h',
-                      ctaLabel: isEn ? 'Open platform' : 'Accéder au pôle',
+                        ? 'Articles, web & dossiers · Pro Pack 25,000 FCFA'
+                        : 'Articles, web & courriers · Pack Pro 25 000 FCFA',
+                      ctaLabel: isEn ? 'Open platform' : 'Ouvrir Wemantche Rédaction',
                       elevated: false,
                     }
                   : pole.id === 'cv'
@@ -576,9 +576,9 @@ export function LandingPage() {
                           'shadow-[0_36px_72px_-16px_rgba(79,70,229,0.48),0_14px_28px_-10px_rgba(5,10,56,0.28)]',
                         emblemBg: 'bg-[#4F46E5]',
                         metaLine: isEn
-                          ? 'ATS resumes & LinkedIn · From 10,000 FCFA'
-                          : 'CV ATS & lettres ciblées · Dès 10 000 FCFA',
-                        ctaLabel: isEn ? 'Explore Wemantche CV' : 'Explorer ce pôle',
+                          ? 'ATS CV & LinkedIn · Express 10,000 FCFA'
+                          : 'CV ATS & LinkedIn · Dès 10 000 FCFA (48h)',
+                        ctaLabel: isEn ? 'Order an ATS resume' : 'Commander mon CV ATS',
                         elevated: true,
                       }
                     : {
@@ -595,9 +595,9 @@ export function LandingPage() {
                           'shadow-[0_32px_64px_-16px_rgba(5,150,105,0.44),0_12px_24px_-10px_rgba(4,47,46,0.28)]',
                         emblemBg: 'bg-[#059669]',
                         metaLine: isEn
-                          ? 'B2B quotes & proformas · Sign-ready'
-                          : 'Devis & proformas B2B · Prêt à signer',
-                        ctaLabel: isEn ? 'Request a quote' : 'Commander un devis',
+                          ? 'Quotes & proformas · Business Pack 35,000 FCFA'
+                          : 'Devis & proformas · Pack Business 35 000 FCFA',
+                        ctaLabel: isEn ? 'Request a quote' : 'Demander un devis pro',
                         elevated: false,
                       };
 
@@ -928,9 +928,9 @@ export function LandingPage() {
                   )}
 
                   {/* Crisp Glowing Sapphire Brand Snippet */}
-                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#0B56A4] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(11,86,164,0.5)] wm-float-card">
+                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#0B56A4] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(11,86,164,0.5)] wm-float-card">
                     <div className="text-xs font-semibold leading-snug">
-                      {isEn ? 'Web copy, articles & formal letters' : 'Rédaction web, articles & courriers pro'}
+                      {isEn ? 'Pro Copywriting Pack · 25,000 FCFA' : 'Pack Rédaction Pro · 25 000 FCFA'}
                     </div>
                     <div className="mt-1.5 text-[11px] text-white/85">
                       redaction.wemantche.com
@@ -946,18 +946,18 @@ export function LandingPage() {
                 >
                   {isEn ? (
                     <>
-                      Dedicated <span className="text-[#0B56A4]">Copywriting</span> Platform
+                      Dedicated <span className="text-[#0B56A4]">Wemantche Rédaction</span> Platform
                     </>
                   ) : (
                     <>
-                      Plateforme <span className="text-[#0B56A4]">Rédaction Pro</span> &amp; Contenus
+                      Plateforme <span className="text-[#0B56A4]">Wemantche Rédaction</span>
                     </>
                   )}
                 </h2>
                 <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
                   {isEn
-                    ? 'Order SEO articles, website copy, executive dossiers, and official correspondence directly on our dedicated Wemantche Rédaction platform—crafted to match your exact tone.'
-                    : 'Commandez vos articles SEO, pages de site web, dossiers institutionnels et courriers officiels directement sur notre espace dédié Wemantche Rédaction, rédigés sur mesure dans le ton de votre marque.'}
+                    ? 'Order articles, website copy, academic or corporate dossiers, speeches, and formal letters directly on redaction.wemantche.com—including our Pro Copywriting Pack (3 publish-ready pieces at 25,000 FCFA) or bespoke briefs.'
+                    : 'Commandez vos articles web, pages d’entreprise, documents académiques ou professionnels, discours et courriers officiels sur redaction.wemantche.com — Pack Rédaction Pro à 25 000 FCFA (3 contenus prêts à publier) ou sur mesure.'}
                 </p>
                 <div className="pt-1">
                   <a
@@ -1009,8 +1009,8 @@ export function LandingPage() {
                 </h2>
                 <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
                   {isEn
-                    ? 'An ATS-structured resume built to pass automated filters, paired with a targeted cover letter and results-driven LinkedIn summary—delivered in 24 to 48 hours.'
-                    : 'Un CV structuré pour franchir les filtres automatiques des recruteurs (ATS), accompagné d’une lettre de motivation ciblée et d’un résumé LinkedIn orienté résultats, livrés en 24 à 48h.'}
+                    ? 'Clear automated ATS screening with our Express ATS Resume (10,000 FCFA, PDF & Word in 48h) or upgrade to the Complete Career Pack (18,000 FCFA) with a targeted cover letter, LinkedIn optimization, and 2 revision rounds.'
+                    : 'Passez les filtres automatiques des recruteurs avec notre Formule CV Express à 10 000 FCFA (PDF HD & Word sous 48h) ou le Pack Carrière Complet à 18 000 FCFA avec lettre ciblée, profil LinkedIn et 2 séries de retouches.'}
                 </p>
                 <div className="pt-1">
                   <button
@@ -1047,9 +1047,9 @@ export function LandingPage() {
                   )}
 
                   {/* Sleek Glowing Indigo Career Card */}
-                  <div className="sm:absolute sm:-bottom-4 sm:-right-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#4F46E5] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(79,70,229,0.5)] space-y-1.5 wm-float-card">
+                  <div className="sm:absolute sm:-bottom-4 sm:-right-4 mt-4 sm:mt-0 w-full sm:w-64 rounded-2xl bg-[#4F46E5] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(79,70,229,0.5)] space-y-1.5 wm-float-card">
                     <div className="text-xs font-semibold">
-                      {isEn ? 'ATS & Recruiter Ready' : 'Structure ATS & Carrière'}
+                      {isEn ? 'CV Express 10,000 F · Career 18,000 F' : 'CV Express 10 000 F · Pack Carrière 18 000 F'}
                     </div>
                     <div className="flex items-center gap-2 text-[11px] text-white/85">
                       <span>PDF HD</span>
@@ -1105,9 +1105,9 @@ export function LandingPage() {
                   )}
 
                   {/* Crisp Glowing Emerald Commercial Card */}
-                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#059669] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(5,150,105,0.5)] space-y-1.5 wm-float-card">
+                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-64 rounded-2xl bg-[#059669] border border-white/25 text-white p-4 shadow-[0_16px_32px_-8px_rgba(5,150,105,0.5)] space-y-1.5 wm-float-card">
                     <div className="text-xs font-semibold leading-snug">
-                      {isEn ? 'Quotes, Proformas & B2B Offers' : 'Devis, Proformas & Offres B2B'}
+                      {isEn ? 'Business & Quotes Pack · 35,000 FCFA' : 'Pack Business & Devis · 35 000 FCFA'}
                     </div>
                     <div className="flex items-center gap-2 text-[11px] text-white/85">
                       <span>FCFA / EUR</span>
@@ -1137,8 +1137,8 @@ export function LandingPage() {
                 </h2>
                 <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
                   {isEn
-                    ? 'Line-by-line FCFA or EUR pricing, clear delivery milestones, and clean commercial terms: send B2B proposals that reassure decision-makers and close deals faster.'
-                    : 'Chiffrage ligne par ligne en FCFA ou EUR, échéancier clair et conditions commerciales nettes : envoyez des propositions B2B qui rassurent vos prospects et accélèrent la signature.'}
+                    ? 'Send itemized FCFA or EUR quotes, proforma invoices, and full B2B commercial proposals that reassure prospects and close faster—backed by our Business & Quotes Pack (35,000 FCFA) with priority agency support.'
+                    : 'Chiffrage détaillé en FCFA ou EUR, factures proformas conformes et propositions commerciales complètes pour convaincre vos prospects — Pack Business & Devis à 35 000 FCFA avec modèles sur mesure et accompagnement prioritaire.'}
                 </p>
                 <div className="pt-1">
                   <button
@@ -1155,186 +1155,182 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 5: WEMANTCHE Seamless Architectural Studio Pinboard Method Flow */}
+        {/* SECTION 5: WEMANTCHE Seamless Architectural Studio Pinboard Method Flow (Full-Bleed Fluid) */}
         <section
           id="methode"
-          className="scroll-mt-24 bg-gradient-to-b from-white via-[#F3F7FF] to-white py-10 sm:py-14 lg:py-20"
+          className="scroll-mt-24 relative overflow-hidden wm-methode-surface text-[#050A38] py-16 sm:py-20 lg:py-24"
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="relative overflow-hidden rounded-[32px] wm-methode-surface border border-[#1E3A8A]/45 text-white px-5 py-14 sm:px-10 sm:py-20 lg:px-14 lg:py-24">
-              {/* Subtle Radial-Masked Architectural Pinboard Grid */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 wm-methode-dots"
-              />
-              {/* Soft Top Sapphire Horizon Glow */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[36rem] h-56 rounded-full bg-[#60A5FA]/15 blur-3xl"
-              />
+          {/* Subtle Radial-Masked Architectural Pinboard Grid */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 wm-methode-dots"
+          />
+          {/* Soft Ambient Sapphire Horizon Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[38rem] h-56 rounded-full bg-[#60A5FA]/15 blur-3xl"
+          />
 
-              <div className="relative z-10 max-w-5xl mx-auto">
-                {/* Centered Header */}
-                <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
-                  <h2
-                    className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.12]"
-                    style={{ textWrap: 'balance' }}
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+            {/* Centered Header */}
+            <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
+              <h2
+                className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#050A38] leading-[1.12]"
+                style={{ textWrap: 'balance' }}
+              >
+                {isEn ? (
+                  <>
+                    A fast, frictionless <span className="text-[#0B56A4]">four-step process.</span>
+                  </>
+                ) : (
+                  <>
+                    Un processus simple, <span className="text-[#0B56A4]">rapide et sans friction.</span>
+                  </>
+                )}
+              </h2>
+              <p className="mt-3.5 text-sm sm:text-base text-[#4B5675] max-w-xl mx-auto leading-relaxed">
+                {t.howItWorks.subtitle}
+              </p>
+            </div>
+
+            {/* Staggered Zigzag Pinboard Cards with Curved Dashed Connectors */}
+            <div className="mt-14 sm:mt-16 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-24 lg:gap-x-32 md:gap-y-0">
+              {t.howItWorks.steps.map((step, index) => {
+                const isRight = index % 2 === 1;
+                const hasNext = index < t.howItWorks.steps.length - 1;
+
+                const pinStyles = [
+                  {
+                    bg: 'radial-gradient(circle at 32% 30%, #93C5FD 0%, #0B56A4 55%, #051E4A 100%)',
+                    glow: '0 6px 14px rgba(11, 86, 164, 0.35), 0 0 0 2px rgba(255,255,255,0.9)',
+                    numColor: 'text-[#0B56A4]/85',
+                  },
+                  {
+                    bg: 'radial-gradient(circle at 32% 30%, #C7D2FE 0%, #4F46E5 55%, #27227A 100%)',
+                    glow: '0 6px 14px rgba(79, 70, 229, 0.35), 0 0 0 2px rgba(255,255,255,0.9)',
+                    numColor: 'text-[#4F46E5]/85',
+                  },
+                  {
+                    bg: 'radial-gradient(circle at 32% 30%, #A7F3D0 0%, #059669 55%, #024331 100%)',
+                    glow: '0 6px 14px rgba(5, 150, 105, 0.35), 0 0 0 2px rgba(255,255,255,0.9)',
+                    numColor: 'text-[#059669]/85',
+                  },
+                  {
+                    bg: 'radial-gradient(circle at 32% 30%, #BAE6FD 0%, #0284C7 55%, #052D58 100%)',
+                    glow: '0 6px 14px rgba(2, 132, 199, 0.35), 0 0 0 2px rgba(255,255,255,0.9)',
+                    numColor: 'text-[#0284C7]/85',
+                  },
+                ];
+                const pin = pinStyles[index % pinStyles.length];
+
+                const gridPlacement =
+                  index === 0
+                    ? 'md:col-start-1 md:row-start-1 md:-rotate-[1.2deg]'
+                    : index === 1
+                      ? 'md:col-start-2 md:row-start-2 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]'
+                      : index === 2
+                        ? 'md:col-start-1 md:row-start-3 md:-mt-10 lg:-mt-12 md:-rotate-[1deg]'
+                        : 'md:col-start-2 md:row-start-4 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]';
+
+                return (
+                  <div
+                    key={step.number}
+                    data-reveal
+                    style={{ transitionDelay: `${index * 90}ms` }}
+                    className={`wm-reveal relative ${gridPlacement}`}
                   >
-                    {isEn ? (
-                      <>
-                        From rough notes to your <span className="text-[#7DD3FC]">decisive document.</span>
-                      </>
-                    ) : (
-                      <>
-                        De votre idée brute au <span className="text-[#7DD3FC]">document décisif.</span>
-                      </>
-                    )}
-                  </h2>
-                  <p className="mt-3.5 text-sm sm:text-base text-[#CBDDFB] max-w-xl mx-auto leading-relaxed">
-                    {t.howItWorks.subtitle}
-                  </p>
-                </div>
-
-                {/* Staggered Zigzag Pinboard Cards with Curved Dashed Connectors */}
-                <div className="mt-14 sm:mt-16 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-24 lg:gap-x-32 md:gap-y-0">
-                  {t.howItWorks.steps.map((step, index) => {
-                    const isRight = index % 2 === 1;
-                    const hasNext = index < t.howItWorks.steps.length - 1;
-
-                    const pinStyles = [
-                      {
-                        bg: 'radial-gradient(circle at 32% 30%, #93C5FD 0%, #0B56A4 55%, #051E4A 100%)',
-                        glow: '0 6px 14px rgba(11, 86, 164, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
-                        numColor: 'text-[#60A5FA]/60',
-                      },
-                      {
-                        bg: 'radial-gradient(circle at 32% 30%, #C7D2FE 0%, #4F46E5 55%, #27227A 100%)',
-                        glow: '0 6px 14px rgba(79, 70, 229, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
-                        numColor: 'text-[#818CF8]/65',
-                      },
-                      {
-                        bg: 'radial-gradient(circle at 32% 30%, #A7F3D0 0%, #059669 55%, #024331 100%)',
-                        glow: '0 6px 14px rgba(5, 150, 105, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
-                        numColor: 'text-[#34D399]/60',
-                      },
-                      {
-                        bg: 'radial-gradient(circle at 32% 30%, #BAE6FD 0%, #0284C7 55%, #052D58 100%)',
-                        glow: '0 6px 14px rgba(56, 189, 248, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
-                        numColor: 'text-[#38BDF8]/60',
-                      },
-                    ];
-                    const pin = pinStyles[index % pinStyles.length];
-
-                    const gridPlacement =
-                      index === 0
-                        ? 'md:col-start-1 md:row-start-1 md:-rotate-[1.2deg]'
-                        : index === 1
-                          ? 'md:col-start-2 md:row-start-2 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]'
-                          : index === 2
-                            ? 'md:col-start-1 md:row-start-3 md:-mt-10 lg:-mt-12 md:-rotate-[1deg]'
-                            : 'md:col-start-2 md:row-start-4 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]';
-
-                    return (
-                      <div
-                        key={step.number}
-                        data-reveal
-                        style={{ transitionDelay: `${index * 90}ms` }}
-                        className={`wm-reveal relative ${gridPlacement}`}
+                    {/* Curved Dashed SVG Connector Bridging Center Gutter */}
+                    {hasNext && !isRight && (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 120 110"
+                        fill="none"
+                        className="pointer-events-none hidden md:block absolute left-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#0B56A4]/40"
                       >
-                        {/* Curved Dashed SVG Connector Bridging Center Gutter */}
-                        {hasNext && !isRight && (
-                          <svg
-                            aria-hidden="true"
-                            viewBox="0 0 120 110"
-                            fill="none"
-                            className="pointer-events-none hidden md:block absolute left-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#60A5FA]/55"
-                          >
-                            <path
-                              d="M4 14 C 52 14, 58 92, 112 92"
-                              stroke="currentColor"
-                              strokeWidth="1.7"
-                              strokeDasharray="4 5"
-                              strokeLinecap="round"
-                            />
-                            <path
-                              d="M105 87 L113 92 L106 97"
-                              stroke="currentColor"
-                              strokeWidth="1.7"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        )}
+                        <path
+                          d="M4 14 C 52 14, 58 92, 112 92"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeDasharray="4 5"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M105 87 L113 92 L106 97"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
 
-                        {hasNext && isRight && (
-                          <svg
-                            aria-hidden="true"
-                            viewBox="0 0 120 110"
-                            fill="none"
-                            className="pointer-events-none hidden md:block absolute right-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#60A5FA]/55"
-                          >
-                            <path
-                              d="M116 14 C 68 14, 62 92, 8 92"
-                              stroke="currentColor"
-                              strokeWidth="1.7"
-                              strokeDasharray="4 5"
-                              strokeLinecap="round"
-                            />
-                            <path
-                              d="M15 87 L7 92 L14 97"
-                              stroke="currentColor"
-                              strokeWidth="1.7"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        )}
+                    {hasNext && isRight && (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 120 110"
+                        fill="none"
+                        className="pointer-events-none hidden md:block absolute right-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#0B56A4]/40"
+                      >
+                        <path
+                          d="M116 14 C 68 14, 62 92, 8 92"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeDasharray="4 5"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M15 87 L7 92 L14 97"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
 
-                        {/* Double-Bordered Studio Pinboard Card */}
-                        <div className="group relative rounded-[20px] bg-[#08124A]/95 border border-[#2D479E]/80 p-2.5 shadow-[0_26px_54px_-16px_rgba(2,5,29,0.85)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1.5 hover:border-[#7DD3FC]/70">
-                          {/* Glossy 3D Brand Pushpin */}
-                          <span
-                            aria-hidden="true"
-                            className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full z-20 transition-transform duration-300 group-hover:scale-110"
-                            style={{
-                              background: pin.bg,
-                              boxShadow: pin.glow,
-                            }}
-                          />
+                    {/* Double-Bordered Studio Pinboard Card */}
+                    <div className="group relative rounded-[22px] bg-white/95 border border-[#CFE1FD] p-2.5 shadow-[0_24px_48px_-18px_rgba(11,86,164,0.18),0_8px_20px_-10px_rgba(5,10,56,0.08)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1.5 hover:border-[#0B56A4]/50 hover:shadow-[0_32px_60px_-18px_rgba(11,86,164,0.26)]">
+                      {/* Glossy 3D Brand Pushpin */}
+                      <span
+                        aria-hidden="true"
+                        className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full z-20 transition-transform duration-300 group-hover:scale-110"
+                        style={{
+                          background: pin.bg,
+                          boxShadow: pin.glow,
+                        }}
+                      />
 
-                          {/* Inner Recessed Hairline Frame */}
-                          <div className="rounded-[13px] border border-white/[0.09] bg-[#0B175B]/55 px-6 py-6 sm:px-7 sm:py-7 text-left">
-                            <div className={`font-display text-3xl sm:text-[2.1rem] font-extrabold tabular-nums tracking-tight leading-none ${pin.numColor}`}>
-                              {step.number.replace('.', '')}
-                            </div>
-                            <h3 className="mt-3 font-display text-lg sm:text-xl font-bold text-white leading-snug">
-                              {step.title}
-                            </h3>
-                            <p className="mt-2 text-xs sm:text-sm text-[#D6E4FA] leading-relaxed">
-                              {step.description}
-                            </p>
-                          </div>
+                      {/* Inner Recessed Hairline Frame */}
+                      <div className="rounded-[14px] border border-[#E5EEFD] bg-[#F8FBFF]/85 px-6 py-6 sm:px-7 sm:py-7 text-left">
+                        <div className={`font-display text-3xl sm:text-[2.1rem] font-extrabold tabular-nums tracking-tight leading-none ${pin.numColor}`}>
+                          {step.number.replace('.', '')}
                         </div>
+                        <h3 className="mt-3 font-display text-lg sm:text-xl font-bold text-[#050A38] leading-snug">
+                          {step.title}
+                        </h3>
+                        <p className="mt-2 text-xs sm:text-sm text-[#4B5675] leading-relaxed">
+                          {step.description}
+                        </p>
                       </div>
-                    );
-                  })}
-                </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
 
-                {/* Bottom Method CTA */}
-                <div className="mt-14 sm:mt-16 flex flex-wrap items-center justify-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => scrollToContact()}
-                    className="group h-11 px-7 rounded-full bg-white hover:bg-[#EFF6FE] hover:-translate-y-0.5 active:scale-[0.98] text-[#050A38] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer shadow-[0_14px_32px_-8px_rgba(96,165,250,0.35)] whitespace-nowrap shrink-0"
-                  >
-                    <span>{isEn ? 'Start your brief' : 'Démarrer ma demande'}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </button>
-                  <span className="text-xs font-medium text-[#CBDDFB]">
-                    {isEn ? '24h reply · HD PDF & Word · 2 revisions included' : 'Réponse sous 24h · PDF HD & Word · 2 retouches incluses'}
-                  </span>
-                </div>
-              </div>
+            {/* Bottom Method CTA */}
+            <div className="mt-14 sm:mt-16 flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => scrollToContact()}
+                className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0B56A4] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer shadow-[0_12px_26px_-8px_rgba(11,86,164,0.4)] whitespace-nowrap shrink-0"
+              >
+                <span>{isEn ? 'Start your brief' : 'Démarrer ma demande'}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+              <span className="text-xs font-medium text-[#4B5675]">
+                {isEn ? '24h reply · HD PDF & Word · 2 revisions included' : 'Réponse sous 24h · PDF HD & Word · 2 retouches incluses'}
+              </span>
             </div>
           </div>
         </section>
@@ -1523,13 +1519,12 @@ export function LandingPage() {
               >
                 {isEn ? (
                   <>
-                    Move faster with documents{' '}
-                    <span className="font-serif italic font-normal">worthy</span> of your ambitions
+                    Entrust your next <span className="font-serif italic font-normal">project</span> to WEMANTCHE
                   </>
                 ) : (
                   <>
-                    Passez à l’action avec des écrits{' '}
-                    <span className="font-serif italic font-normal">à la hauteur</span> de vos ambitions
+                    Confiez votre prochain{' '}
+                    <span className="font-serif italic font-normal">projet</span> à WEMANTCHE
                   </>
                 )}
               </h2>

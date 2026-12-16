@@ -24,8 +24,8 @@ export const en: TranslationDictionary = {
   hero: {
     title: 'Copy that persuades, resumes that open doors, quotes that close deals.',
     subtitle:
-      'Based in Cotonou and serving Francophone West Africa and international clients, WEMANTCHE unites three specialist divisions—Copywriting, ATS Resumes, and Quotes—with 24–48h delivery.',
-    primaryCta: 'Start your brief',
+      'Headquartered in Benin and serving Francophone West Africa and international clients, WEMANTCHE unites three specialist divisions—Copywriting, ATS Resumes, and Quotes—with 24–48h delivery.',
+    primaryCta: 'Start a project',
     secondaryCta: 'View pricing',
     floatingTags: [
       'Wemantche Rédaction',
@@ -62,10 +62,10 @@ export const en: TranslationDictionary = {
   bento: {
     heading: 'Editorial precision and commercial clarity built to elevate your brand.',
     subtitle:
-      'Founders, executives, NGOs, and ambitious professionals: turn rough notes into structured documents that earn trust at first glance.',
+      'Founders, SMEs, NGOs, and candidates across Benin (Cotonou, Abomey-Calavi, Porto-Novo), Côte d’Ivoire, Senegal, and worldwide rely on one dedicated agency team.',
     card1Title: 'Three specialized divisions, one quality standard',
     card1Desc:
-      'Keep your business writing, career applications, and client proposals aligned under an experienced team that speaks your decision-makers’ language.',
+      'Centralize your web copy, ATS applications, and commercial proposals with a single partner that speaks your decision-makers’ language.',
     card1MetricLabel: 'Guaranteed turnaround',
     card1MetricValue: '24h – 48h',
     card1Rows: [
@@ -114,30 +114,30 @@ export const en: TranslationDictionary = {
       },
       {
         value: '24–48h',
-        description: 'Standard turnaround for ATS resumes, tailored cover letters, and sign-ready quotes.',
+        description: 'Standard turnaround for ATS resumes, targeted cover letters, and commercial quotes.',
       },
       {
         value: '100%',
-        description: 'Human-crafted copywriting, senior proofreading, and two revision rounds included.',
+        description: 'Human-crafted writing, thorough proofreading, and two included revision rounds.',
       },
       {
         value: '6+',
-        description: 'Countries served remotely across Benin, Côte d’Ivoire, Senegal, Togo, Burkina, and diaspora.',
+        description: 'Countries served remotely: Benin, Côte d’Ivoire, Senegal, Togo, Burkina Faso, Mali & diaspora.',
       },
     ],
   },
   bottomCta: {
     kicker: 'Benin · West Africa · International',
-    title: 'Move faster with documents worthy of your ambitions',
+    title: 'Entrust your next project to WEMANTCHE',
     subtitle:
-      'Leave your email to receive a free estimate and same-day availability, or message our team directly on WhatsApp.',
+      'Strategic copywriting, ATS resume design, or high-converting quotes: receive our availability within hours or request a free tailored quote.',
     button: 'Start your request',
     contactTitle: 'Launch an assignment with WEMANTCHE',
     contactSubtitle:
       'Enter your email to check same-day availability or request a free tailored quote.',
     contactPlaceholder: 'Your work email address',
     contactButton: 'Get my free quote',
-    contactSuccess: 'Thank you! Our team will follow up shortly with a clear proposal.',
+    contactSuccess: 'Thank you! Our team will follow up within 24h with a clear proposal.',
   },
   presentation: {
     pillars: [
@@ -152,43 +152,43 @@ export const en: TranslationDictionary = {
     ],
   },
   howItWorks: {
-    heading: 'From rough notes to your decisive document.',
+    heading: 'A fast, frictionless four-step process.',
     subtitle:
-      'A focused four-stage workflow designed to get straight to the point—without unnecessary meetings or endless revisions.',
+      'Four structured steps to go from your raw notes to a polished, persuasive document ready to deliver results.',
     activePolesTitle: 'Coverage & capacity',
     activePolesValue: '3 divisions · 100% remote-ready',
     activePolesTag: 'Benin · WAEMU · Global',
     steps: [
       {
         number: '01.',
-        title: 'Share your context',
+        title: 'Share your brief',
         description:
-          'Tell us your goal—article, ATS resume, or client quote—and send over your notes or existing drafts in strict confidence.',
+          'Specify whether you need copywriting, an ATS resume, or a client quote and send your notes or existing drafts in strict confidence.',
       },
       {
         number: '02.',
-        title: 'Align on scope & fixed fee',
+        title: 'Confirm your package',
         description:
-          'Within hours, we confirm the editorial angle, transparent pricing in FCFA or EUR, and an exact delivery deadline.',
+          'Choose one of our transparent XOF packages (starting at 10,000 FCFA) or receive a free tailored quote within hours.',
       },
       {
         number: '03.',
-        title: 'Expert writing & layout',
+        title: 'Writing, structure & layout',
         description:
-          'A dedicated specialist structures your message, refines the tone, and formats a crisp deliverable tailored to your industry.',
+          'Our specialists draft, organize, and format your deliverable around your industry standards and target audience.',
       },
       {
         number: '04.',
-        title: '24–48h delivery & refinements',
+        title: '24–48h delivery & revisions',
         description:
-          'Receive print-ready HD PDF and editable Word files, backed by two included revision rounds until final sign-off.',
+          'Receive print-ready HD PDF and editable Word (.docx) files within 24–48h, with two revision rounds included until final approval.',
       },
     ],
   },
   servicesSection: {
-    heading: 'Three specialized divisions, one standard.',
+    heading: 'The three WEMANTCHE agency divisions',
     subtitle:
-      'Each division pairs dedicated writers and consultants to strengthen your business presence or accelerate your career in Benin and worldwide.',
+      'Focused services built to accelerate company growth and strengthen candidate profiles in Benin, West Africa, and worldwide.',
     orderAction: 'Request this service',
     statusLabels: {
       ACTIVE: 'Available',
@@ -274,7 +274,7 @@ export const en: TranslationDictionary = {
     description:
       'Multi-service agency based in Benin providing professional copywriting, ATS-ready resumes, and commercial quoting across West Africa and worldwide.',
     coverageTitle: 'Service areas',
-    coverageValue: 'Benin (Cotonou) · Côte d’Ivoire · Senegal · Togo · Worldwide',
+    coverageValue: 'Benin (Cotonou, Abomey-Calavi, Porto-Novo) · Côte d’Ivoire · Senegal · Togo · Burkina Faso · Mali · Worldwide',
     legalLinks: {
       terms: 'Terms of service',
       privacy: 'Client confidentiality',
