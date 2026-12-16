@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Briefcase,
   Check,
+  ChevronRight,
   Clock,
   FileCheck2,
   FileText,
@@ -1159,62 +1160,160 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
+          <div className="mt-14 grid md:grid-cols-3 gap-6 lg:gap-7 items-center">
             {AGENCY_POLES.map((pole, index) => {
-              const description = isEn ? pole.descriptionEn : pole.descriptionFr;
-              const category = isEn ? pole.categoryEn : pole.categoryFr;
-              const statusText = t.servicesSection.statusLabels[pole.status];
+              const cardTheme =
+                pole.id === 'redaction'
+                  ? {
+                      image: wemantcheWriterBlue,
+                      imageAlt: isEn
+                        ? 'Wemantche Rédaction — Editorial copywriting & business documents'
+                        : 'Wemantche Rédaction — Rédaction web et courriers professionnels',
+                      imgFailed: writerImgFailed,
+                      onImgError: () => setWriterImgFailed(true),
+                      fallbackBg: 'bg-gradient-to-br from-[#0B56A4] via-[#073B78] to-[#050A38]',
+                      scrimStyle: {
+                        background:
+                          'linear-gradient(180deg, rgba(11, 86, 164, 0) 24%, rgba(11, 86, 164, 0.72) 56%, rgba(5, 24, 82, 0.96) 100%)',
+                      },
+                      cardShadow:
+                        'shadow-[0_32px_64px_-16px_rgba(11,86,164,0.45),0_12px_24px_-10px_rgba(5,10,56,0.25)]',
+                      emblemBg: 'bg-[#0B56A4]',
+                      metaLine: isEn
+                        ? 'Web copy & official letters · 24h–48h'
+                        : 'Articles, web & courriers · 24h–48h',
+                      ctaLabel: isEn ? 'Open platform' : 'Accéder au pôle',
+                      elevated: false,
+                    }
+                  : pole.id === 'cv'
+                    ? {
+                        image: editorialCareerSpecialist,
+                        imageAlt: isEn
+                          ? 'Wemantche CV — ATS resume and cover letter studio'
+                          : 'Wemantche CV — Studio CV ATS et lettres de motivation',
+                        imgFailed: careerImgFailed,
+                        onImgError: () => setCareerImgFailed(true),
+                        fallbackBg: 'bg-gradient-to-br from-[#4F46E5] via-[#3730A3] to-[#1E1B4B]',
+                        scrimStyle: {
+                          background:
+                            'linear-gradient(180deg, rgba(79, 70, 229, 0) 22%, rgba(67, 56, 202, 0.76) 56%, rgba(30, 27, 94, 0.97) 100%)',
+                        },
+                        cardShadow:
+                          'shadow-[0_36px_72px_-16px_rgba(79,70,229,0.48),0_14px_28px_-10px_rgba(5,10,56,0.28)]',
+                        emblemBg: 'bg-[#4F46E5]',
+                        metaLine: isEn
+                          ? 'ATS resumes & LinkedIn · From 10,000 FCFA'
+                          : 'CV ATS & lettres ciblées · Dès 10 000 FCFA',
+                        ctaLabel: isEn ? 'Explore Wemantche CV' : 'Explorer ce pôle',
+                        elevated: true,
+                      }
+                    : {
+                        image: wemantcheDevisEmerald,
+                        imageAlt: isEn
+                          ? 'Wemantche Devis — Commercial quotes and proformas'
+                          : 'Wemantche Devis — Devis détaillés et proformas B2B',
+                        imgFailed: devisImgFailed,
+                        onImgError: () => setDevisImgFailed(true),
+                        fallbackBg: 'bg-gradient-to-br from-[#059669] via-[#065F46] to-[#022C22]',
+                        scrimStyle: {
+                          background:
+                            'linear-gradient(180deg, rgba(5, 150, 105, 0) 24%, rgba(6, 95, 70, 0.78) 56%, rgba(4, 47, 46, 0.97) 100%)',
+                        },
+                        cardShadow:
+                          'shadow-[0_32px_64px_-16px_rgba(5,150,105,0.44),0_12px_24px_-10px_rgba(4,47,46,0.28)]',
+                        emblemBg: 'bg-[#059669]',
+                        metaLine: isEn
+                          ? 'B2B quotes & proformas · Sign-ready'
+                          : 'Devis & proformas B2B · Prêt à signer',
+                        ctaLabel: isEn ? 'Request a quote' : 'Commander un devis',
+                        elevated: false,
+                      };
+
               return (
                 <article
                   key={pole.id}
                   data-reveal
                   style={{ transitionDelay: `${index * 90}ms` }}
-                  className={`wm-reveal group ${pole.pastelBg} rounded-[24px] p-7 flex flex-col justify-between text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-[#0B56A4]/10`}
+                  className={`wm-reveal group relative h-[390px] sm:h-[420px] rounded-[24px] overflow-hidden border border-white/25 transition-all duration-300 ${
+                    cardTheme.cardShadow
+                  } ${
+                    cardTheme.elevated
+                      ? 'md:-translate-y-4 hover:-translate-y-2 md:hover:-translate-y-6'
+                      : 'hover:-translate-y-2'
+                  }`}
                 >
-                  <div className="space-y-4">
-                    <div className="w-12 h-12 rounded-2xl bg-white mx-auto flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
-                      {pole.id === 'redaction' && <FileText className={`w-5 h-5 ${pole.accentColor}`} />}
-                      {pole.id === 'cv' && <Briefcase className={`w-5 h-5 ${pole.accentColor}`} />}
-                      {pole.id === 'devis' && <Receipt className={`w-5 h-5 ${pole.accentColor}`} />}
+                  {/* Full-Bleed Division Photo + Zero-Broken-Image Fallback */}
+                  {!cardTheme.imgFailed ? (
+                    <img
+                      src={cardTheme.image}
+                      alt={cardTheme.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={cardTheme.onImgError}
+                      className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className={`absolute inset-0 ${cardTheme.fallbackBg}`} />
+                  )}
+
+                  {/* Soft Frosted Lower Mist + Color-Matched Scrim */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] backdrop-blur-[3px]"
+                    style={{
+                      WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 46%)',
+                      maskImage: 'linear-gradient(to bottom, transparent 0%, black 46%)',
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={cardTheme.scrimStyle}
+                  />
+
+                  {/* Bottom Content & Full-Width Glass Action Button */}
+                  <div className="relative z-10 h-full p-6 flex flex-col justify-end text-left">
+                    <div className="flex items-center gap-2.5">
+                      <h3 className="font-display text-xl sm:text-[1.4rem] font-bold tracking-tight text-white leading-tight">
+                        {pole.name}
+                      </h3>
+                      <span
+                        aria-hidden="true"
+                        className={`w-6 h-4 rounded-[4px] ${cardTheme.emblemBg} border border-white/40 inline-flex items-center justify-center shrink-0 shadow-xs`}
+                      >
+                        {pole.id === 'redaction' && <FileText className="w-2.5 h-2.5 text-white" />}
+                        {pole.id === 'cv' && <Briefcase className="w-2.5 h-2.5 text-white" />}
+                        {pole.id === 'devis' && <Receipt className="w-2.5 h-2.5 text-white" />}
+                      </span>
                     </div>
 
-                    <div className="flex items-center justify-center gap-2 text-xs text-[#4B5675]">
-                      <span>{category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-semibold text-[#050A38]">{statusText}</span>
-                    </div>
-
-                    <h3 className="font-display text-xl font-bold text-[#050A38]">
-                      {pole.name}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
-                      {description}
+                    <p className="mt-1.5 text-xs sm:text-[13px] text-white/85 font-medium truncate">
+                      {cardTheme.metaLine}
                     </p>
 
-                    <div className={`h-1 w-16 mx-auto rounded-full ${pole.barColor} opacity-80 transition-all duration-300 group-hover:w-24`} />
-                  </div>
-
-                  <div className="mt-7">
-                    {pole.href ? (
-                      <a
-                        href={pole.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full h-11 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
-                      >
-                        <span>{isEn ? 'Open platform' : 'Accéder à la plateforme'}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => scrollToContact(pole.name)}
-                        className="w-full h-11 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] active:scale-[0.98] text-white text-xs font-semibold inline-flex items-center justify-center transition-all cursor-pointer whitespace-nowrap"
-                      >
-                        {t.servicesSection.orderAction}
-                      </button>
-                    )}
+                    <div className="mt-4">
+                      {pole.href ? (
+                        <a
+                          href={pole.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full h-11 px-4 rounded-xl bg-black/30 hover:bg-black/45 backdrop-blur-md border border-white/20 text-white text-xs sm:text-[13px] font-medium flex items-center justify-between transition-colors whitespace-nowrap"
+                        >
+                          <span>{cardTheme.ctaLabel}</span>
+                          <ChevronRight className="w-4 h-4 text-white/90 transition-transform duration-200 group-hover:translate-x-0.5" />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => scrollToContact(pole.name)}
+                          className="w-full h-11 px-4 rounded-xl bg-black/30 hover:bg-black/45 backdrop-blur-md border border-white/20 text-white text-xs sm:text-[13px] font-medium flex items-center justify-between transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          <span>{cardTheme.ctaLabel}</span>
+                          <ChevronRight className="w-4 h-4 text-white/90 transition-transform duration-200 group-hover:translate-x-0.5" />
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </article>
               );
