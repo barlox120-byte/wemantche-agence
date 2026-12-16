@@ -174,6 +174,8 @@
     rgba(2, 4, 24, 0.64) 62px,
     rgba(255, 255, 255, 0.24) 64px
   );
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
   mix-blend-mode: hard-light;
 }
 
@@ -187,6 +189,8 @@
       rgba(255, 255, 255, 0.08) 64px
     ),
     radial-gradient(ellipse 75% 68% at 50% 60%, rgba(5, 10, 56, 0.24) 0%, rgba(5, 10, 56, 0.14) 65%, rgba(5, 10, 56, 0.36) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
 }
 
 @keyframes wmLightBreathe {
@@ -342,11 +346,13 @@
 .wm-agence-surface {
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 60% 30% at 50% 16%, rgba(56, 189, 248, 0.15) 0%, rgba(11, 86, 164, 0.09) 46%, rgba(5, 10, 56, 0) 76%),
+    radial-gradient(ellipse 68% 18% at 50% 0%, rgba(56, 189, 248, 0.22) 0%, rgba(11, 86, 164, 0.24) 42%, rgba(5, 10, 56, 0) 78%),
+    radial-gradient(ellipse 58% 26% at 50% 16%, rgba(56, 189, 248, 0.14) 0%, rgba(11, 86, 164, 0.08) 48%, rgba(5, 10, 56, 0) 78%),
     linear-gradient(
       180deg,
-      #050a38 0%,
-      #050a38 6%,
+      #071a54 0%,
+      #092363 5%,
+      #061342 13%,
       #040822 24%,
       #040822 72%,
       #0b2c6b 81%,

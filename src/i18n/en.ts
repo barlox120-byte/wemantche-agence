@@ -2,9 +2,9 @@ import type { TranslationDictionary } from './types';
 
 export const en: TranslationDictionary = {
   seo: {
-    title: 'WEMANTCHE — Pro Copywriting, ATS Resumes & Quotes | Benin & West Africa',
+    title: 'WEMANTCHE — Copywriting, School Papers, ATS Resumes & Quotes | Benin',
     description:
-      'Multi-service agency serving Benin, Francophone West Africa & global clients: executive copywriting, ATS-ready resumes, and send-ready quotes delivered in 24–48h.',
+      'Multi-service agency in Benin and worldwide: school presentation writers, web copywriting, ATS resumes, and sign-ready quotes delivered in 24–48h.',
   },
   brand: {
     name: 'WEMANTCHE',
@@ -241,17 +241,22 @@ export const en: TranslationDictionary = {
       {
         question: 'What services does the WEMANTCHE agency offer?',
         answer:
-          'WEMANTCHE operates three specialist divisions: Wemantche Rédaction (available at redaction.wemantche.com for web copy, articles, academic or business documents, and formal letters), Wemantche CV (modern ATS-optimized resumes, cover letters, and LinkedIn profiles), and Wemantche Devis (itemized quotes, proforma invoices, and commercial proposals).',
+          'WEMANTCHE operates three specialist divisions: Wemantche Rédaction (available at redaction.wemantche.com for school presentations, academic papers, web copy, articles, speeches, and formal letters), Wemantche CV (modern ATS-optimized resumes, cover letters, and LinkedIn profiles), and Wemantche Devis (itemized quotes, proforma invoices, and commercial proposals).',
+      },
+      {
+        question: 'Does WEMANTCHE write school presentations and academic papers in Benin and worldwide?',
+        answer:
+          'Yes. Through Wemantche Rédaction (redaction.wemantche.com), our writers research, structure, and format school presentations, research assignments, internship reports, and academic dossiers for students in Benin (Cotonou, Abomey-Calavi, Porto-Novo, Parakou), across West Africa, and worldwide—delivered in Word and HD PDF within 24–48h.',
       },
       {
         question: 'Which countries and regions does WEMANTCHE serve?',
         answer:
-          'Headquartered in Cotonou, Benin, WEMANTCHE serves individuals and organizations across Francophone West Africa (Côte d’Ivoire, Senegal, Togo, Burkina Faso, Mali) as well as Europe, North America, and diaspora professionals through seamless remote delivery.',
+          'Headquartered in Cotonou, Benin, WEMANTCHE serves students, individuals, and organizations across Francophone West Africa (Côte d’Ivoire, Senegal, Togo, Burkina Faso, Mali) as well as Europe, North America, and worldwide through seamless remote delivery.',
       },
       {
         question: 'How much do WEMANTCHE packages cost?',
         answer:
-          'Fixed-price packages start at 10,000 FCFA (Express ATS Resume), 18,000 FCFA (Complete Career Pack with resume, cover letter & LinkedIn), 25,000 FCFA (Pro Copywriting Pack), and 35,000 FCFA (Business & Quotes Pack). Custom estimates are always free.',
+          'Fixed-price packages start at 10,000 FCFA (Express ATS Resume), 18,000 FCFA (Complete Career Pack with resume, cover letter & LinkedIn), 25,000 FCFA (Pro Copywriting Pack), and 35,000 FCFA (Business & Quotes Pack). Custom estimates for school presentations or bespoke assignments are always free.',
       },
       {
         question: 'Are your resumes compatible with ATS recruitment software?',
@@ -261,12 +266,12 @@ export const en: TranslationDictionary = {
       {
         question: 'What are your delivery times and revision policy?',
         answer:
-          'Most resumes, cover letters, and commercial quotes are delivered within 24 to 48 business hours. Larger editorial assignments include a firm delivery date upfront, and two revision rounds are included after delivery.',
+          'Most school presentations, resumes, cover letters, and commercial quotes are delivered within 24 to 48 business hours. Larger editorial assignments include a firm delivery date upfront, and two revision rounds are included after delivery.',
       },
       {
         question: 'How do I order a document or contact WEMANTCHE?',
         answer:
-          'For copywriting assignments, order directly at https://redaction.wemantche.com/. For resumes, commercial quotes, or custom agency briefs, message us on WhatsApp at +229 01 49 48 98 71, email contact@wemantche.com, or use the bottom form (reply within 24h, 7 days a week).',
+          'For school presentations or copywriting assignments, order directly at https://redaction.wemantche.com/. For resumes, commercial quotes, or custom agency briefs, message us on WhatsApp at +229 01 49 48 98 71, email contact@wemantche.com, or use the bottom form (reply within 24h, 7 days a week).',
       },
     ],
   },

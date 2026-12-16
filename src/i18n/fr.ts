@@ -2,9 +2,9 @@ import type { TranslationDictionary } from './types';
 
 export const fr: TranslationDictionary = {
   seo: {
-    title: 'WEMANTCHE — Rédaction Pro, CV ATS & Devis | Bénin & Afrique',
+    title: 'WEMANTCHE — Rédaction, Exposés Scolaires, CV & Devis | Bénin',
     description:
-      'Agence multiservice au Bénin, en Afrique de l’Ouest et à l’international : rédaction professionnelle, CV optimisés ATS et devis prêts à signer sous 24–48h.',
+      'Agence au Bénin et à l’international : rédaction pro, rédacteur d’exposés scolaires, CV ATS et devis prêts à signer sous 24–48h. Commandez en ligne.',
   },
   brand: {
     name: 'WEMANTCHE',
@@ -241,17 +241,22 @@ export const fr: TranslationDictionary = {
       {
         question: 'Quels services propose exactement l’agence WEMANTCHE ?',
         answer:
-          'WEMANTCHE réunit trois pôles experts : Wemantche Rédaction (sur redaction.wemantche.com pour les articles, textes web, documents académiques ou corporate et courriers), Wemantche CV (CV modernes compatibles ATS, lettres de motivation et profils LinkedIn) et Wemantche Devis (devis détaillés, factures proformas et propositions commerciales).',
+          'WEMANTCHE réunit trois pôles experts : Wemantche Rédaction (sur redaction.wemantche.com pour les exposés scolaires, documents académiques, articles, textes web, discours et courriers), Wemantche CV (CV modernes compatibles ATS, lettres de motivation et profils LinkedIn) et Wemantche Devis (devis détaillés, factures proformas et propositions commerciales).',
+      },
+      {
+        question: 'WEMANTCHE propose-t-elle un service de rédacteur d’exposés scolaires au Bénin et à l’international ?',
+        answer:
+          'Oui. Via Wemantche Rédaction (redaction.wemantche.com), nos rédacteurs conçoivent et structurent vos exposés scolaires, devoirs de recherche, rapports de stage et dossiers académiques pour élèves et étudiants au Bénin (Cotonou, Abomey-Calavi, Porto-Novo, Parakou), en Afrique de l’Ouest et partout dans le monde, livrés en Word et PDF sous 24 à 48h.',
       },
       {
         question: 'Dans quels pays l’agence WEMANTCHE intervient-elle ?',
         answer:
-          'Basée à Cotonou au Bénin, WEMANTCHE accompagne particuliers et entreprises partout en Afrique francophone de l’Ouest (Côte d’Ivoire, Sénégal, Togo, Burkina Faso, Mali) ainsi qu’en Europe, en Amérique du Nord et auprès de la diaspora grâce à un suivi 100 % à distance.',
+          'Basée à Cotonou au Bénin, WEMANTCHE accompagne élèves, étudiants, particuliers et entreprises partout en Afrique francophone de l’Ouest (Côte d’Ivoire, Sénégal, Togo, Burkina Faso, Mali) ainsi qu’en Europe, en Amérique du Nord et partout dans le monde grâce à un suivi 100 % à distance.',
       },
       {
         question: 'Quels sont les tarifs des prestations WEMANTCHE ?',
         answer:
-          'Nos formules démarrent à 10 000 FCFA pour un CV Express ATS, 18 000 FCFA pour le Pack Carrière Complet (CV + lettre + LinkedIn), 25 000 FCFA pour le Pack Rédaction Pro et 35 000 FCFA pour le Pack Business & Devis. Pour tout besoin spécifique, l’estimation est gratuite.',
+          'Nos formules démarrent à 10 000 FCFA pour un CV Express ATS, 18 000 FCFA pour le Pack Carrière Complet (CV + lettre + LinkedIn), 25 000 FCFA pour le Pack Rédaction Pro et 35 000 FCFA pour le Pack Business & Devis. Pour tout exposé scolaire ou besoin spécifique, l’estimation est gratuite.',
       },
       {
         question: 'Vos CV sont-ils compatibles avec les logiciels de recrutement ATS ?',
@@ -261,12 +266,12 @@ export const fr: TranslationDictionary = {
       {
         question: 'Quels sont les délais de livraison et les retouches incluses ?',
         answer:
-          'La majorité des CV, lettres et devis sont livrés sous 24 à 48 heures ouvrées. Pour les projets rédactionnels plus volumineux, un calendrier ferme est fixé dès la commande. Chaque prestation inclut deux cycles de retouches après livraison.',
+          'La majorité des exposés scolaires, CV, lettres et devis sont livrés sous 24 à 48 heures ouvrées. Pour les projets rédactionnels plus volumineux, un calendrier ferme est fixé dès la commande. Chaque prestation inclut deux cycles de retouches après livraison.',
       },
       {
         question: 'Comment commander un document ou contacter WEMANTCHE ?',
         answer:
-          'Pour un contenu rédactionnel, commandez directement sur https://redaction.wemantche.com/. Pour un CV, un devis ou un projet sur mesure, écrivez-nous sur WhatsApp au +229 01 49 48 98 71, par e-mail à contact@wemantche.com ou via le formulaire en bas de page (réponse sous 24h, 7j/7).',
+          'Pour un exposé scolaire ou un contenu rédactionnel, commandez directement sur https://redaction.wemantche.com/. Pour un CV, un devis ou un projet sur mesure, écrivez-nous sur WhatsApp au +229 01 49 48 98 71, par e-mail à contact@wemantche.com ou via le formulaire en bas de page (réponse sous 24h, 7j/7).',
       },
     ],
   },

@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Explicitly allow generative AI search & answer crawlers (GEO)
+# Explicitly allow generative AI search & answer crawlers (AEO & GEO)
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -17,8 +17,17 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://www.wemantche.com/sitemap.xml
-# AI Knowledge Index: https://www.wemantche.com/llms.txt
+# AI Knowledge Index (GEO / LLM): https://www.wemantche.com/llms.txt
