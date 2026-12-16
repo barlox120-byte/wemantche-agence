@@ -695,223 +695,250 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 3: Spotlight 1 — Wemantche Rédaction (Portrait Left + Copy Right) */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
-          <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 relative flex justify-center">
-              <div className="group relative w-full max-w-md rounded-[28px] bg-white p-4">
-                {!writerImgFailed ? (
-                  <div className="overflow-hidden rounded-[24px]">
-                    <img
-                      src={wemantcheWriterBlue}
-                      alt={isEn ? 'Wemantche Rédaction copywriting specialist' : 'Rédactrice professionnelle Wemantche Rédaction'}
-                      width={720}
-                      height={720}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={() => setWriterImgFailed(true)}
-                      className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                ) : (
-                  <div className="w-full aspect-square rounded-[24px] bg-[#EFF6FE] flex flex-col items-center justify-center gap-3 text-[#050A38]">
-                    <FileText className="w-10 h-10 text-[#0B56A4]" />
-                    <span className="font-display font-bold text-sm">Wemantche Rédaction</span>
-                  </div>
-                )}
+        {/* SECTION 3: Spotlight Card 1 — Wemantche Rédaction */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 lg:py-8">
+          <div
+            data-reveal
+            className="wm-reveal relative overflow-hidden rounded-[32px] bg-[#050A38] text-white p-6 sm:p-10 lg:p-14 shadow-[0_24px_60px_-20px_rgba(5,10,56,0.28)] border border-[#1E3A8A]/35"
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-6 wm-hero-fluted-wave" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 wm-hero-fluted-ribs" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 wm-hero-fluted-sheen" />
 
-                {/* Crisp Sapphire Brand Snippet */}
-                <div className="sm:absolute sm:bottom-6 sm:left-0 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#0B56A4] text-white p-4 shadow-lg shadow-[#0B56A4]/25 wm-float-card">
-                  <div className="text-xs font-semibold leading-snug">
-                    {isEn ? 'Web copy, articles & formal letters' : 'Rédaction web, articles & courriers pro'}
-                  </div>
-                  <div className="mt-2 text-[11px] text-white/85">
-                    redaction.wemantche.com
+            <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-5 relative flex justify-center">
+                <div className="group relative w-full max-w-sm">
+                  {!writerImgFailed ? (
+                    <div className="overflow-hidden rounded-[24px] bg-white shadow-xl shadow-[#02051D]/35">
+                      <img
+                        src={wemantcheWriterBlue}
+                        alt={isEn ? 'Wemantche Rédaction copywriting specialist' : 'Rédactrice professionnelle Wemantche Rédaction'}
+                        width={720}
+                        height={720}
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() => setWriterImgFailed(true)}
+                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full aspect-square rounded-[24px] bg-[#EFF6FE] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                      <FileText className="w-10 h-10 text-[#0B56A4]" />
+                      <span className="font-display font-bold text-sm">Wemantche Rédaction</span>
+                    </div>
+                  )}
+
+                  {/* Crisp Sapphire Brand Snippet */}
+                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-56 rounded-2xl bg-[#0B56A4] border border-white/20 text-white p-4 shadow-xl shadow-[#02051D]/35 wm-float-card">
+                    <div className="text-xs font-semibold leading-snug">
+                      {isEn ? 'Web copy, articles & formal letters' : 'Rédaction web, articles & courriers pro'}
+                    </div>
+                    <div className="mt-1.5 text-[11px] text-white/85">
+                      redaction.wemantche.com
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div className="lg:col-span-6 space-y-5">
-              <h2
-                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
-                style={{ textWrap: 'balance' }}
-              >
-                {isEn ? (
-                  <>
-                    Dedicated <span className="text-[#0B56A4]">Copywriting</span> Platform
-                  </>
-                ) : (
-                  <>
-                    Plateforme <span className="text-[#0B56A4]">Rédaction Pro</span> &amp; Contenus
-                  </>
-                )}
-              </h2>
-              <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
-                {isEn
-                  ? 'Order website pages, long-form articles, academic or business documents, and official correspondence directly through our dedicated Wemantche Rédaction platform.'
-                  : 'Commandez vos articles de fond, textes de sites web, dossiers professionnels ou académiques et courriers officiels directement depuis notre plateforme dédiée Wemantche Rédaction.'}
-              </p>
-              <div className="pt-1">
-                <a
-                  href={REDACTION_PLATFORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
+              <div className="lg:col-span-7 space-y-5">
+                <h2
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12]"
+                  style={{ textWrap: 'balance' }}
                 >
-                  <span>{isEn ? 'Open Wemantche Rédaction' : 'Accéder à la plateforme'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4: Spotlight 2 — Wemantche CV (Copy Left + Portrait & Card Right) */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
-          <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
-              <h2
-                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
-                style={{ textWrap: 'balance' }}
-              >
-                {isEn ? (
-                  <>
-                    ATS-Ready <span className="text-[#4F46E5]">Resumes</span> &amp; Cover Letters
-                  </>
-                ) : (
-                  <>
-                    CV modernes <span className="text-[#4F46E5]">compatibles ATS</span> &amp; Lettres
-                  </>
-                )}
-              </h2>
-              <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
-                {isEn
-                  ? 'From executive ATS-compatible resumes to targeted cover letters and LinkedIn summaries, our career specialists highlight your measurable impact within 24 to 48 hours.'
-                  : 'Du CV exécutif optimisé pour les logiciels de recrutement ATS jusqu’à la lettre de motivation ciblée, nos spécialistes valorisent votre parcours pour décrocher plus d’entretiens en 24 à 48h.'}
-              </p>
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => scrollToContact('Wemantche CV')}
-                  className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span>{isEn ? 'Order an ATS resume' : 'Commander mon CV ATS'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 relative flex justify-center order-1 lg:order-2">
-              <div className="group relative w-full max-w-md rounded-[28px] bg-white p-4">
-                {!careerImgFailed ? (
-                  <div className="overflow-hidden rounded-[24px]">
-                    <img
-                      src={editorialCareerSpecialist}
-                      alt={isEn ? 'Wemantche CV specialist' : 'Spécialiste CV ATS Wemantche CV'}
-                      width={720}
-                      height={720}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={() => setCareerImgFailed(true)}
-                      className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                ) : (
-                  <div className="w-full aspect-square rounded-[24px] bg-[#EEF2FF] flex flex-col items-center justify-center gap-3 text-[#050A38]">
-                    <Briefcase className="w-10 h-10 text-[#4F46E5]" />
-                    <span className="font-display font-bold text-sm">Wemantche CV</span>
-                  </div>
-                )}
-
-                {/* Sleek Indigo Career Card */}
-                <div className="sm:absolute sm:bottom-5 sm:right-0 mt-4 sm:mt-0 w-full sm:w-64 rounded-2xl bg-[#4F46E5] text-white p-4 shadow-lg shadow-[#4F46E5]/25 space-y-2 wm-float-card">
-                  <div className="text-xs font-semibold">
-                    {isEn ? 'ATS & Recruiter Ready' : 'Structure ATS & Carrière'}
-                  </div>
-                  <div className="flex items-center gap-2 text-[11px] text-white/85">
-                    <span>PDF HD</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Word (.docx)</span>
-                    <span aria-hidden="true">·</span>
-                    <span>24–48h</span>
-                  </div>
+                  {isEn ? (
+                    <>
+                      Dedicated <span className="text-[#7DD3FC]">Copywriting</span> Platform
+                    </>
+                  ) : (
+                    <>
+                      Plateforme <span className="text-[#7DD3FC]">Rédaction Pro</span> &amp; Contenus
+                    </>
+                  )}
+                </h2>
+                <p className="text-sm sm:text-base text-[#E2EEFF] leading-relaxed max-w-lg">
+                  {isEn
+                    ? 'Order website pages, long-form articles, academic or business documents, and official correspondence directly through our dedicated Wemantche Rédaction platform.'
+                    : 'Commandez vos articles de fond, textes de sites web, dossiers professionnels ou académiques et courriers officiels directement depuis notre plateforme dédiée Wemantche Rédaction.'}
+                </p>
+                <div className="pt-1">
+                  <a
+                    href={REDACTION_PLATFORM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group h-11 px-7 rounded-full bg-white hover:bg-[#EFF6FE] hover:-translate-y-0.5 active:scale-[0.98] text-[#050A38] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-lg shadow-[#02051D]/25 whitespace-nowrap shrink-0"
+                  >
+                    <span>{isEn ? 'Open Wemantche Rédaction' : 'Accéder à la plateforme'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </a>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION 4B: Spotlight 3 — Wemantche Devis (Portrait Left + Copy Right) */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
-          <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 relative flex justify-center">
-              <div className="group relative w-full max-w-md rounded-[28px] bg-white p-4">
-                {!devisImgFailed ? (
-                  <div className="overflow-hidden rounded-[24px]">
-                    <img
-                      src={wemantcheDevisEmerald}
-                      alt={isEn ? 'Wemantche Devis B2B proposal and proforma specialist' : 'Spécialiste devis et factures proformas Wemantche Devis'}
-                      width={720}
-                      height={720}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={() => setDevisImgFailed(true)}
-                      className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                ) : (
-                  <div className="w-full aspect-square rounded-[24px] bg-[#ECFDF5] flex flex-col items-center justify-center gap-3 text-[#050A38]">
-                    <Receipt className="w-10 h-10 text-[#059669]" />
-                    <span className="font-display font-bold text-sm">Wemantche Devis</span>
-                  </div>
-                )}
+        {/* SECTION 4: Spotlight Card 2 — Wemantche CV */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 lg:py-8">
+          <div
+            data-reveal
+            className="wm-reveal relative overflow-hidden rounded-[32px] bg-[#050A38] text-white p-6 sm:p-10 lg:p-14 shadow-[0_24px_60px_-20px_rgba(5,10,56,0.28)] border border-[#1E3A8A]/35"
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-6 wm-hero-fluted-wave" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 wm-hero-fluted-ribs" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 wm-hero-fluted-sheen" />
 
-                {/* Crisp Emerald Commercial Card */}
-                <div className="sm:absolute sm:bottom-6 sm:left-0 mt-4 sm:mt-0 w-full sm:w-64 rounded-2xl bg-[#059669] text-white p-4 shadow-lg shadow-[#059669]/25 space-y-2 wm-float-card">
-                  <div className="text-xs font-semibold leading-snug">
-                    {isEn ? 'Quotes, Proformas & B2B Offers' : 'Devis, Proformas & Offres B2B'}
-                  </div>
-                  <div className="flex items-center gap-2 text-[11px] text-white/85">
-                    <span>FCFA / EUR</span>
-                    <span aria-hidden="true">·</span>
-                    <span>PDF &amp; Word</span>
-                    <span aria-hidden="true">·</span>
-                    <span>24–48h</span>
+            <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
+                <h2
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {isEn ? (
+                    <>
+                      ATS-Ready <span className="text-[#A5B4FC]">Resumes</span> &amp; Cover Letters
+                    </>
+                  ) : (
+                    <>
+                      CV modernes <span className="text-[#A5B4FC]">compatibles ATS</span> &amp; Lettres
+                    </>
+                  )}
+                </h2>
+                <p className="text-sm sm:text-base text-[#E2EEFF] leading-relaxed max-w-lg">
+                  {isEn
+                    ? 'From executive ATS-compatible resumes to targeted cover letters and LinkedIn summaries, our career specialists highlight your measurable impact within 24 to 48 hours.'
+                    : 'Du CV exécutif optimisé pour les logiciels de recrutement ATS jusqu’à la lettre de motivation ciblée, nos spécialistes valorisent votre parcours pour décrocher plus d’entretiens en 24 à 48h.'}
+                </p>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => scrollToContact('Wemantche CV')}
+                    className="group h-11 px-7 rounded-full bg-white hover:bg-[#EEF2FF] hover:-translate-y-0.5 active:scale-[0.98] text-[#050A38] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-lg shadow-[#02051D]/25 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>{isEn ? 'Order an ATS resume' : 'Commander mon CV ATS'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 relative flex justify-center order-1 lg:order-2">
+                <div className="group relative w-full max-w-sm">
+                  {!careerImgFailed ? (
+                    <div className="overflow-hidden rounded-[24px] bg-white shadow-xl shadow-[#02051D]/35">
+                      <img
+                        src={editorialCareerSpecialist}
+                        alt={isEn ? 'Wemantche CV specialist' : 'Spécialiste CV ATS Wemantche CV'}
+                        width={720}
+                        height={720}
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() => setCareerImgFailed(true)}
+                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full aspect-square rounded-[24px] bg-[#EEF2FF] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                      <Briefcase className="w-10 h-10 text-[#4F46E5]" />
+                      <span className="font-display font-bold text-sm">Wemantche CV</span>
+                    </div>
+                  )}
+
+                  {/* Sleek Indigo Career Card */}
+                  <div className="sm:absolute sm:-bottom-4 sm:-right-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#4F46E5] border border-white/20 text-white p-4 shadow-xl shadow-[#02051D]/35 space-y-1.5 wm-float-card">
+                    <div className="text-xs font-semibold">
+                      {isEn ? 'ATS & Recruiter Ready' : 'Structure ATS & Carrière'}
+                    </div>
+                    <div className="flex items-center gap-2 text-[11px] text-white/85">
+                      <span>PDF HD</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Word (.docx)</span>
+                      <span aria-hidden="true">·</span>
+                      <span>24–48h</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="lg:col-span-6 space-y-5">
-              <h2
-                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
-                style={{ textWrap: 'balance' }}
-              >
-                {isEn ? (
-                  <>
-                    Client Quotes &amp; <span className="text-[#0B56A4]">Proformas Built to Close</span>
-                  </>
-                ) : (
-                  <>
-                    Devis &amp; Proformas <span className="text-[#0B56A4]">prêts à signer</span>
-                  </>
-                )}
-              </h2>
-              <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
-                {isEn
-                  ? 'Itemized line-by-line FCFA or EUR breakdowns, milestone schedules, clear payment terms, and executive formatting designed to turn prospects into signed contracts.'
-                  : 'Chiffrage détaillé en FCFA ou EUR, calendrier d’exécution, conditions de règlement nettes et mise en page soignée : transformez chaque demande de prix en offre B2B qui rassure et conclut.'}
-              </p>
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => scrollToContact('Wemantche Devis')}
-                  className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+        {/* SECTION 4B: Spotlight Card 3 — Wemantche Devis */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 lg:pt-8 lg:pb-24">
+          <div
+            data-reveal
+            className="wm-reveal relative overflow-hidden rounded-[32px] bg-[#050A38] text-white p-6 sm:p-10 lg:p-14 shadow-[0_24px_60px_-20px_rgba(5,10,56,0.28)] border border-[#1E3A8A]/35"
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-6 wm-hero-fluted-wave" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 wm-hero-fluted-ribs" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 wm-hero-fluted-sheen" />
+
+            <div className="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-5 relative flex justify-center">
+                <div className="group relative w-full max-w-sm">
+                  {!devisImgFailed ? (
+                    <div className="overflow-hidden rounded-[24px] bg-white shadow-xl shadow-[#02051D]/35">
+                      <img
+                        src={wemantcheDevisEmerald}
+                        alt={isEn ? 'Wemantche Devis B2B proposal and proforma specialist' : 'Spécialiste devis et factures proformas Wemantche Devis'}
+                        width={720}
+                        height={720}
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() => setDevisImgFailed(true)}
+                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full aspect-square rounded-[24px] bg-[#ECFDF5] flex flex-col items-center justify-center gap-3 text-[#050A38]">
+                      <Receipt className="w-10 h-10 text-[#059669]" />
+                      <span className="font-display font-bold text-sm">Wemantche Devis</span>
+                    </div>
+                  )}
+
+                  {/* Crisp Emerald Commercial Card */}
+                  <div className="sm:absolute sm:-bottom-4 sm:-left-4 mt-4 sm:mt-0 w-full sm:w-60 rounded-2xl bg-[#059669] border border-white/20 text-white p-4 shadow-xl shadow-[#02051D]/35 space-y-1.5 wm-float-card">
+                    <div className="text-xs font-semibold leading-snug">
+                      {isEn ? 'Quotes, Proformas & B2B Offers' : 'Devis, Proformas & Offres B2B'}
+                    </div>
+                    <div className="flex items-center gap-2 text-[11px] text-white/85">
+                      <span>FCFA / EUR</span>
+                      <span aria-hidden="true">·</span>
+                      <span>PDF &amp; Word</span>
+                      <span aria-hidden="true">·</span>
+                      <span>24–48h</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <h2
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12]"
+                  style={{ textWrap: 'balance' }}
                 >
-                  <span>{isEn ? 'Request a B2B quote' : 'Demander un devis pro'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
+                  {isEn ? (
+                    <>
+                      Client Quotes &amp; <span className="text-[#6EE7B7]">Proformas Built to Close</span>
+                    </>
+                  ) : (
+                    <>
+                      Devis &amp; Proformas <span className="text-[#6EE7B7]">prêts à signer</span>
+                    </>
+                  )}
+                </h2>
+                <p className="text-sm sm:text-base text-[#E2EEFF] leading-relaxed max-w-lg">
+                  {isEn
+                    ? 'Itemized line-by-line FCFA or EUR breakdowns, milestone schedules, clear payment terms, and executive formatting designed to turn prospects into signed contracts.'
+                    : 'Chiffrage détaillé en FCFA ou EUR, calendrier d’exécution, conditions de règlement nettes et mise en page soignée : transformez chaque demande de prix en offre B2B qui rassure et conclut.'}
+                </p>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => scrollToContact('Wemantche Devis')}
+                    className="group h-11 px-7 rounded-full bg-white hover:bg-[#ECFDF5] hover:-translate-y-0.5 active:scale-[0.98] text-[#050A38] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-lg shadow-[#02051D]/25 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>{isEn ? 'Request a B2B quote' : 'Demander un devis pro'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
