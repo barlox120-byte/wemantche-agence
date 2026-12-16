@@ -322,7 +322,7 @@ export function LandingPage() {
         {/* SECTION 1: Architectural Fluted Ribbed Glass Hero in Official WEMANTCHE Brand Colors (Pure CSS, Zero Images) */}
         <section
           id="top"
-          className="relative overflow-hidden bg-[#050A38] text-white pt-28 pb-20 sm:pt-36 sm:pb-28"
+          className="relative overflow-hidden bg-[#050A38] text-white pt-28 pb-24 sm:pt-36 sm:pb-32"
         >
           {/* Layer 1: Luminous Brand Wave Mesh (Midnight Navy + Sapphire Blue + Ice Cyan-Blue + Indigo) */}
           <div
@@ -338,6 +338,11 @@ export function LandingPage() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 wm-hero-fluted-sheen"
+          />
+          {/* Layer 4: Seamless Bottom Dissolve into #agence (#050A38) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-36 sm:h-44 bg-gradient-to-b from-transparent via-[#050A38]/75 to-[#050A38]"
           />
 
           {/* Subtle Minimal Editorial Vector Doodles around Perimeter (Desktop) */}
@@ -434,7 +439,7 @@ export function LandingPage() {
         {/* SECTION 2: Dark Studio Agency Showcase Flowing Seamlessly from Hero to Services */}
         <section
           id="agence"
-          className="scroll-mt-24 relative overflow-hidden wm-agence-surface text-white pt-16 sm:pt-20 lg:pt-24 pb-12 lg:pb-16"
+          className="scroll-mt-24 relative overflow-hidden wm-agence-surface text-white pt-12 sm:pt-16 lg:pt-20 pb-12 lg:pb-16"
         >
 
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
