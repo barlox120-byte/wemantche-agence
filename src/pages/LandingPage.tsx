@@ -42,9 +42,6 @@ interface AgencyPole {
   barColor: string;
 }
 
-type TransformationCaseId = 'cv' | 'devis' | 'redaction';
-type ComparisonMode = 'after' | 'before';
-
 const REDACTION_PLATFORM_URL = 'https://redaction.wemantche.com/';
 
 const AGENCY_POLES: AgencyPole[] = [
@@ -111,11 +108,6 @@ export function LandingPage() {
   const [contactError, setContactError] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Interactive Before / After workbench state (Section #methode)
-  const [activeCase, setActiveCase] = useState<TransformationCaseId>('cv');
-  const [comparisonMode, setComparisonMode] = useState<ComparisonMode>('after');
-  const [activePillarIndex, setActivePillarIndex] = useState<number>(0);
-
   // Image fallback state (Zero-Broken-Image Policy)
   const [writerImgFailed, setWriterImgFailed] = useState(false);
   const [careerImgFailed, setCareerImgFailed] = useState(false);
@@ -176,168 +168,6 @@ export function LandingPage() {
     setContactDone(true);
     setContactEmail('');
   };
-
-  const transformationCases: Record<
-    TransformationCaseId,
-    {
-      tabLabel: string;
-      division: string;
-      accentText: string;
-      accentBg: string;
-      subject: string;
-      sla: string;
-      beforeTitle: string;
-      beforeExcerpt: string;
-      beforeIssues: string[];
-      afterTitle: string;
-      afterExcerpt: string;
-      afterGains: string[];
-    }
-  > = {
-    cv: {
-      tabLabel: isEn ? 'ATS Resume' : 'CV & Lettre ATS',
-      division: 'Wemantche CV',
-      accentText: 'text-[#4F46E5]',
-      accentBg: 'bg-[#EEF2FF]',
-      subject: 'Wemantche CV',
-      sla: '24h–48h · PDF & Word',
-      beforeTitle: isEn ? 'Unstructured 4-page draft' : 'Brouillon client · 4 pages denses',
-      beforeExcerpt: isEn
-        ? '“Responsible for accounting tasks, entering invoices, helping with monthly reports and other administrative duties assigned by management.”'
-        : '« Chargé des tâches comptables, saisie des factures, aide au suivi mensuel et diverses missions confiées par la direction. »',
-      beforeIssues: isEn
-        ? [
-            'Passive responsibilities with zero measurable impact',
-            'Multi-column table layout rejected by ATS parsers',
-            'Generic summary indistinguishable from other candidates',
-          ]
-        : [
-            'Tâches passives sans résultats chiffrés ni portée métier',
-            'Mise en page avec tableaux bloquée par les filtres ATS',
-            'Accroche générique qui ne retient pas l’attention en 6 secondes',
-          ],
-      afterTitle: isEn ? 'Executive ATS Profile · Ready to apply' : 'Version WEMANTCHE · Profil exécutif ATS',
-      afterExcerpt: isEn
-        ? '“Senior Finance Lead (8 yrs · WAEMU) — Streamlined multi-entity reporting across Cotonou & Dakar, cutting monthly close from 12 to 5 days (-58%).”'
-        : '« Responsable Financier Senior (8 ans · UEMOA) — Pilotage du reporting multi-entités Cotonou & Dakar, réduction des clôtures mensuelles de 12 à 5 jours (-58 %). »',
-      afterGains: isEn
-        ? [
-            'Single-column ATS hierarchy calibrated with sector keywords',
-            'Targeted cover letter aligned with the hiring organization',
-            'High-resolution PDF + editable Word delivered in 24–48h',
-          ]
-        : [
-            'Structure ATS mono-colonne calibrée avec mots-clés recruteurs',
-            'Lettre de motivation ciblée alignée sur le poste visé',
-            'Livraison PDF haute définition + Word (.docx) sous 24 à 48h',
-          ],
-    },
-    devis: {
-      tabLabel: isEn ? 'B2B Quote' : 'Devis & Proforma B2B',
-      division: 'Wemantche Devis',
-      accentText: 'text-[#059669]',
-      accentBg: 'bg-[#ECFDF5]',
-      subject: 'Wemantche Devis',
-      sla: '24h · PDF & Word',
-      beforeTitle: isEn ? 'WhatsApp message & flat total' : 'Brouillon client · Prix global par message',
-      beforeExcerpt: isEn
-        ? '“Hello, for the full website redesign and maintenance it will be 650,000 FCFA total. Let me know when we can start.”'
-        : '« Bonjour, pour la refonte de votre site et le suivi c’est 650 000 FCFA au total. Tenez-moi informé si c’est bon pour vous. »',
-      beforeIssues: isEn
-        ? [
-            'No itemized scope, leaving buyers hesitant about cost',
-            'Missing milestone billing, timeline, and validity dates',
-            'Informal tone unsuitable for corporate or NGO approval',
-          ]
-        : [
-            'Montant global non justifié qui freine la validation acheteur',
-            'Absence d’échéancier, de délai de livraison et de validité',
-            'Format informel difficile à faire valider en direction ou ONG',
-          ],
-      afterTitle: isEn ? 'Itemized Proforma · Built for sign-off' : 'Version WEMANTCHE · Proforma prête à signer',
-      afterExcerpt: isEn
-        ? '“Proforma #2026-104 · 4 itemized phases (Architecture, UI, SEO & Training) · Delivery in 15 business days · 40% kickoff / 60% sign-off · Valid 30 days.”'
-        : '« Proforma N°2026-104 · 4 postes détaillés en FCFA (Audit, Design, Intégration SEO & Prise en main) · Délai 15 jours ouvrés · Acompte 40 % / Solde 60 % · Validité 30 jours. »',
-      afterGains: isEn
-        ? [
-            'Clear FCFA / EUR pricing table with defined scope boundaries',
-            'Payment terms, guarantees, and client signature block',
-            'Reusable corporate template ready to send within 24h',
-          ]
-        : [
-            'Tableau détaillé en FCFA / EUR avec périmètre sans ambiguïté',
-            'Modalités de règlement, garanties et encart de validation',
-            'Modèle professionnel réutilisable livré sous 24 heures',
-          ],
-    },
-    redaction: {
-      tabLabel: isEn ? 'Web & Copy' : 'Pages Web & Courrier',
-      division: 'Wemantche Rédaction',
-      accentText: 'text-[#0B56A4]',
-      accentBg: 'bg-[#EFF6FE]',
-      subject: 'Wemantche Rédaction',
-      sla: '24h–48h · PDF & Word',
-      beforeTitle: isEn ? 'Generic institutional text' : 'Brouillon client · Texte institutionnel figé',
-      beforeExcerpt: isEn
-        ? '“Our company is dynamic and innovative. We offer quality solutions to satisfy our customers in every sector with professionalism.”'
-        : '« Notre entreprise dynamique et innovante propose des solutions de qualité pour satisfaire tous nos clients avec professionnalisme. »',
-      beforeIssues: isEn
-        ? [
-            'Empty clichés that fail to differentiate your brand',
-            'No clear customer problem, proof, or next-step CTA',
-            'Missing search structure for Google & AI discovery',
-          ]
-        : [
-            'Formules creuses identiques à tous les concurrents du secteur',
-            'Aucun bénéfice client concret ni appel à l’action direct',
-            'Titres non structurés pour le référencement Google & IA',
-          ],
-      afterTitle: isEn ? 'Conversion & SEO Editorial Copy' : 'Version WEMANTCHE · Texte orienté conversion',
-      afterExcerpt: isEn
-        ? '“Trusted logistics across Benin and Togo: customs clearance in 48h, real-time shipment tracking, and a dedicated coordinator in Cotonou.”'
-        : '« Transit & logistique entre le port de Cotonou, Lomé et l’hinterland : dédouanement maîtrisé sous 48h et interlocuteur unique dédié à vos opérations. »',
-      afterGains: isEn
-        ? [
-            'Direct benefit-first headline engineered to build trust fast',
-            'SEO headings + double senior proofreading in French or English',
-            'Orderable directly on redaction.wemantche.com',
-          ]
-        : [
-            'Accroche centrée sur la preuve client et l’ancrage terrain',
-            'Balisage SEO structuré et double relecture orthotypographique',
-            'Commande rapide en ligne sur redaction.wemantche.com',
-          ],
-    },
-  };
-
-  const activeCaseData = transformationCases[activeCase];
-
-  const methodPillars = [
-    {
-      num: '01',
-      title: isEn ? 'Raw brief in under 5 minutes' : 'Un brief express, même depuis un vocal',
-      desc: isEn
-        ? 'Send an old resume, rough bullet points, or a voice note on WhatsApp or email. We pull out the right facts without long questionnaires.'
-        : 'Envoyez vos anciennes notes, un CV existant ou un message vocal par WhatsApp ou e-mail : nous trions l’essentiel sans vous faire perdre une heure.',
-      caseLink: 'redaction' as TransformationCaseId,
-    },
-    {
-      num: '02',
-      title: isEn ? 'Human rewriting & market calibration' : 'Réécriture humaine & calibrage marché',
-      desc: isEn
-        ? 'Zero generic copy-paste templates. Every line is structured for WAEMU & international recruiters, corporate buyers, and search clarity.'
-        : 'Aucun modèle copier-coller : chaque argument est réécrit pour les recruteurs ATS, directions achats et lecteurs en Afrique de l’Ouest comme à l’international.',
-      caseLink: 'cv' as TransformationCaseId,
-    },
-    {
-      num: '03',
-      title: isEn ? 'Dual PDF + Word & direct revisions' : 'Livraison PDF + Word & retouches incluses',
-      desc: isEn
-        ? 'Receive clean print-ready PDF and editable Word (.docx) files in 24 to 48 hours, backed by two rounds of fast revisions.'
-        : 'Recevez vos livrables finalisés en PDF haute définition et Word (.docx) sous 24 à 48h, avec deux séries de retouches incluses.',
-      caseLink: 'devis' as TransformationCaseId,
-    },
-  ];
 
   const capabilities = [
     {
@@ -936,204 +766,181 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 5: Asymmetric Editorial Transformation Showcase (Before / After Direction) */}
-        <section id="methode" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#EBF1FA]">
-          <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Left Column: Sharp Editorial Value Proposition & Numbered Execution Track */}
-            <div className="lg:col-span-5 space-y-8">
-              <div className="space-y-3">
-                <h2
-                  className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38] leading-[1.12]"
-                  style={{ textWrap: 'balance' }}
-                >
-                  {isEn ? (
-                    <>
-                      Turn rough drafts into <span className="text-[#0B56A4]">documents that win.</span>
-                    </>
-                  ) : (
-                    <>
-                      Passez d’un brouillon brut à un <span className="text-[#0B56A4]">document qui convainc.</span>
-                    </>
-                  )}
-                </h2>
-                <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed">
-                  {isEn
-                    ? 'A strong track record or offer loses momentum when poorly phrased. See how our specialists rebuild your raw notes within 24 to 48 hours.'
-                    : 'Vos compétences et vos offres méritent mieux qu’un modèle générique : vous envoyez vos notes brutes, nos spécialistes restructurent le fond sous 24 à 48 heures.'}
-                </p>
-              </div>
+        {/* SECTION 5: WEMANTCHE Midnight Navy Staggered Pinboard Method Flow */}
+        <section
+          id="methode"
+          className="scroll-mt-24 relative overflow-hidden bg-[#050A38] text-white py-20 sm:py-24 lg:py-28"
+        >
+          {/* Atmospheric Sapphire & Indigo Ambient Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                'radial-gradient(ellipse 65% 42% at 50% 8%, rgba(11, 86, 164, 0.36) 0%, rgba(5, 10, 56, 0) 72%), radial-gradient(ellipse 52% 45% at 85% 78%, rgba(79, 70, 229, 0.22) 0%, rgba(5, 10, 56, 0) 72%), radial-gradient(ellipse 46% 38% at 15% 58%, rgba(16, 185, 129, 0.14) 0%, rgba(5, 10, 56, 0) 70%)',
+            }}
+          />
 
-              <div className="divide-y divide-[#E5EEFB] border-y border-[#E5EEFB]">
-                {methodPillars.map((pillar, idx) => {
-                  const selected = activePillarIndex === idx;
-                  return (
-                    <button
-                      key={pillar.num}
-                      type="button"
-                      onClick={() => {
-                        setActivePillarIndex(idx);
-                        setActiveCase(pillar.caseLink);
-                        setComparisonMode('after');
-                      }}
-                      className={`w-full text-left py-4 px-2 -mx-2 rounded-xl transition-colors cursor-pointer flex items-start gap-4 ${
-                        selected ? 'bg-[#F5F9FF]' : 'hover:bg-[#FAFBFD]'
-                      }`}
-                    >
-                      <span
-                        className={`font-display text-lg font-bold tabular-nums shrink-0 mt-0.5 ${
-                          selected ? 'text-[#0B56A4]' : 'text-[#8A98B8]'
-                        }`}
-                      >
-                        {pillar.num}.
-                      </span>
-                      <div className="space-y-1">
-                        <div className="font-display text-base font-bold text-[#050A38] leading-snug">
-                          {pillar.title}
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed">
-                          {pillar.desc}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => scrollToContact(activeCaseData.subject)}
-                  className="group h-11 px-7 rounded-full bg-[#050A38] hover:bg-[#0D1A5E] hover:-translate-y-0.5 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>{isEn ? 'Submit my draft' : 'Confier mon document'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
-                <span className="text-xs font-medium text-[#4B5675]">
-                  {isEn ? 'PDF & Word · 2 revisions included' : 'PDF HD & Word · 2 retouches incluses'}
-                </span>
-              </div>
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+            {/* Centered Header */}
+            <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
+              <h2
+                className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.12]"
+                style={{ textWrap: 'balance' }}
+              >
+                {isEn ? (
+                  <>
+                    4 clear steps, <span className="text-[#60A5FA]">in order.</span>
+                  </>
+                ) : (
+                  <>
+                    Les 4 étapes, <span className="text-[#60A5FA]">dans l’ordre.</span>
+                  </>
+                )}
+              </h2>
+              <p className="mt-3.5 text-sm sm:text-base text-[#BFD7FA]/85 max-w-xl mx-auto leading-relaxed">
+                {t.howItWorks.subtitle}
+              </p>
             </div>
 
-            {/* Right Column: Interactive Before / After Transformation Workbench */}
-            <div className="lg:col-span-7">
-              <div className="rounded-[28px] bg-[#F5F9FF] border border-[#DCE9FD] p-5 sm:p-7 space-y-5">
-                {/* Workbench Controls Row */}
-                <div className="flex flex-wrap items-center justify-end gap-3">
-                  <div className="flex items-center gap-1 p-1 bg-white border border-[#DCE9FD] rounded-xl">
-                    <button
-                      type="button"
-                      onClick={() => setComparisonMode('before')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                        comparisonMode === 'before'
-                          ? 'bg-[#050A38] text-white'
-                          : 'text-[#4B5675] hover:text-[#050A38]'
-                      }`}
-                    >
-                      {isEn ? 'Before' : 'Avant'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setComparisonMode('after')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                        comparisonMode === 'after'
-                          ? 'bg-[#050A38] text-white'
-                          : 'text-[#4B5675] hover:text-[#050A38]'
-                      }`}
-                    >
-                      {isEn ? 'After WEMANTCHE' : 'Après WEMANTCHE'}
-                    </button>
-                  </div>
-                </div>
+            {/* Staggered Zigzag Pinboard Cards with Curved Dashed Connectors */}
+            <div className="mt-14 sm:mt-16 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-24 lg:gap-x-32 md:gap-y-0">
+              {t.howItWorks.steps.map((step, index) => {
+                const isRight = index % 2 === 1;
+                const hasNext = index < t.howItWorks.steps.length - 1;
 
-                {/* Live Document Comparison Sheet */}
-                <div
-                  key={`${activeCase}-${comparisonMode}`}
-                  className="rounded-2xl bg-white p-5 sm:p-7 border border-[#E2ECFD] shadow-sm space-y-5 wm-fade-up"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EBF1FA]">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-9 h-9 rounded-xl ${activeCaseData.accentBg} flex items-center justify-center shrink-0`}>
-                        <svg width="22" height="16" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                          <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#0B56A4" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#050A38" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                      <div>
-                        <div className="text-sm font-bold text-[#050A38]">
-                          {comparisonMode === 'before' ? activeCaseData.beforeTitle : activeCaseData.afterTitle}
-                        </div>
-                        <div className="text-xs text-[#4B5675]">
-                          {activeCaseData.division} · {activeCaseData.sla}
-                        </div>
-                      </div>
-                    </div>
+                const pinStyles = [
+                  {
+                    bg: 'radial-gradient(circle at 32% 30%, #93C5FD 0%, #0B56A4 55%, #051E4A 100%)',
+                    glow: '0 6px 14px rgba(11, 86, 164, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
+                    numColor: 'text-[#60A5FA]/50',
+                  },
+                  {
+                    bg: 'radial-gradient(circle at 32% 30%, #C7D2FE 0%, #4F46E5 55%, #27227A 100%)',
+                    glow: '0 6px 14px rgba(79, 70, 229, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
+                    numColor: 'text-[#818CF8]/55',
+                  },
+                  {
+                    bg: 'radial-gradient(circle at 32% 30%, #A7F3D0 0%, #059669 55%, #024331 100%)',
+                    glow: '0 6px 14px rgba(5, 150, 105, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
+                    numColor: 'text-[#34D399]/50',
+                  },
+                  {
+                    bg: 'radial-gradient(circle at 32% 30%, #BAE6FD 0%, #0284C7 55%, #052D58 100%)',
+                    glow: '0 6px 14px rgba(56, 189, 248, 0.65), 0 0 0 1px rgba(255,255,255,0.45)',
+                    numColor: 'text-[#38BDF8]/50',
+                  },
+                ];
+                const pin = pinStyles[index % pinStyles.length];
 
-                    <button
-                      type="button"
-                      onClick={() => setComparisonMode((m) => (m === 'after' ? 'before' : 'after'))}
-                      className={`text-xs font-semibold ${activeCaseData.accentText} hover:underline cursor-pointer whitespace-nowrap shrink-0`}
-                    >
-                      {comparisonMode === 'after'
-                        ? isEn
-                          ? 'Compare raw draft'
-                          : 'Voir le brouillon initial'
-                        : isEn
-                          ? 'See WEMANTCHE version'
-                          : 'Voir la version WEMANTCHE'}
-                    </button>
-                  </div>
+                const gridPlacement =
+                  index === 0
+                    ? 'md:col-start-1 md:row-start-1 md:-rotate-[1.2deg]'
+                    : index === 1
+                      ? 'md:col-start-2 md:row-start-2 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]'
+                      : index === 2
+                        ? 'md:col-start-1 md:row-start-3 md:-mt-10 lg:-mt-12 md:-rotate-[1deg]'
+                        : 'md:col-start-2 md:row-start-4 md:-mt-10 lg:-mt-12 md:rotate-[1.2deg]';
 
-                  {/* Excerpt Block */}
+                return (
                   <div
-                    className={`rounded-xl p-4 sm:p-5 text-sm leading-relaxed transition-colors ${
-                      comparisonMode === 'before'
-                        ? 'bg-[#F8FAFC] text-[#64748B] border border-dashed border-[#CBD5E1]'
-                        : 'bg-[#F8FBFF] text-[#050A38] font-medium border border-[#DCE9FD]'
-                    }`}
+                    key={step.number}
+                    data-reveal
+                    style={{ transitionDelay: `${index * 90}ms` }}
+                    className={`wm-reveal relative ${gridPlacement}`}
                   >
-                    {comparisonMode === 'before' ? activeCaseData.beforeExcerpt : activeCaseData.afterExcerpt}
-                  </div>
+                    {/* Curved Dashed SVG Connector Bridging Center Gutter */}
+                    {hasNext && !isRight && (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 120 110"
+                        fill="none"
+                        className="pointer-events-none hidden md:block absolute left-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#60A5FA]/45"
+                      >
+                        <path
+                          d="M4 14 C 52 14, 58 92, 112 92"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeDasharray="4 5"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M105 87 L113 92 L106 97"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
 
-                  {/* Diagnostic / Upgrades List */}
-                  <div className="space-y-2.5">
-                    <div className="text-xs font-semibold text-[#4B5675]">
-                      {comparisonMode === 'before'
-                        ? isEn
-                          ? 'Why this draft gets ignored:'
-                          : 'Ce qui bloque les retours sur ce brouillon :'
-                        : isEn
-                          ? 'What WEMANTCHE builds into this file:'
-                          : 'Ce que nos spécialistes intègrent dans le livrable :'}
+                    {hasNext && isRight && (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 120 110"
+                        fill="none"
+                        className="pointer-events-none hidden md:block absolute right-full top-[54%] w-24 lg:w-32 h-28 z-0 text-[#60A5FA]/45"
+                      >
+                        <path
+                          d="M116 14 C 68 14, 62 92, 8 92"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeDasharray="4 5"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M15 87 L7 92 L14 97"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
+
+                    {/* Double-Bordered Studio Pinboard Card */}
+                    <div className="group relative rounded-[20px] bg-[#08124A]/95 border border-[#253C8A]/85 p-2.5 shadow-[0_26px_54px_-16px_rgba(2,5,29,0.85)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1.5 hover:border-[#60A5FA]/60">
+                      {/* Glossy 3D Brand Pushpin */}
+                      <span
+                        aria-hidden="true"
+                        className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full z-20 transition-transform duration-300 group-hover:scale-110"
+                        style={{
+                          background: pin.bg,
+                          boxShadow: pin.glow,
+                        }}
+                      />
+
+                      {/* Inner Recessed Hairline Frame */}
+                      <div className="rounded-[13px] border border-white/[0.08] bg-[#0B175B]/55 px-6 py-6 sm:px-7 sm:py-7 text-left">
+                        <div className={`font-display text-3xl sm:text-[2.1rem] font-extrabold tabular-nums tracking-tight leading-none ${pin.numColor}`}>
+                          {step.number.replace('.', '')}
+                        </div>
+                        <h3 className="mt-3 font-display text-lg sm:text-xl font-bold text-white leading-snug">
+                          {step.title}
+                        </h3>
+                        <p className="mt-2 text-xs sm:text-sm text-[#C7D7F2]/85 leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
                     </div>
-                    <ul className="space-y-2">
-                      {(comparisonMode === 'before' ? activeCaseData.beforeIssues : activeCaseData.afterGains).map((line) => (
-                        <li key={line} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#050A38]">
-                          {comparisonMode === 'before' ? (
-                            <Minus className="w-4 h-4 text-[#94A3B8] shrink-0 mt-0.5" />
-                          ) : (
-                            <Check className={`w-4 h-4 ${activeCaseData.accentText} shrink-0 mt-0.5`} />
-                          )}
-                          <span>{line}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
+                );
+              })}
+            </div>
 
-                  <div className="pt-4 border-t border-[#EBF1FA] flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-xs text-[#4B5675]">
-                      {isEn ? 'Cotonou · Abidjan · Dakar · International' : 'Cotonou · Abidjan · Dakar · International'}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => scrollToContact(activeCaseData.subject)}
-                      className="text-xs font-semibold text-[#0B56A4] hover:text-[#050A38] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                    >
-                      <span>{isEn ? 'Request this service' : 'Demander cette refonte'}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </div>
+            {/* Bottom Method CTA */}
+            <div className="mt-14 sm:mt-16 flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => scrollToContact()}
+                className="group h-11 px-7 rounded-full bg-white hover:bg-[#EFF6FE] hover:-translate-y-0.5 active:scale-[0.98] text-[#050A38] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer shadow-[0_14px_32px_-8px_rgba(96,165,250,0.4)] whitespace-nowrap shrink-0"
+              >
+                <span>{isEn ? 'Submit my brief' : 'Confier mon document'}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+              <span className="text-xs font-medium text-[#BFDBFE]/80">
+                {isEn ? 'PDF & Word · 2 revisions included' : 'PDF HD & Word · 2 retouches incluses'}
+              </span>
             </div>
           </div>
         </section>
