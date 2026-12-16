@@ -322,7 +322,7 @@ export function LandingPage() {
         {/* SECTION 1: Architectural Fluted Ribbed Glass Hero in Official WEMANTCHE Brand Colors (Pure CSS, Zero Images) */}
         <section
           id="top"
-          className="relative overflow-hidden bg-[#050A38] text-white pt-28 pb-24 sm:pt-36 sm:pb-32"
+          className="relative overflow-hidden bg-[#050A38] text-white pt-28 pb-32 sm:pt-36 sm:pb-44"
         >
           {/* Layer 1: Luminous Brand Wave Mesh (Midnight Navy + Sapphire Blue + Ice Cyan-Blue + Indigo) */}
           <div
@@ -339,13 +339,13 @@ export function LandingPage() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 wm-hero-fluted-sheen"
           />
-          {/* Layer 4: Seamless Sapphire-Mist Bottom Bridge into #agence (#071A54) */}
+          {/* Layer 4: Seamless Sapphire-to-White Atmospheric Mist Bridge into #agence (#FFFFFF) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 sm:h-52"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-36 sm:h-48"
             style={{
               backgroundImage:
-                'radial-gradient(ellipse 68% 90% at 50% 100%, rgba(56, 189, 248, 0.22) 0%, rgba(11, 86, 164, 0.24) 42%, rgba(7, 26, 84, 0) 78%), linear-gradient(180deg, rgba(7, 26, 84, 0) 0%, rgba(7, 26, 84, 0.72) 60%, #071a54 100%)',
+                'radial-gradient(ellipse 68% 60% at 50% 62%, rgba(56, 189, 248, 0.24) 0%, rgba(11, 86, 164, 0.18) 45%, rgba(255, 255, 255, 0) 78%), linear-gradient(180deg, rgba(4, 8, 34, 0) 0%, rgba(11, 44, 107, 0.52) 34%, rgba(147, 197, 253, 0.78) 62%, #e6f0fe 82%, #ffffff 100%)',
             }}
           />
 
@@ -371,7 +371,7 @@ export function LandingPage() {
           <svg
             aria-hidden="true"
             viewBox="0 0 36 36"
-            className="hidden lg:block pointer-events-none absolute bottom-16 left-[19%] w-7 h-7 wm-float-slow"
+            className="hidden lg:block pointer-events-none absolute bottom-32 left-[19%] w-7 h-7 wm-float-slow"
             fill="none"
           >
             <rect x="7" y="5" width="22" height="26" rx="3" stroke="rgba(255,255,255,0.42)" strokeWidth="1.7" />
@@ -440,31 +440,30 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 2: Dark Studio Agency Showcase Flowing Seamlessly from Hero to Services */}
+        {/* SECTION 2: Luminous White-to-Studio Agency Showcase Flowing Seamlessly from Hero to Services */}
         <section
           id="agence"
-          className="scroll-mt-24 relative overflow-hidden wm-agence-surface text-white pt-12 sm:pt-16 lg:pt-20 pb-12 lg:pb-16"
+          className="scroll-mt-24 relative overflow-hidden wm-agence-surface text-[#050A38]"
         >
-
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-            {/* Top Editorial Studio Header */}
+          {/* Top Editorial Studio Header on Crisp White Surface (Continuous from Hero Bottom Mist) */}
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-10">
             <div data-reveal className="wm-reveal text-center max-w-3xl mx-auto">
-              <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#7DD3FC]">
+              <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#0B56A4]">
                 <span>{isEn ? 'WEMANTCHE Studio' : 'Agence WEMANTCHE'}</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-[#C2D4F2]">
+                <span aria-hidden="true" className="text-[#CBD5E1]">·</span>
+                <span className="text-[#4B5675]">
                   {isEn ? 'Benin · West Africa · International' : 'Bénin · Afrique de l’Ouest · International'}
                 </span>
               </div>
 
               <h2
-                className="mt-4 font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white leading-[1.06]"
+                className="mt-4 font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-[#050A38] leading-[1.06]"
                 style={{ textWrap: 'balance' }}
               >
                 {isEn ? (
                   <>
                     One agency for{' '}
-                    <span className="relative inline-block italic font-semibold text-[#7DD3FC]">
+                    <span className="relative inline-block italic font-semibold text-[#0B56A4]">
                       all
                       <svg
                         aria-hidden="true"
@@ -481,7 +480,7 @@ export function LandingPage() {
                 ) : (
                   <>
                     Une seule agence pour{' '}
-                    <span className="relative inline-block italic font-semibold text-[#7DD3FC]">
+                    <span className="relative inline-block italic font-semibold text-[#0B56A4]">
                       tous
                       <svg
                         aria-hidden="true"
@@ -498,14 +497,14 @@ export function LandingPage() {
                 )}
               </h2>
 
-              <p className="mt-5 text-sm sm:text-base text-[#C2D4F2] leading-relaxed max-w-2xl mx-auto">
+              <p className="mt-5 text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-2xl mx-auto">
                 {t.bento.subtitle}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
                 <a
                   href="#services"
-                  className="group h-12 pl-6 pr-2 rounded-full bg-white/10 hover:bg-white/18 border border-white/20 backdrop-blur-md text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-3 transition-all whitespace-nowrap shrink-0"
+                  className="group h-12 pl-6 pr-2 rounded-full bg-[#050A38] hover:bg-[#0B56A4] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-3 transition-all shadow-md shadow-[#050A38]/12 whitespace-nowrap shrink-0"
                 >
                   <span>{isEn ? 'Explore our 3 divisions' : 'Découvrir nos 3 pôles'}</span>
                   <span className="w-8 h-8 rounded-full bg-white text-[#050A38] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -515,17 +514,21 @@ export function LandingPage() {
                 <button
                   type="button"
                   onClick={() => scrollToContact()}
-                  className="h-12 px-6 rounded-full bg-white hover:bg-[#EFF6FE] active:scale-[0.98] text-[#050A38] text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="h-12 px-6 rounded-full bg-white hover:bg-[#EFF6FE] active:scale-[0.98] border border-[#DCE9FD] text-[#050A38] text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-all shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {isEn ? 'Request a custom quote' : 'Demander un devis'}
                 </button>
               </div>
             </div>
+          </div>
 
+          {/* Symmetrical White -> Sapphire -> Dark Studio -> Sapphire -> White Band */}
+          <div className="relative z-10 wm-agence-studio-band pt-24 sm:pt-28 pb-12 lg:pb-16 text-white">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
             {/* Luminous Electric-Cobalt Showcase Deck (3 High-Contrast Division Tiles 01–03) */}
             <div
               data-reveal
-              className="wm-reveal mt-14 sm:mt-16 rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 lg:p-9 relative overflow-hidden border border-white/20 shadow-[0_32px_90px_-24px_rgba(37,99,235,0.52)]"
+              className="wm-reveal rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 lg:p-9 relative overflow-hidden border border-white/20 shadow-[0_32px_90px_-24px_rgba(37,99,235,0.52)]"
               style={{
                 background:
                   'radial-gradient(ellipse 52% 64% at 96% 96%, rgba(224, 242, 254, 0.85) 0%, rgba(147, 197, 253, 0.45) 36%, rgba(37, 99, 235, 0) 70%), linear-gradient(135deg, #061D6E 0%, #0B56A4 46%, #2563EB 84%, #60A5FA 100%)',
@@ -722,6 +725,7 @@ export function LandingPage() {
                 </div>
               ))}
             </div>
+          </div>
           </div>
         </section>
 
