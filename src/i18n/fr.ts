@@ -2,9 +2,9 @@ import type { TranslationDictionary } from './types';
 
 export const fr: TranslationDictionary = {
   seo: {
-    title: 'WEMANTCHE — Rédaction, Exposés Scolaires, CV & Devis | Bénin',
+    title: 'WEMANTCHE — Rédaction humaine, CV ATS & Devis | Bénin & Monde',
     description:
-      'Agence au Bénin et à l’international : rédaction pro, rédacteur d’exposés scolaires, CV ATS et devis prêts à signer sous 24–48h. Commandez en ligne.',
+      'Wemantche Rédaction par de vrais humains à prix fixe (24–48h). Wemantche CV et Devis par crédits, générés sur site au Bénin et dans le monde.',
   },
   brand: {
     name: 'WEMANTCHE',
@@ -241,37 +241,37 @@ export const fr: TranslationDictionary = {
       {
         question: 'Quels services propose exactement l’agence WEMANTCHE ?',
         answer:
-          'WEMANTCHE réunit trois pôles experts : Wemantche Rédaction (sur redaction.wemantche.com pour les exposés scolaires, documents académiques, articles, textes web, discours et courriers), Wemantche CV (CV modernes compatibles ATS, lettres de motivation et profils LinkedIn) et Wemantche Devis (devis détaillés, factures proformas et propositions commerciales).',
+          'WEMANTCHE réunit trois pôles spécialisés : Wemantche Rédaction (sur redaction.wemantche.com, assuré par de vrais rédacteurs humains pour exposés scolaires, mémoires, articles web, discours et courriers), Wemantche CV (génération directe sur le site de CV ATS, lettres et profils LinkedIn avec vos données) et Wemantche Devis (compilation directe sur site de devis chiffrés FCFA/EUR et proformas prêts à signer).',
       },
       {
         question: 'WEMANTCHE propose-t-elle un service de rédacteur d’exposés scolaires au Bénin et à l’international ?',
         answer:
-          'Oui. Via Wemantche Rédaction (redaction.wemantche.com), nos rédacteurs conçoivent et structurent vos exposés scolaires, devoirs de recherche, rapports de stage et dossiers académiques pour élèves et étudiants au Bénin (Cotonou, Abomey-Calavi, Porto-Novo, Parakou), en Afrique de l’Ouest et partout dans le monde, livrés en Word et PDF sous 24 à 48h.',
+          'Oui. Via Wemantche Rédaction (redaction.wemantche.com), nos rédacteurs humains conçoivent et structurent vos exposés scolaires, devoirs de recherche, rapports de stage et dossiers académiques pour élèves et étudiants au Bénin (Cotonou, Abomey-Calavi, Porto-Novo, Parakou), en Afrique de l’Ouest et partout dans le monde, livrés en Word et PDF sous 24 à 48h.',
       },
       {
         question: 'Dans quels pays l’agence WEMANTCHE intervient-elle ?',
         answer:
-          'Basée à Cotonou au Bénin, WEMANTCHE accompagne élèves, étudiants, particuliers et entreprises partout en Afrique francophone de l’Ouest (Côte d’Ivoire, Sénégal, Togo, Burkina Faso, Mali) ainsi qu’en Europe, en Amérique du Nord et partout dans le monde grâce à un suivi 100 % à distance.',
+          'Basée à Cotonou au Bénin, WEMANTCHE accompagne élèves, étudiants, candidats et entreprises partout en Afrique francophone de l’Ouest (Côte d’Ivoire, Sénégal, Togo, Burkina Faso, Mali) ainsi qu’en Europe, en Amérique du Nord et partout dans le monde grâce à un service 100 % en ligne.',
       },
       {
         question: 'Comment fonctionnent les tarifs et les crédits chez WEMANTCHE ?',
         answer:
-          'Chaque pôle adopte la formule la plus adaptée : Wemantche Rédaction (sur redaction.wemantche.com) fonctionne avec des prix fixes connus d’avance selon le type de texte ou d’exposé scolaire. Wemantche CV et Wemantche Devis fonctionnent par achat de crédits : vous achetez des crédits et les utilisez au fur et à mesure pour vos tâches (CV ATS, lettre de motivation, devis proforma ou offre commerciale).',
+          'Chaque pôle suit un modèle clair : Wemantche Rédaction (sur redaction.wemantche.com) applique des prix fixes connus d’avance pour les textes et exposés confiés à nos rédacteurs humains. Wemantche CV et Wemantche Devis fonctionnent par achat de crédits par tâche : vous achetez des crédits et les utilisez au moment de générer votre CV ATS ou votre devis directement sur le site.',
       },
       {
         question: 'Vos CV sont-ils compatibles avec les logiciels de recrutement ATS ?',
         answer:
-          'Oui. Chaque CV conçu par Wemantche CV respecte une architecture sémantique lisible par les filtres automatiques (ATS) tout en offrant une mise en page soignée pour les recruteurs. Vous recevez systématiquement les formats PDF HD et Word (.docx).',
+          'Oui. Chaque CV généré sur Wemantche CV respecte une architecture sémantique lisible par les filtres automatiques (ATS) tout en offrant une présentation soignée pour les recruteurs, livrée en PDF HD et Word (.docx).',
       },
       {
-        question: 'Quels sont les délais de livraison et les retouches incluses ?',
+        question: 'Quels sont les délais de livraison pour chaque pôle ?',
         answer:
-          'La majorité des exposés scolaires, CV, lettres et devis sont livrés sous 24 à 48 heures ouvrées. Pour les projets rédactionnels plus volumineux, un calendrier ferme est fixé dès la commande. Chaque prestation inclut deux cycles de retouches après livraison.',
+          'Sur Wemantche CV et Wemantche Devis, votre document est généré directement sur le site avec vos données et livré immédiatement en PDF HD et Word. Sur Wemantche Rédaction, vos exposés et contenus rédigés par nos rédacteurs humains sont livrés sous 24 à 48 heures ouvrées.',
       },
       {
         question: 'Comment commander un document ou contacter WEMANTCHE ?',
         answer:
-          'Pour un exposé scolaire ou un contenu rédactionnel, commandez directement sur https://redaction.wemantche.com/. Pour un CV, un devis ou un projet sur mesure, écrivez-nous sur WhatsApp au +229 01 49 48 98 71, par e-mail à contact@wemantche.com ou via le formulaire en bas de page (réponse sous 24h, 7j/7).',
+          'Pour un exposé scolaire ou un texte rédigé par nos humains, commandez à prix fixe sur https://redaction.wemantche.com/. Pour acheter des crédits CV ou Devis ou poser une question, contactez-nous sur WhatsApp au +229 01 49 48 98 71, par e-mail à contact@wemantche.com ou via le formulaire en bas de page (réponse sous 24h, 7j/7).',
       },
     ],
   },

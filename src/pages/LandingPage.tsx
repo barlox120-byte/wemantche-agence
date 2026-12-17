@@ -20,9 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
-import wemantcheWriterBlue from '../assets/images/wemantche_writer_blue_1797331339480.jpg';
 import editorialCareerSpecialist from '../assets/images/editorial_career_specialist_1797329791988.jpg';
-import wemantcheDevisEmerald from '../assets/images/wemantche_devis_emerald_1797423911244.jpg';
 
 type PoleId = 'redaction' | 'cv' | 'devis';
 type PackageId = 'redaction' | 'cv' | 'devis';
@@ -50,9 +48,7 @@ export function LandingPage() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Image fallback state (Zero-Broken-Image Policy)
-  const [writerImgFailed, setWriterImgFailed] = useState(false);
   const [careerImgFailed, setCareerImgFailed] = useState(false);
-  const [devisImgFailed, setDevisImgFailed] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 16);
@@ -215,11 +211,11 @@ export function LandingPage() {
             <a href="#services" className="hover:text-[#0B56A4] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.services}
             </a>
-            <a href="#agence" className="hover:text-[#0B56A4] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
-              {t.nav.offers}
-            </a>
             <a href="#methode" className="hover:text-[#0B56A4] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.method}
+            </a>
+            <a href="#agence" className="hover:text-[#0B56A4] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+              {t.nav.offers}
             </a>
             <a href="#faq" className="hover:text-[#0B56A4] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               {t.nav.faq}
@@ -254,11 +250,11 @@ export function LandingPage() {
               <a href="#services" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#F5F9FF] transition-colors">
                 {t.nav.services}
               </a>
-              <a href="#agence" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#F5F9FF] transition-colors">
-                {t.nav.offers}
-              </a>
               <a href="#methode" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#F5F9FF] transition-colors">
                 {t.nav.method}
+              </a>
+              <a href="#agence" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#F5F9FF] transition-colors">
+                {t.nav.offers}
               </a>
               <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#F5F9FF] transition-colors">
                 {t.nav.faq}
@@ -440,7 +436,7 @@ export function LandingPage() {
                     {isEn ? 'Task Credits' : 'Achat de crédits'}
                   </div>
                   <div className="text-[11px] text-[#059669] font-semibold mt-0.5">
-                    {isEn ? 'Spend credits per quote · Sign-ready 24h' : 'Utilisez vos crédits par tâche · Livré 24h'}
+                    {isEn ? 'Generated on site · Immediate PDF' : 'Compilé sur site · Livraison immédiate'}
                   </div>
                 </div>
                 <div className="rounded-2xl bg-gradient-to-br from-[#F4F8FF] to-[#DBEAFE] border border-[#CFE1FD] p-4 space-y-5">
@@ -695,287 +691,8 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 4: Interactive Folder-Wallet Formulas Showcase (#agence) */}
-        <section id="agence" className="scroll-mt-24 px-3 sm:px-5 py-14 lg:py-20">
-          {(() => {
-            const folderCards: Array<{
-              id: PackageId;
-              billingType: 'fixed' | 'credits';
-              title: string;
-              subtitle: string;
-              footerLabel: string;
-              priceBadge: string;
-              folderBg: string;
-              folderBorder: string;
-              accentText: string;
-              imageSrc: string;
-              imgFailed: boolean;
-              onImgError: () => void;
-              fallbackIcon: typeof FileText;
-              ctaHref?: string;
-              slips: Array<{ name: string; tag: string; widthClass: string }>;
-            }> = [
-              {
-                id: 'redaction',
-                billingType: 'fixed',
-                title: 'Wemantche Rédaction',
-                subtitle: isEn
-                  ? 'Human writers deliver school papers, web copy & letters at upfront fixed prices.'
-                  : 'Rédigé par de vrais humains à prix fixe pour exposés, articles web et courriers.',
-                footerLabel: isEn ? '3 core human tasks · 24–48h' : '3 tâches humaines · 24–48h',
-                priceBadge: isEn ? 'Fixed price' : 'Prix fixe',
-                folderBg: 'bg-[#1D4ED8]',
-                folderBorder: 'border-[#3B82F6]',
-                accentText: 'text-[#1D4ED8]',
-                imageSrc: wemantcheWriterBlue,
-                imgFailed: writerImgFailed,
-                onImgError: () => setWriterImgFailed(true),
-                fallbackIcon: FileText,
-                ctaHref: REDACTION_PLATFORM_URL,
-                slips: [
-                  {
-                    name: isEn ? 'School Paper' : 'Exposé scolaire',
-                    tag: isEn ? 'Fixed · 24h' : 'Prix fixe · 24h',
-                    widthClass: 'w-[86%]',
-                  },
-                  {
-                    name: isEn ? 'Web & SEO Copy' : 'Article Web & SEO',
-                    tag: isEn ? 'Fixed · 48h' : 'Prix fixe · 48h',
-                    widthClass: 'w-[93%]',
-                  },
-                  {
-                    name: isEn ? 'Business Report' : 'Rapport & Courrier pro',
-                    tag: isEn ? 'Fixed · 48h' : 'Prix fixe · 48h',
-                    widthClass: 'w-full',
-                  },
-                ],
-              },
-              {
-                id: 'cv',
-                billingType: 'credits',
-                title: 'Wemantche CV',
-                subtitle: isEn
-                  ? 'Buy task credits and build your ATS resume directly on site with your own details.'
-                  : 'Achetez des crédits par tâche, générez votre CV ATS sur site avec vos données.',
-                footerLabel: isEn ? 'Instant on-site PDF & Word' : 'Livré sur site · PDF & Word',
-                priceBadge: isEn ? 'Task credits' : 'Par crédits',
-                folderBg: 'bg-[#0EA5E9]',
-                folderBorder: 'border-[#38BDF8]',
-                accentText: 'text-[#0284C7]',
-                imageSrc: editorialCareerSpecialist,
-                imgFailed: careerImgFailed,
-                onImgError: () => setCareerImgFailed(true),
-                fallbackIcon: Briefcase,
-                slips: [
-                  {
-                    name: isEn ? 'Modern ATS Resume' : 'CV Moderne ATS',
-                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
-                    widthClass: 'w-[86%]',
-                  },
-                  {
-                    name: isEn ? 'Cover Letter' : 'Lettre de motivation',
-                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
-                    widthClass: 'w-[93%]',
-                  },
-                  {
-                    name: isEn ? 'LinkedIn Profile' : 'Profil LinkedIn',
-                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
-                    widthClass: 'w-full',
-                  },
-                ],
-              },
-              {
-                id: 'devis',
-                billingType: 'credits',
-                title: 'Wemantche Devis',
-                subtitle: isEn
-                  ? 'Purchase credits per task to compile clean client quotes directly on site.'
-                  : 'Achetez des crédits par tâche et éditez votre devis client directement sur site.',
-                footerLabel: isEn ? 'Ready to sign immediately' : 'Prêt à signer · Immédiat',
-                priceBadge: isEn ? 'Task credits' : 'Par crédits',
-                folderBg: 'bg-[#059669]',
-                folderBorder: 'border-[#10B981]',
-                accentText: 'text-[#059669]',
-                imageSrc: wemantcheDevisEmerald,
-                imgFailed: devisImgFailed,
-                onImgError: () => setDevisImgFailed(true),
-                fallbackIcon: Receipt,
-                slips: [
-                  {
-                    name: isEn ? 'Commercial Quote' : 'Devis Chiffré FCFA/EUR',
-                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
-                    widthClass: 'w-[86%]',
-                  },
-                  {
-                    name: isEn ? 'Proforma Invoice' : 'Facture Proforma',
-                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
-                    widthClass: 'w-[93%]',
-                  },
-                  {
-                    name: isEn ? 'B2B Proposal' : 'Offre Commerciale B2B',
-                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
-                    widthClass: 'w-full',
-                  },
-                ],
-              },
-            ];
-
-            return (
-              <div
-                data-reveal
-                className="wm-reveal max-w-6xl mx-auto rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#EDF5FF] via-[#F8FBFF] to-[#E6F2FF] p-3 sm:p-5 border border-[#DCE9FD] shadow-[0_30px_80px_-28px_rgba(11,86,164,0.22)]"
-              >
-                {/* Inner Crisp White App Frame */}
-                <div className="rounded-[24px] sm:rounded-[30px] bg-white border border-[#E5EEFA] overflow-hidden shadow-[0_12px_36px_-18px_rgba(5,10,56,0.12)]">
-                  {/* Top Bar Inside App Shell */}
-                  <div className="px-5 sm:px-8 pt-7 pb-3 flex items-center justify-center">
-                    <div className="flex items-center justify-center gap-3.5">
-                      <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#F4F8FF] border border-[#DCE9FD] p-2 flex items-center justify-center shrink-0 shadow-xs">
-                        <img
-                          src="/assets/wemantche-logo.png"
-                          alt="WEMANTCHE"
-                          width={40}
-                          height={40}
-                          decoding="async"
-                          className="w-full h-full object-contain"
-                        />
-                      </span>
-                      <span className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#050A38]">
-                        WEMANTCHE
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Centered Section Title & Subtitle */}
-                  <div className="px-5 sm:px-8 pt-2 pb-6 text-center max-w-2xl mx-auto">
-                    <h2
-                      className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
-                      style={{ textWrap: 'balance' }}
-                    >
-                      {isEn ? 'Our Formulas' : 'Nos Formules'}
-                    </h2>
-                    <p className="mt-2 text-xs sm:text-sm text-[#4B5675]">
-                      {isEn
-                        ? 'Fixed rates for human Copywriting · Task credits generated live on site for CV & Quotes'
-                        : 'Prix fixes pour la Rédaction humaine · Crédits à la tâche générés sur site pour CV & Devis'}
-                    </p>
-                  </div>
-
-                  {/* Main Cards Area */}
-                  <div className="px-5 sm:px-8 pb-8 sm:pb-10 pt-4">
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-6 items-end pt-8">
-                      {folderCards.map((card) => {
-                          const FallbackIcon = card.fallbackIcon;
-                          const isSelected = activePackId === card.id;
-
-                          return (
-                            <article
-                              key={card.id}
-                              onClick={() => setActivePackId(card.id)}
-                              className={`relative rounded-[28px] ${card.folderBg} border ${card.folderBorder} pt-10 px-3 pb-3 cursor-pointer transition-transform duration-200 ${
-                                isSelected
-                                  ? 'ring-4 ring-[#050A38]/20 -translate-y-1.5 shadow-[0_24px_50px_-14px_rgba(5,10,56,0.3)]'
-                                  : 'hover:-translate-y-1 shadow-[0_18px_38px_-16px_rgba(5,10,56,0.2)]'
-                              }`}
-                            >
-                              {/* Top Cutout Concave Ear & Visual Portrait Peeking Out */}
-                              <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                                <div className="w-16 h-16 rounded-2xl bg-white p-1 shadow-[0_10px_24px_-6px_rgba(5,10,56,0.28)] overflow-hidden flex items-center justify-center">
-                                  {!card.imgFailed ? (
-                                    <img
-                                      src={card.imageSrc}
-                                      alt={card.title}
-                                      width={64}
-                                      height={64}
-                                      decoding="async"
-                                      referrerPolicy="no-referrer"
-                                      onError={card.onImgError}
-                                      className="w-full h-full object-cover object-top rounded-xl"
-                                    />
-                                  ) : (
-                                    <FallbackIcon className={`w-7 h-7 ${card.accentText}`} />
-                                  )}
-                                </div>
-                              </div>
-
-                              {/* Stepped Layered White Deliverable Slips (Zazzle / eBay / Etsy Folder Stack) */}
-                              <div className="mt-2 flex flex-col items-center space-y-[-8px]">
-                                {card.slips.map((slip) => (
-                                  <div
-                                    key={slip.name}
-                                    className={`${slip.widthClass} rounded-t-2xl bg-white border border-[#E5EEFA] px-3.5 pt-2.5 pb-4 shadow-[0_-4px_12px_rgba(5,10,56,0.06)] flex items-center justify-between gap-2`}
-                                  >
-                                    <div className="flex items-center gap-2 min-w-0">
-                                      <span className="w-5 h-5 rounded-full bg-[#F4F8FF] border border-[#DCE8FA] flex items-center justify-center shrink-0">
-                                        <FallbackIcon className={`w-3 h-3 ${card.accentText}`} />
-                                      </span>
-                                      <span className="text-xs font-semibold text-[#050A38] truncate">
-                                        {slip.name}
-                                      </span>
-                                    </div>
-                                    <div className="flex items-center gap-1 shrink-0">
-                                      <span className="text-[10px] font-medium text-[#64748B] whitespace-nowrap">
-                                        {slip.tag}
-                                      </span>
-                                      <MoreVertical className="w-3.5 h-3.5 text-[#94A3B8]" />
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-
-                              {/* Foreground White Wallet Pocket Card */}
-                              <div className="relative z-20 -mt-3 rounded-[22px] bg-white px-4 pt-5 pb-4 shadow-[0_14px_30px_-10px_rgba(5,10,56,0.22)] text-center">
-                                <h3 className="font-display text-lg sm:text-xl font-bold text-[#050A38]">
-                                  {card.title}
-                                </h3>
-                                <p className="mt-1.5 text-xs text-[#4B5675] leading-relaxed min-h-[38px]">
-                                  {card.subtitle}
-                                </p>
-
-                                <div className="mt-4 pt-3 border-t border-[#F1F5F9] flex items-center justify-between gap-2">
-                                  <span className="text-[11px] font-medium text-[#64748B] text-left">
-                                    {card.footerLabel}
-                                  </span>
-                                  {card.ctaHref ? (
-                                    <a
-                                      href={card.ctaHref}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      onClick={(e) => e.stopPropagation()}
-                                      className={`font-display text-base sm:text-lg font-extrabold ${card.accentText} hover:underline inline-flex items-center gap-1 whitespace-nowrap`}
-                                    >
-                                      <span>{card.priceBadge}</span>
-                                      <ArrowUpRight className="w-4 h-4" />
-                                    </a>
-                                  ) : (
-                                    <button
-                                      type="button"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        setActivePackId(card.id);
-                                        scrollToContact(card.title);
-                                      }}
-                                      className={`font-display text-base sm:text-lg font-extrabold ${card.accentText} hover:underline inline-flex items-center gap-1 whitespace-nowrap cursor-pointer`}
-                                    >
-                                      <span>{card.priceBadge}</span>
-                                      <ArrowRight className="w-4 h-4" />
-                                    </button>
-                                  )}
-                                </div>
-                              </div>
-                            </article>
-                          );
-                        })}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
-        </section>
-
-        {/* SECTION 5: Editorial Directional Signpost Showcase (#methode) */}
-        <section id="methode" className="scroll-mt-24 border-t border-[#EBF1FA] bg-white py-16 lg:py-24">
+        {/* SECTION 4: Editorial Directional Signpost Showcase (#methode) */}
+        <section id="methode" className="scroll-mt-24 bg-white py-16 lg:py-24">
           <div
             data-reveal
             className="wm-reveal max-w-6xl mx-auto px-4 sm:px-6 relative"
@@ -1253,8 +970,8 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 6: 3-Card Fluid Zigzag Stepped Delivery Showcase */}
-        <section className="relative overflow-hidden wm-arch-grid border-t border-[#EBF1FA] py-16 lg:py-24">
+        {/* SECTION 5: 3-Card Fluid Zigzag Stepped Delivery Showcase */}
+        <section className="relative overflow-hidden wm-arch-grid border-y border-[#EBF1FA] py-16 lg:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
               <h2
@@ -1490,6 +1207,267 @@ export function LandingPage() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* SECTION 6: Interactive Folder-Wallet Formulas Showcase (#agence) */}
+        <section id="agence" className="scroll-mt-24 bg-white px-3 sm:px-5 py-16 lg:py-24">
+          {(() => {
+            const folderCards: Array<{
+              id: PackageId;
+              title: string;
+              subtitle: string;
+              footerLabel: string;
+              priceBadge: string;
+              folderBg: string;
+              folderBorder: string;
+              logoBorder: string;
+              accentText: string;
+              fallbackIcon: typeof FileText;
+              ctaHref?: string;
+              slips: Array<{ name: string; tag: string; widthClass: string }>;
+            }> = [
+              {
+                id: 'redaction',
+                title: 'Wemantche Rédaction',
+                subtitle: isEn
+                  ? 'Human writers deliver school papers, web copy & letters at upfront fixed prices.'
+                  : 'Rédigé par de vrais humains à prix fixe pour exposés, articles web et courriers.',
+                footerLabel: isEn ? '3 core human tasks · 24–48h' : '3 tâches humaines · 24–48h',
+                priceBadge: isEn ? 'Fixed price' : 'Prix fixe',
+                folderBg: 'bg-[#1D4ED8]',
+                folderBorder: 'border-[#3B82F6]',
+                logoBorder: 'border-[#BFDBFE]',
+                accentText: 'text-[#1D4ED8]',
+                fallbackIcon: FileText,
+                ctaHref: REDACTION_PLATFORM_URL,
+                slips: [
+                  {
+                    name: isEn ? 'School Paper' : 'Exposé scolaire',
+                    tag: isEn ? 'Fixed · 24h' : 'Prix fixe · 24h',
+                    widthClass: 'w-[86%]',
+                  },
+                  {
+                    name: isEn ? 'Web & SEO Copy' : 'Article Web & SEO',
+                    tag: isEn ? 'Fixed · 48h' : 'Prix fixe · 48h',
+                    widthClass: 'w-[93%]',
+                  },
+                  {
+                    name: isEn ? 'Business Report' : 'Rapport & Courrier pro',
+                    tag: isEn ? 'Fixed · 48h' : 'Prix fixe · 48h',
+                    widthClass: 'w-full',
+                  },
+                ],
+              },
+              {
+                id: 'cv',
+                title: 'Wemantche CV',
+                subtitle: isEn
+                  ? 'Buy task credits and build your ATS resume directly on site with your own details.'
+                  : 'Achetez des crédits par tâche, générez votre CV ATS sur site avec vos données.',
+                footerLabel: isEn ? 'Instant on-site PDF & Word' : 'Livré sur site · PDF & Word',
+                priceBadge: isEn ? 'Task credits' : 'Par crédits',
+                folderBg: 'bg-[#0EA5E9]',
+                folderBorder: 'border-[#38BDF8]',
+                logoBorder: 'border-[#BAE6FD]',
+                accentText: 'text-[#0284C7]',
+                fallbackIcon: Briefcase,
+                slips: [
+                  {
+                    name: isEn ? 'Modern ATS Resume' : 'CV Moderne ATS',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-[86%]',
+                  },
+                  {
+                    name: isEn ? 'Cover Letter' : 'Lettre de motivation',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-[93%]',
+                  },
+                  {
+                    name: isEn ? 'LinkedIn Profile' : 'Profil LinkedIn',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-full',
+                  },
+                ],
+              },
+              {
+                id: 'devis',
+                title: 'Wemantche Devis',
+                subtitle: isEn
+                  ? 'Purchase credits per task to compile clean client quotes directly on site.'
+                  : 'Achetez des crédits par tâche et éditez votre devis client directement sur site.',
+                footerLabel: isEn ? 'Ready to sign immediately' : 'Prêt à signer · Immédiat',
+                priceBadge: isEn ? 'Task credits' : 'Par crédits',
+                folderBg: 'bg-[#059669]',
+                folderBorder: 'border-[#10B981]',
+                logoBorder: 'border-[#A7F3D0]',
+                accentText: 'text-[#059669]',
+                fallbackIcon: Receipt,
+                slips: [
+                  {
+                    name: isEn ? 'Commercial Quote' : 'Devis Chiffré FCFA/EUR',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-[86%]',
+                  },
+                  {
+                    name: isEn ? 'Proforma Invoice' : 'Facture Proforma',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-[93%]',
+                  },
+                  {
+                    name: isEn ? 'B2B Proposal' : 'Offre Commerciale B2B',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-full',
+                  },
+                ],
+              },
+            ];
+
+            return (
+              <div
+                data-reveal
+                className="wm-reveal max-w-6xl mx-auto rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#EDF5FF] via-[#F8FBFF] to-[#E6F2FF] p-3 sm:p-5 border border-[#DCE9FD] shadow-[0_30px_80px_-28px_rgba(11,86,164,0.22)]"
+              >
+                {/* Inner Crisp White App Frame */}
+                <div className="rounded-[24px] sm:rounded-[30px] bg-white border border-[#E5EEFA] overflow-hidden shadow-[0_12px_36px_-18px_rgba(5,10,56,0.12)]">
+                  {/* Top Bar Inside App Shell */}
+                  <div className="px-5 sm:px-8 pt-7 pb-3 flex items-center justify-center">
+                    <div className="flex items-center justify-center gap-3.5">
+                      <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#F4F8FF] border border-[#DCE9FD] p-2 flex items-center justify-center shrink-0 shadow-xs">
+                        <img
+                          src="/assets/wemantche-logo.png"
+                          alt="WEMANTCHE"
+                          width={40}
+                          height={40}
+                          decoding="async"
+                          className="w-full h-full object-contain"
+                        />
+                      </span>
+                      <span className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#050A38]">
+                        WEMANTCHE
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Centered Section Title & Subtitle */}
+                  <div className="px-5 sm:px-8 pt-2 pb-6 text-center max-w-2xl mx-auto">
+                    <h2
+                      className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
+                      style={{ textWrap: 'balance' }}
+                    >
+                      {isEn ? 'Our Formulas' : 'Nos Formules'}
+                    </h2>
+                    <p className="mt-2 text-xs sm:text-sm text-[#4B5675]">
+                      {isEn
+                        ? 'Fixed rates for human Copywriting · Task credits generated live on site for CV & Quotes'
+                        : 'Prix fixes pour la Rédaction humaine · Crédits à la tâche générés sur site pour CV & Devis'}
+                    </p>
+                  </div>
+
+                  {/* Main Cards Area */}
+                  <div className="px-5 sm:px-8 pb-8 sm:pb-10 pt-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-6 items-end pt-8">
+                      {folderCards.map((card) => {
+                          const FallbackIcon = card.fallbackIcon;
+                          const isSelected = activePackId === card.id;
+
+                          return (
+                            <article
+                              key={card.id}
+                              onClick={() => setActivePackId(card.id)}
+                              className={`relative rounded-[28px] ${card.folderBg} border ${card.folderBorder} pt-10 px-3 pb-3 cursor-pointer transition-transform duration-200 ${
+                                isSelected
+                                  ? 'ring-4 ring-[#050A38]/20 -translate-y-1.5 shadow-[0_24px_50px_-14px_rgba(5,10,56,0.3)]'
+                                  : 'hover:-translate-y-1 shadow-[0_18px_38px_-16px_rgba(5,10,56,0.2)]'
+                              }`}
+                            >
+                              {/* Official WEMANTCHE Logo Badge Peeking Out */}
+                              <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                                <div className={`w-16 h-16 rounded-2xl bg-white p-2.5 border-2 ${card.logoBorder} shadow-[0_10px_24px_-6px_rgba(5,10,56,0.28)] overflow-hidden flex items-center justify-center`}>
+                                  <img
+                                    src="/assets/wemantche-logo.png"
+                                    alt={`Logo WEMANTCHE — ${card.title}`}
+                                    width={44}
+                                    height={44}
+                                    decoding="async"
+                                    className="w-full h-full object-contain"
+                                  />
+                                </div>
+                              </div>
+
+                              {/* Stepped Layered White Deliverable Slips */}
+                              <div className="mt-2 flex flex-col items-center space-y-[-8px]">
+                                {card.slips.map((slip) => (
+                                  <div
+                                    key={slip.name}
+                                    className={`${slip.widthClass} rounded-t-2xl bg-white border border-[#E5EEFA] px-3.5 pt-2.5 pb-4 shadow-[0_-4px_12px_rgba(5,10,56,0.06)] flex items-center justify-between gap-2`}
+                                  >
+                                    <div className="flex items-center gap-2 min-w-0">
+                                      <span className="w-5 h-5 rounded-full bg-[#F4F8FF] border border-[#DCE8FA] flex items-center justify-center shrink-0">
+                                        <FallbackIcon className={`w-3 h-3 ${card.accentText}`} />
+                                      </span>
+                                      <span className="text-xs font-semibold text-[#050A38] truncate">
+                                        {slip.name}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center gap-1 shrink-0">
+                                      <span className="text-[10px] font-medium text-[#64748B] whitespace-nowrap">
+                                        {slip.tag}
+                                      </span>
+                                      <MoreVertical className="w-3.5 h-3.5 text-[#94A3B8]" />
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+
+                              {/* Foreground White Wallet Pocket Card */}
+                              <div className="relative z-20 -mt-3 rounded-[22px] bg-white px-4 pt-5 pb-4 shadow-[0_14px_30px_-10px_rgba(5,10,56,0.22)] text-center">
+                                <h3 className="font-display text-lg sm:text-xl font-bold text-[#050A38]">
+                                  {card.title}
+                                </h3>
+                                <p className="mt-1.5 text-xs text-[#4B5675] leading-relaxed min-h-[38px]">
+                                  {card.subtitle}
+                                </p>
+
+                                <div className="mt-4 pt-3 border-t border-[#F1F5F9] flex items-center justify-between gap-2">
+                                  <span className="text-[11px] font-medium text-[#64748B] text-left">
+                                    {card.footerLabel}
+                                  </span>
+                                  {card.ctaHref ? (
+                                    <a
+                                      href={card.ctaHref}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      onClick={(e) => e.stopPropagation()}
+                                      className={`font-display text-base sm:text-lg font-extrabold ${card.accentText} hover:underline inline-flex items-center gap-1 whitespace-nowrap`}
+                                    >
+                                      <span>{card.priceBadge}</span>
+                                      <ArrowUpRight className="w-4 h-4" />
+                                    </a>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setActivePackId(card.id);
+                                        scrollToContact(card.title);
+                                      }}
+                                      className={`font-display text-base sm:text-lg font-extrabold ${card.accentText} hover:underline inline-flex items-center gap-1 whitespace-nowrap cursor-pointer`}
+                                    >
+                                      <span>{card.priceBadge}</span>
+                                      <ArrowRight className="w-4 h-4" />
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            </article>
+                          );
+                        })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </section>
 
         {/* SECTION 7: Clean Minimalist Hairline FAQ Accordion */}

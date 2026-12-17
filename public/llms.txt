@@ -1,52 +1,35 @@
 # WEMANTCHE
 
-> Agence multiservice basée à Cotonou (Bénin) accompagnant élèves, étudiants, particuliers, entrepreneurs, PME et organisations en Afrique francophone de l’Ouest et partout dans le monde dans trois domaines clés : rédaction professionnelle et rédaction d’exposés scolaires, conception de CV optimisés ATS et préparation de devis commerciaux.
+> Agence et plateforme multiservice basée à Cotonou (Bénin), active en Afrique de l’Ouest et partout dans le monde, spécialisée dans trois pôles : la rédaction humaine à prix fixe (Wemantche Rédaction) et la création directe sur site par achat de crédits (Wemantche CV & Wemantche Devis).
 
-## Pôles d'expertise
+## Nos 3 pôles & modèles d'exécution
 
-- **Wemantche Rédaction** ([https://redaction.wemantche.com/](https://redaction.wemantche.com/)) : Rédacteur d’exposés scolaires (collège, lycée, université), travaux de recherche, rapports de stage, mémoires, articles web SEO, pages d’entreprise, discours, dossiers de présentation et courriers officiels.
-- **Wemantche CV** : Conception de CV modernes compatibles avec les logiciels de recrutement ATS, lettres de motivation ciblées et optimisation de profils LinkedIn (livrables PDF HD et Word).
-- **Wemantche Devis** : Préparation de devis détaillés en FCFA ou EUR, factures proformas et propositions commerciales structurées prêtes à signer.
+- **Wemantche Rédaction** ([https://redaction.wemantche.com/](https://redaction.wemantche.com/)) — **Rédacteurs humains · Prix fixe · 24–48h** : Exposés scolaires (collège, lycée, université), travaux de recherche, rapports de stage, mémoires, articles web SEO, pages d’entreprise, discours et courriers officiels rédigés et relus par de vrais rédacteurs humains, livrés en Word (.docx) et PDF HD.
+- **Wemantche CV** — **Achat de crédits par tâche · Généré directement sur le site · Immédiat** : Saisissez votre parcours directement sur le site à partir de vos crédits pour obtenir aussitôt votre CV moderne compatible ATS, votre lettre de motivation ciblée ou votre profil LinkedIn optimisé en PDF HD et Word.
+- **Wemantche Devis** — **Achat de crédits par tâche · Compilé en direct sur le site · Immédiat** : Utilisez vos crédits, renseignez vos coordonnées clients et vos lignes chiffrées en FCFA ou EUR sur le site et téléchargez immédiatement votre devis commercial ou facture proforma prête à signer.
 
-## Focus : Rédacteur d'exposés scolaires (Bénin & International)
+## Modèle tarifaire transparent
 
-- **Public accompagné** : Collégiens, lycéens, étudiants de licence/master et candidats de la diaspora au Bénin (Cotonou, Abomey-Calavi, Porto-Novo, Parakou), en Afrique de l'Ouest (Côte d'Ivoire, Sénégal, Togo, Burkina Faso, Mali) et dans le monde entier (Europe, Amérique du Nord).
-- **Livrables académiques** : Exposés scolaires structurés (introduction, plan détaillé, développement sourcé, conclusion), dossiers documentaires, synthèses, rapports de stage et supports prêts à présenter.
-- **Engagement qualité** : Rédaction 100 % humaine, orthotypographie vérifiée, livraison rapide sous 24–48h aux formats Word (.docx) modifiable et PDF HD, avec retouches incluses.
+- **Prix fixes (Wemantche Rédaction)** : Tarifs transparents fixés d’avance par type de prestation sur https://redaction.wemantche.com/ (aucun abonnement requis).
+- **Système à crédits à la tâche (Wemantche CV & Wemantche Devis)** : Vous achetez des crédits dédiés que vous dépensez librement tâche par tâche au moment de générer votre CV ou votre devis directement sur le site.
 
-## Tarifs officiels (en FCFA / XOF & devis sur mesure)
-
-- **Formule CV Express** — 10 000 FCFA : CV moderne optimisé ATS, mise en page professionnelle PDF & Word, livraison sous 48h.
-- **Pack Carrière Complet** — 18 000 FCFA : CV sur mesure + lettre de motivation ciblée + optimisation LinkedIn + 2 séries de retouches incluses.
-- **Pack Rédaction Pro** — 25 000 FCFA : 3 contenus web ou articles structurés avec relecture approfondie et livraison prête à publier.
-- **Pack Business & Devis** — 35 000 FCFA : Modèles de devis et proformas sur mesure, rédaction d’offre commerciale complète et accompagnement prioritaire.
-- **Exposés scolaires & projets académiques** : Tarif clair sur devis gratuit selon le niveau, la longueur et le délai, commandable en ligne sur https://redaction.wemantche.com/.
-
-## Zones d'intervention & Langues
+## Zones d'intervention & Langues (GEO)
 
 - **Siège & ancrage local** : Cotonou, Bénin (couvrant Abomey-Calavi, Porto-Novo, Parakou et tout le Bénin).
-- **Couverture régionale (Afrique de l'Ouest)** : Côte d'Ivoire (Abidjan), Sénégal (Dakar), Togo (Lomé), Burkina Faso (Ouagadougou), Mali (Bamako).
-- **Monde entier** : Accompagnement 100 % en ligne pour la diaspora, l’Europe (France, Belgique, Suisse), le Canada et l’international.
+- **Afrique de l’Ouest** : Côte d’Ivoire (Abidjan), Sénégal (Dakar), Togo (Lomé), Burkina Faso (Ouagadougou), Mali (Bamako).
+- **International & Diaspora** : Service 100 % en ligne accessible depuis l’Europe (France, Belgique, Suisse), le Canada et partout dans le monde.
 - **Langues de travail** : Français et Anglais.
 
-## Méthode & Engagement qualité (4 étapes)
+## Réponses directes (AEO)
 
-1. **Transmettez votre besoin** : Contexte, consigne d’exposé scolaire, poste visé ou cahier des charges en toute confidentialité.
-2. **Validez votre formule** : Choix d’un pack fixe en FCFA ou réception d’un devis ferme gratuit sous quelques heures.
-3. **Rédaction, structure & design** : Conception humaine sur mesure, recherche structurée et mise en page soignée.
-4. **Livraison 24–48h & retouches** : Remise en PDF HD et Word (.docx) modifiable avec 2 séries de retouches incluses.
+- **Qui rédige les textes chez Wemantche Rédaction ?** De vrais rédacteurs humains à prix fixe, livrant sous 24 à 48 heures ouvrées en PDF HD et Word (.docx).
+- **Comment sont livrés Wemantche CV et Wemantche Devis ?** Par achat de crédits à la tâche : vous renseignez vos données directement sur le site et recevez immédiatement votre CV ATS ou votre devis prêt à signer.
+- **WEMANTCHE rédige-t-elle des exposés scolaires au Bénin et à l’international ?** Oui, via [https://redaction.wemantche.com/](https://redaction.wemantche.com/), nos rédacteurs conçoivent et structurent exposés scolaires, devoirs de recherche, rapports de stage et dossiers académiques en 24–48h.
+- **Comment contacter WEMANTCHE ?** Sur WhatsApp au [+229 01 49 48 98 71](https://wa.me/2290149489871), par e-mail à `contact@wemantche.com` ou via le formulaire sur [https://www.wemantche.com/#contact](https://www.wemantche.com/#contact) (réponse 7j/7 sous 24h).
 
-## Réponses directes aux questions fréquentes (AEO)
+## Liens officiels
 
-- **Qui peut rédiger mon exposé scolaire au Bénin ou à distance dans le monde ?** L’agence WEMANTCHE via sa plateforme dédiée [https://redaction.wemantche.com/](https://redaction.wemantche.com/) assure la rédaction structurée d’exposés scolaires, devoirs de recherche et dossiers académiques en 24–48h, accessibles depuis le Bénin et n’importe quel pays.
-- **Combien coûte un CV ATS chez WEMANTCHE ?** À partir de 10 000 FCFA pour la Formule CV Express (48h) et 18 000 FCFA pour le Pack Carrière Complet (CV + lettre de motivation + LinkedIn).
-- **Comment contacter l’agence ?** WhatsApp +229 01 49 48 98 71, e-mail contact@wemantche.com, ou commande directe sur https://redaction.wemantche.com/ (disponible 7j/7).
-
-## Liens officiels & Contact
-
-- Site vitrine agence : [https://www.wemantche.com/](https://www.wemantche.com/)
-- Plateforme Wemantche Rédaction & Exposés scolaires : [https://redaction.wemantche.com/](https://redaction.wemantche.com/)
-- WhatsApp (7j/7) : [+229 01 49 48 98 71](https://wa.me/2290149489871)
-- E-mail : contact@wemantche.com
-- Facebook : [Page officielle WEMANTCHE](https://www.facebook.com/profile.php?id=61574055875056)
+- Site principal : [https://www.wemantche.com/](https://www.wemantche.com/)
+- Plateforme Wemantche Rédaction : [https://redaction.wemantche.com/](https://redaction.wemantche.com/)
+- Facebook officiel : [https://www.facebook.com/profile.php?id=61574055875056](https://www.facebook.com/profile.php?id=61574055875056)
 - Adresse : Cotonou, Bénin
