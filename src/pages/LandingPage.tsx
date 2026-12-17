@@ -828,19 +828,19 @@ export function LandingPage() {
                 {/* Inner Crisp White App Frame */}
                 <div className="rounded-[24px] sm:rounded-[30px] bg-white border border-[#E5EEFA] overflow-hidden shadow-[0_12px_36px_-18px_rgba(5,10,56,0.12)]">
                   {/* Top Bar Inside App Shell */}
-                  <div className="px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-full bg-[#F4F8FF] border border-[#DCE9FD] p-1 flex items-center justify-center shrink-0">
+                  <div className="px-5 sm:px-8 pt-7 pb-3 flex items-center justify-center">
+                    <div className="flex items-center justify-center gap-3.5">
+                      <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#F4F8FF] border border-[#DCE9FD] p-2 flex items-center justify-center shrink-0 shadow-xs">
                         <img
                           src="/assets/wemantche-logo.png"
                           alt="WEMANTCHE"
-                          width={20}
-                          height={20}
+                          width={40}
+                          height={40}
                           decoding="async"
                           className="w-full h-full object-contain"
                         />
                       </span>
-                      <span className="font-display font-bold text-sm text-[#050A38]">
+                      <span className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#050A38]">
                         WEMANTCHE
                       </span>
                     </div>
