@@ -1447,10 +1447,11 @@ export function LandingPage() {
           </div>
 
           {/* Bottom Oversized Signature Band with Official Logo & Brand Accents */}
-          <div className="relative pt-4 sm:pt-6 select-none overflow-hidden">
-            {/* Floating Cohesive WEMANTCHE Brand Accents over Wordmark */}
-            <div className="relative z-10 pointer-events-none max-w-6xl mx-auto px-6 sm:px-12 h-10 sm:h-14 flex items-end justify-between">
-              <div className="inline-flex items-center gap-2 -rotate-6 translate-y-4 sm:translate-y-6 bg-white rounded-2xl p-1.5 sm:p-2 border-2 border-[#050A38] shadow-[0_12px_24px_rgba(5,10,56,0.3)]">
+          <div className="relative pt-6 sm:pt-8 select-none overflow-hidden">
+            {/* Wordmark + Positioned Stickers Layer */}
+            <div className="relative pt-6 sm:pt-8">
+              {/* Sticker 1: Official WEMANTCHE Logo Stamp (Left) */}
+              <div className="pointer-events-none absolute z-10 left-[4%] sm:left-[7%] bottom-[16%] sm:bottom-[18%] -rotate-6 bg-white rounded-2xl p-1.5 sm:p-2 border-2 border-[#050A38] shadow-[0_12px_26px_rgba(5,10,56,0.32)]">
                 <img
                   src="/assets/wemantche-logo.png"
                   alt=""
@@ -1459,49 +1460,58 @@ export function LandingPage() {
                 />
               </div>
 
-              <div className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#38BDF8] text-[#050A38] border-2 border-white font-display text-xs font-extrabold rotate-12 translate-y-4 shadow-[0_10px_22px_rgba(5,10,56,0.28)]">
-                24–48h
+              {/* Sticker 2: Express 24-48h Double-Ring Clock Seal (Center-Left) */}
+              <div className="pointer-events-none absolute z-10 left-[29%] sm:left-[24%] top-0 sm:top-[2%] rotate-[9deg] w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full bg-gradient-to-br from-[#7DD3FC] to-[#38BDF8] text-[#050A38] border-[2.5px] border-white shadow-[0_12px_26px_rgba(5,10,56,0.34)] p-1 flex items-center justify-center">
+                <div className="w-full h-full rounded-full border border-dashed border-[#050A38]/35 flex flex-col items-center justify-center gap-0.5">
+                  <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5] text-[#050A38]" />
+                  <span className="font-display text-[9.5px] sm:text-[11px] font-extrabold leading-none tracking-tight whitespace-nowrap tabular-nums">
+                    24–48h
+                  </span>
+                </div>
               </div>
 
-              <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#059669] text-white border-2 border-white font-display text-[11px] sm:text-xs font-extrabold -rotate-6 translate-y-5 shadow-[0_10px_22px_rgba(5,10,56,0.28)]">
-                <Check className="w-3.5 h-3.5" />
+              {/* Sticker 3: ATS Resume Seal (Center) */}
+              <div className="pointer-events-none absolute z-10 right-[22%] sm:right-auto sm:left-[45%] bottom-[18%] sm:bottom-[22%] -rotate-6 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#059669] text-white border-[2.5px] border-white font-display text-[11px] sm:text-xs font-extrabold shadow-[0_12px_26px_rgba(5,10,56,0.32)] whitespace-nowrap">
+                <Check className="w-3.5 h-3.5 stroke-[2.75]" />
                 <span>CV ATS</span>
               </div>
 
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#050A38] text-white border-2 border-white font-display text-xs font-extrabold rotate-6 translate-y-3 shadow-[0_10px_22px_rgba(5,10,56,0.3)]">
+              {/* Sticker 4: Editorial Writing Badge (Upper-Right) */}
+              <div className="pointer-events-none hidden sm:inline-flex absolute z-10 right-[22%] top-[2%] rotate-[7deg] items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#050A38] text-white border-[2.5px] border-white font-display text-xs font-extrabold shadow-[0_12px_26px_rgba(5,10,56,0.34)] whitespace-nowrap">
                 <PenTool className="w-3.5 h-3.5 text-[#93C5FD]" />
                 <span>{isEn ? 'Writing' : 'Rédaction'}</span>
               </div>
 
-              <div className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#DBEAFE] text-[#050A38] border-2 border-white font-display text-[11px] sm:text-xs font-extrabold -rotate-6 translate-y-5 shadow-[0_10px_22px_rgba(5,10,56,0.28)]">
+              {/* Sticker 5: Business Quotes Badge (Right) */}
+              <div className="pointer-events-none hidden sm:inline-flex absolute z-10 right-[6%] bottom-[18%] -rotate-6 items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#DBEAFE] text-[#050A38] border-[2.5px] border-white font-display text-xs font-extrabold shadow-[0_12px_26px_rgba(5,10,56,0.3)] whitespace-nowrap">
                 <Receipt className="w-3.5 h-3.5 text-[#0B56A4]" />
                 <span>Devis FCFA</span>
               </div>
+
+              {/* Edge-to-Edge Solid Cream-White Wordmark */}
+              <svg
+                viewBox="0 0 1200 175"
+                className="w-full h-auto block translate-y-2 sm:translate-y-3"
+                role="img"
+                aria-label={t.brand.name}
+              >
+                <text
+                  x="50%"
+                  y="156"
+                  textAnchor="middle"
+                  fill="#F5F7FA"
+                  fontFamily="'Plus Jakarta Sans', sans-serif"
+                  fontWeight="800"
+                  fontSize="188"
+                  letterSpacing="-9"
+                >
+                  wemantche
+                </text>
+              </svg>
             </div>
 
-            {/* Edge-to-Edge Solid Cream-White Wordmark */}
-            <svg
-              viewBox="0 0 1200 175"
-              className="w-full h-auto block translate-y-2 sm:translate-y-3"
-              role="img"
-              aria-label={t.brand.name}
-            >
-              <text
-                x="50%"
-                y="156"
-                textAnchor="middle"
-                fill="#F5F7FA"
-                fontFamily="'Plus Jakarta Sans', sans-serif"
-                fontWeight="800"
-                fontSize="188"
-                letterSpacing="-9"
-              >
-                wemantche
-              </text>
-            </svg>
-
             {/* Bottom Corner Legal Badge */}
-            <div className="relative z-20 px-5 sm:px-8 pb-4 pt-1 flex flex-wrap items-center justify-between gap-3">
+            <div className="relative z-20 px-5 sm:px-8 pb-4 pt-2 flex flex-wrap items-center justify-between gap-3">
               <a
                 href="#faq"
                 className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-[11px] font-semibold transition-colors"
