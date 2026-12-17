@@ -144,20 +144,13 @@
 }
 
 .wm-luminous-canvas {
-  background-color: #1d64d8;
-  background-image:
-    radial-gradient(ellipse 68% 60% at 18% 12%, rgba(219, 234, 254, 0.72) 0%, rgba(147, 197, 253, 0.35) 38%, rgba(29, 100, 216, 0) 74%),
-    radial-gradient(ellipse 56% 52% at 86% 14%, rgba(191, 219, 254, 0.58) 0%, rgba(96, 165, 250, 0.24) 44%, rgba(11, 86, 164, 0) 78%),
-    radial-gradient(ellipse 75% 78% at 50% 68%, rgba(59, 130, 246, 0.85) 0%, rgba(11, 86, 164, 0.96) 58%, rgba(5, 10, 56, 0.96) 100%),
-    linear-gradient(155deg, #60a5fa 0%, #2563eb 36%, #0b56a4 74%, #050a38 100%);
+  background-color: #0b56a4;
+  background-image: linear-gradient(135deg, #0b56a4 0%, #1d4ed8 50%, #082a73 100%);
 }
 
 .wm-luminous-card {
-  background-color: #1f6feb;
-  background-image:
-    radial-gradient(ellipse 75% 65% at 14% 8%, rgba(219, 234, 254, 0.76) 0%, rgba(147, 197, 253, 0.28) 45%, rgba(31, 111, 235, 0) 76%),
-    radial-gradient(ellipse 70% 72% at 84% 88%, rgba(5, 10, 56, 0.42) 0%, rgba(11, 86, 164, 0.15) 50%, rgba(31, 111, 235, 0) 78%),
-    linear-gradient(140deg, #60a5fa 0%, #2563eb 42%, #0b56a4 100%);
+  background-color: #0b56a4;
+  background-image: linear-gradient(135deg, #0b56a4 0%, #1d4ed8 52%, #082a73 100%);
 }
 
 .wm-arch-grid {

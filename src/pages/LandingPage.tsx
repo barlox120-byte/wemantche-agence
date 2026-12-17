@@ -351,18 +351,9 @@ export function LandingPage() {
       </header>
 
       <main>
-        {/* SECTION 1: Framed Luminous Blue Glassmorphic Hero + Triptych UI Preview */}
+        {/* SECTION 1: Framed Pure Sapphire Blue Hero + Triptych UI Preview */}
         <section id="top" className="px-3 sm:px-5 pt-3 sm:pt-4">
-          <div className="max-w-7xl mx-auto relative overflow-hidden rounded-[28px] sm:rounded-[36px] wm-luminous-canvas text-white pt-24 sm:pt-28 pb-0 shadow-[0_32px_72px_-24px_rgba(11,86,164,0.38)]">
-            {/* Subtle Architectural Translucent Slabs in Background */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -left-16 w-96 h-96 rounded-[48px] rotate-12 bg-white/[0.08] border border-white/15"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-12 -right-20 w-[420px] h-[420px] rounded-[56px] -rotate-12 bg-white/[0.07] border border-white/15"
-            />
+          <div className="max-w-7xl mx-auto relative overflow-hidden rounded-[28px] sm:rounded-[36px] wm-luminous-canvas text-white border border-[#DBEAFE] pt-24 sm:pt-28 pb-0 shadow-[0_30px_70px_-24px_rgba(5,10,56,0.42)]">
 
             <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
               <div className="text-xs sm:text-[13px] font-medium text-white/90 tracking-wide wm-fade-up">
@@ -1167,21 +1158,12 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 8: Framed Luminous Blue Bottom CTA Banner (#contact) */}
-        <section id="contact" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        {/* SECTION 8: Framed Pure Sapphire Blue Bottom CTA Banner (#contact) */}
+        <section id="contact" className="scroll-mt-24 px-3 sm:px-5 py-8">
           <div
             data-reveal
-            className="wm-reveal relative overflow-hidden rounded-[28px] sm:rounded-[34px] wm-luminous-canvas text-white px-6 sm:px-14 py-14 sm:py-16 lg:py-20 text-center shadow-[0_32px_72px_-24px_rgba(11,86,164,0.4)]"
+            className="wm-reveal max-w-7xl mx-auto relative overflow-hidden rounded-[28px] sm:rounded-[36px] wm-luminous-canvas text-white border border-[#DBEAFE] px-6 sm:px-14 py-14 sm:py-16 lg:py-20 text-center shadow-[0_30px_70px_-24px_rgba(5,10,56,0.42)]"
           >
-            {/* Architectural Translucent Backdrop Slabs */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -left-16 w-72 h-72 rounded-[40px] rotate-12 bg-white/[0.08] border border-white/15"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -right-14 w-80 h-80 rounded-[44px] -rotate-12 bg-white/[0.07] border border-white/15"
-            />
 
             <div className="relative z-10 max-w-xl mx-auto">
               <h2
