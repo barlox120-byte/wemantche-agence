@@ -1268,105 +1268,145 @@ export function LandingPage() {
         </section>
       </main>
 
-      {/* SECTION 9: Clean Multi-Column Light Architectural Footer */}
-      <footer className="bg-[#F7F9FC] border-t border-[#E5EEFB] mt-12 text-[#050A38]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-            {/* Brand & Description */}
-            <div className="lg:col-span-5 space-y-5">
-              <p className="text-xs sm:text-sm text-[#4B5675] leading-relaxed max-w-sm">
-                {t.footer.description}
-              </p>
-              <a
-                href="#top"
-                className="inline-flex items-center gap-3 font-display text-xl font-extrabold tracking-tight text-[#050A38]"
-              >
-                <span className="w-10 h-10 rounded-full bg-[#0B56A4] text-white flex items-center justify-center shrink-0">
-                  <svg width="20" height="14" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                    <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#93C5FD" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <span>{t.brand.name}</span>
-              </a>
-            </div>
+      {/* SECTION 9: Branded Sapphire Footer with Oversized Signature & Real Logo */}
+      <footer className="bg-white px-3 sm:px-5 pt-6 pb-5 sm:pb-8">
+        <div className="max-w-7xl mx-auto relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#0B56A4] via-[#1D4ED8] to-[#082A73] text-white border border-[#DBEAFE] shadow-[0_30px_70px_-24px_rgba(5,10,56,0.42)]">
+          {/* Top Utility Header Row */}
+          <div className="px-6 sm:px-10 pt-5 sm:pt-7 pb-6 flex items-center justify-between gap-4 border-b border-white/15">
+            <a
+              href="#services"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-tight text-white hover:text-[#BAE6FD] transition-colors whitespace-nowrap"
+            >
+              <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-[#059669] text-white text-[10px] font-extrabold uppercase tracking-wider -rotate-3 shadow-sm">
+                {isEn ? 'Pro' : '3 Pôles'}
+              </span>
+              <span>{t.nav.services}</span>
+            </a>
 
-            {/* Divisions Links */}
-            <div className="lg:col-span-2 space-y-3">
-              <div className="font-display text-xs font-bold text-[#050A38]">
+            <a
+              href="#top"
+              className="inline-flex items-center gap-2.5 font-display text-base sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap group"
+            >
+              <span className="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-[0_6px_16px_rgba(5,10,56,0.28)] group-hover:scale-105 transition-transform shrink-0">
+                <img
+                  src="/assets/wemantche-logo.png"
+                  alt={`${t.brand.name} — ${t.brand.tagline}`}
+                  width={36}
+                  height={36}
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                />
+              </span>
+              <span>{t.brand.name}</span>
+            </a>
+
+            <a
+              href={t.footer.contactWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp WEMANTCHE"
+              className="w-9 h-9 rounded-full bg-white text-[#0B56A4] hover:bg-[#DBEAFE] flex items-center justify-center shadow-sm transition-colors shrink-0"
+            >
+              <MessageCircle className="w-4 h-4" />
+            </a>
+          </div>
+
+          {/* 3-Column Content Area */}
+          <div className="px-6 sm:px-10 pt-8 sm:pt-10 pb-8 sm:pb-12 grid grid-cols-1 md:grid-cols-3 gap-9 sm:gap-10">
+            {/* Column 1: Divisions & Packages */}
+            <div className="space-y-3.5">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-white text-[#050A38] text-[11px] font-extrabold tracking-tight shadow-sm">
                 {t.footer.polesTitle}
-              </div>
-              <ul className="space-y-2 text-xs font-medium text-[#4B5675]">
+              </span>
+              <ul className="space-y-1 text-lg sm:text-[21px] font-display font-extrabold tracking-tight leading-snug">
                 <li>
                   <a
                     href={REDACTION_PLATFORM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#0B56A4] transition-colors inline-flex items-center gap-1"
+                    className="hover:text-[#BAE6FD] transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>Wemantche Rédaction</span>
-                    <ArrowUpRight className="w-3 h-3" />
+                    <ArrowUpRight className="w-4 h-4 opacity-80" />
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-[#0B56A4] transition-colors">
+                  <a href="#services" className="hover:text-[#BAE6FD] transition-colors">
                     Wemantche CV
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-[#0B56A4] transition-colors">
+                  <a href="#services" className="hover:text-[#BAE6FD] transition-colors">
                     Wemantche Devis
                   </a>
                 </li>
-                <li>
-                  <a href="#agence" className="hover:text-[#0B56A4] transition-colors">
-                    {t.nav.offers}
-                  </a>
-                </li>
               </ul>
+              <div>
+                <a
+                  href="#agence"
+                  className="inline-block text-xs sm:text-sm font-medium text-[#BAE6FD] hover:text-white underline underline-offset-4 transition-colors"
+                >
+                  {isEn ? 'Compare FCFA packages' : 'Voir les formules FCFA'}
+                </a>
+              </div>
             </div>
 
-            {/* Agency Links */}
-            <div className="lg:col-span-2 space-y-3">
-              <div className="font-display text-xs font-bold text-[#050A38]">
-                {isEn ? 'Agency' : 'Agence'}
+            {/* Column 2: Office & Regional Reach */}
+            <div className="space-y-3.5">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-white text-[#050A38] text-[11px] font-extrabold tracking-tight shadow-sm">
+                {isEn ? 'Office & coverage' : 'Bureau & zones'}
+              </span>
+              <div className="font-display text-lg sm:text-[21px] font-extrabold tracking-tight leading-snug text-white">
+                <div>{t.footer.contactAddress}</div>
+                <div className="text-white/95">
+                  {isEn ? 'West Africa & Worldwide' : 'Afrique de l’Ouest & Monde'}
+                </div>
               </div>
-              <ul className="space-y-2 text-xs font-medium text-[#4B5675]">
-                <li>
-                  <a href="#methode" className="hover:text-[#0B56A4] transition-colors">
-                    {t.nav.method}
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="hover:text-[#0B56A4] transition-colors">
-                    {t.nav.faq}
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" className="hover:text-[#0B56A4] transition-colors">
-                    {isEn ? 'Contact' : 'Demander un devis'}
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${t.footer.contactEmail}`} className="hover:text-[#0B56A4] transition-colors">
-                    {t.footer.contactEmail}
-                  </a>
-                </li>
-              </ul>
+              <p className="text-xs text-[#DBEAFE] leading-relaxed max-w-xs">
+                {t.footer.coverageValue}
+              </p>
+              <div>
+                <a
+                  href="#methode"
+                  className="inline-block text-xs sm:text-sm font-medium text-white hover:text-[#BAE6FD] underline decoration-[#93C5FD] underline-offset-4 transition-colors"
+                >
+                  {isEn ? '24h–48h delivery method' : 'Méthode & livraison 24h–48h'}
+                </a>
+              </div>
             </div>
 
-            {/* Social Media & Language Switch */}
-            <div className="lg:col-span-3 space-y-4">
-              <div className="font-display text-xs font-bold text-[#050A38]">
-                {isEn ? 'Direct Channels' : 'Canaux directs'}
+            {/* Column 3: Direct Contact & Social Channels */}
+            <div className="space-y-3.5">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-white text-[#050A38] text-[11px] font-extrabold tracking-tight shadow-sm">
+                {isEn ? 'Contact' : 'Contact direct'}
+              </span>
+              <div className="font-display text-lg sm:text-[21px] font-extrabold tracking-tight leading-snug space-y-1">
+                <a
+                  href={`mailto:${t.footer.contactEmail}`}
+                  className="block hover:text-[#BAE6FD] transition-colors break-all"
+                >
+                  {t.footer.contactEmail}
+                </a>
+                <a
+                  href={t.footer.contactWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block hover:text-[#BAE6FD] transition-colors"
+                >
+                  {isEn ? 'Send us a WhatsApp*' : 'Écrire sur WhatsApp*'}
+                </a>
               </div>
-              <div className="flex items-center gap-2.5">
+              <p className="text-[11px] font-medium text-white/80">
+                *{t.footer.contactWhatsapp} ·{' '}
+                {isEn ? 'Reply under 24h, 7 days a week.' : 'Réponse sous 24h, 7j/7.'}
+              </p>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
                 <a
                   href={t.footer.contactWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="w-9 h-9 rounded-full bg-[#050A38] hover:bg-[#0B56A4] text-white flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#DBEAFE] text-[#0B56A4] flex items-center justify-center shadow-sm transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                 </a>
@@ -1375,14 +1415,14 @@ export function LandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t.footer.contactFacebookLabel}
-                  className="w-9 h-9 rounded-full bg-[#050A38] hover:bg-[#0B56A4] text-white flex items-center justify-center transition-colors font-display font-extrabold text-xs"
+                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#DBEAFE] text-[#0B56A4] flex items-center justify-center shadow-sm transition-colors font-display font-extrabold text-xs"
                 >
                   f
                 </a>
                 <a
                   href={`mailto:${t.footer.contactEmail}`}
                   aria-label={t.footer.contactEmail}
-                  className="w-9 h-9 rounded-full bg-[#050A38] hover:bg-[#0B56A4] text-white flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#DBEAFE] text-[#0B56A4] flex items-center justify-center shadow-sm transition-colors"
                 >
                   <Mail className="w-4 h-4" />
                 </a>
@@ -1391,28 +1431,87 @@ export function LandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Wemantche Rédaction"
-                  className="w-9 h-9 rounded-full bg-[#050A38] hover:bg-[#0B56A4] text-white flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#DBEAFE] text-[#0B56A4] flex items-center justify-center shadow-sm transition-colors"
                 >
                   <Globe className="w-4 h-4" />
                 </a>
-              </div>
-              <div className="flex items-center gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
-                  className="border border-[#CBD5E1] hover:border-[#0B56A4] hover:text-[#0B56A4] bg-white rounded-lg px-3 py-1.5 text-xs font-bold text-[#050A38] transition-colors cursor-pointer"
+                  className="h-8 px-3 rounded-lg bg-white/15 hover:bg-white text-white hover:text-[#050A38] border border-white/35 text-[11px] font-extrabold transition-colors cursor-pointer"
                 >
                   {locale === 'fr' ? 'FR / EN' : 'EN / FR'}
                 </button>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="border-t border-[#E5EEFB]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#6E7996]">
-            <span>WEMANTCHE · {t.footer.contactAddress}</span>
-            <span>{t.footer.copyright}</span>
+          {/* Bottom Oversized Signature Band with Official Logo & Brand Accents */}
+          <div className="relative pt-4 sm:pt-6 select-none overflow-hidden">
+            {/* Floating Cohesive WEMANTCHE Brand Accents over Wordmark */}
+            <div className="relative z-10 pointer-events-none max-w-6xl mx-auto px-6 sm:px-12 h-10 sm:h-14 flex items-end justify-between">
+              <div className="inline-flex items-center gap-2 -rotate-6 translate-y-4 sm:translate-y-6 bg-white rounded-2xl p-1.5 sm:p-2 border-2 border-[#050A38] shadow-[0_12px_24px_rgba(5,10,56,0.3)]">
+                <img
+                  src="/assets/wemantche-logo.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-7 h-7 sm:w-10 sm:h-10 object-contain"
+                />
+              </div>
+
+              <div className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#38BDF8] text-[#050A38] border-2 border-white font-display text-xs font-extrabold rotate-12 translate-y-4 shadow-[0_10px_22px_rgba(5,10,56,0.28)]">
+                24–48h
+              </div>
+
+              <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#059669] text-white border-2 border-white font-display text-[11px] sm:text-xs font-extrabold -rotate-6 translate-y-5 shadow-[0_10px_22px_rgba(5,10,56,0.28)]">
+                <Check className="w-3.5 h-3.5" />
+                <span>CV ATS</span>
+              </div>
+
+              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#050A38] text-white border-2 border-white font-display text-xs font-extrabold rotate-6 translate-y-3 shadow-[0_10px_22px_rgba(5,10,56,0.3)]">
+                <PenTool className="w-3.5 h-3.5 text-[#93C5FD]" />
+                <span>{isEn ? 'Writing' : 'Rédaction'}</span>
+              </div>
+
+              <div className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#DBEAFE] text-[#050A38] border-2 border-white font-display text-[11px] sm:text-xs font-extrabold -rotate-6 translate-y-5 shadow-[0_10px_22px_rgba(5,10,56,0.28)]">
+                <Receipt className="w-3.5 h-3.5 text-[#0B56A4]" />
+                <span>Devis FCFA</span>
+              </div>
+            </div>
+
+            {/* Edge-to-Edge Solid Cream-White Wordmark */}
+            <svg
+              viewBox="0 0 1200 175"
+              className="w-full h-auto block translate-y-2 sm:translate-y-3"
+              role="img"
+              aria-label={t.brand.name}
+            >
+              <text
+                x="50%"
+                y="156"
+                textAnchor="middle"
+                fill="#F5F7FA"
+                fontFamily="'Plus Jakarta Sans', sans-serif"
+                fontWeight="800"
+                fontSize="188"
+                letterSpacing="-9"
+              >
+                wemantche
+              </text>
+            </svg>
+
+            {/* Bottom Corner Legal Badge */}
+            <div className="relative z-20 px-5 sm:px-8 pb-4 pt-1 flex flex-wrap items-center justify-between gap-3">
+              <a
+                href="#faq"
+                className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-[11px] font-semibold transition-colors"
+              >
+                {t.nav.faq} · {t.footer.legalLinks.quality}
+              </a>
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#050A38] text-white text-[11px] font-semibold shadow-sm">
+                {t.footer.copyright}
+              </span>
+            </div>
           </div>
         </div>
       </footer>
