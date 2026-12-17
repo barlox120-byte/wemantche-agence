@@ -975,10 +975,10 @@ export function LandingPage() {
         </section>
 
         {/* SECTION 5: Editorial Directional Signpost Showcase (#methode) */}
-        <section id="methode" className="scroll-mt-24 px-3 sm:px-5 py-8 sm:py-10">
+        <section id="methode" className="scroll-mt-24 border-t border-[#EBF1FA] bg-white py-16 lg:py-24">
           <div
             data-reveal
-            className="wm-reveal max-w-7xl mx-auto relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-white border border-[#DCE8FA] shadow-[0_28px_72px_-32px_rgba(11,86,164,0.16)] px-5 sm:px-10 lg:px-14 pt-7 sm:pt-10 pb-10 sm:pb-12"
+            className="wm-reveal max-w-6xl mx-auto px-4 sm:px-6 relative"
           >
             {/* Top Editorial Perimeter Header */}
             <div className="flex items-center justify-between gap-4">
