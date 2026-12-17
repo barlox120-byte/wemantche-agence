@@ -1119,16 +1119,16 @@ export function LandingPage() {
               </p>
             </div>
 
-            <div data-reveal className="wm-reveal mt-12 sm:mt-16 flex flex-col gap-8 md:gap-4">
+            <div data-reveal className="wm-reveal mt-12 sm:mt-16 flex flex-col gap-12 md:gap-14">
               {/* Card 01 — Wemantche Rédaction (Left) */}
               <div className="relative md:w-[48%] md:mr-auto">
                 <article className="relative rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_20px_48px_-18px_rgba(11,86,164,0.18)] p-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300">
                   {/* Top Pin Tack */}
                   <span
                     aria-hidden="true"
-                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-[#60A5FA] to-[#0B56A4] ring-2 ring-white shadow-md z-10 flex items-center justify-center"
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-[#60A5FA] to-[#0B56A4] ring-[3px] ring-white shadow-[0_6px_14px_rgba(11,86,164,0.38)] z-10 flex items-center justify-center"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/80 -translate-x-0.5 -translate-y-0.5" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/85 -translate-x-0.5 -translate-y-0.5" />
                   </span>
 
                   <div className="rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
@@ -1162,40 +1162,64 @@ export function LandingPage() {
                     </div>
                   </div>
                 </article>
+              </div>
 
-                {/* Curved Dashed Arrow 01 -> 02 */}
+              {/* Card 02 — Wemantche CV (Right) */}
+              <div className="relative md:w-[48%] md:ml-auto">
+                {/* Desktop Curved Dashed Arrow from Card 01 right edge directly to Card 02 Top Pin */}
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 180 110"
+                  viewBox="0 0 240 120"
+                  preserveAspectRatio="xMaxYMax meet"
                   fill="none"
-                  className="pointer-events-none hidden md:block absolute left-full top-[54%] w-[28%] h-28 text-[#93C5FD]"
+                  className="pointer-events-none hidden md:block absolute -left-[8.5%] w-[58.5%] -top-[128px] h-[118px] z-20 overflow-visible"
                 >
                   <path
-                    d="M4 8 C 82 8, 92 94, 168 96"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeDasharray="5 5"
+                    d="M 2 16 C 142 16, 240 30, 240 112"
+                    stroke="#60A5FA"
+                    strokeWidth="2.2"
+                    strokeDasharray="6 5"
                     strokeLinecap="round"
                   />
                   <path
-                    d="M158 88 L170 96 L158 103"
-                    stroke="#0B56A4"
-                    strokeWidth="2"
+                    d="M 233 102 L 240 114 L 247 102"
+                    stroke="#1D4ED8"
+                    strokeWidth="2.4"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-              </div>
 
-              {/* Card 02 — Wemantche CV (Right) */}
-              <div className="relative md:w-[48%] md:ml-auto md:mt-4">
+                {/* Mobile Vertical Dashed Arrow directly to Card 02 Top Pin */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 38"
+                  fill="none"
+                  className="pointer-events-none md:hidden absolute left-1/2 -translate-x-1/2 -top-11 w-5 h-9 z-20 overflow-visible"
+                >
+                  <path
+                    d="M 10 2 L 10 34"
+                    stroke="#60A5FA"
+                    strokeWidth="2"
+                    strokeDasharray="4 4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M 5 28 L 10 35 L 15 28"
+                    stroke="#1D4ED8"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+
                 <article className="relative rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_20px_48px_-18px_rgba(79,70,229,0.18)] p-2 md:rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300">
                   {/* Top Pin Tack */}
                   <span
                     aria-hidden="true"
-                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-[#818CF8] to-[#1D4ED8] ring-2 ring-white shadow-md z-10 flex items-center justify-center"
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-[#818CF8] to-[#1D4ED8] ring-[3px] ring-white shadow-[0_6px_14px_rgba(29,78,216,0.38)] z-10 flex items-center justify-center"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/80 -translate-x-0.5 -translate-y-0.5" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/85 -translate-x-0.5 -translate-y-0.5" />
                   </span>
 
                   <div className="rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
@@ -1221,40 +1245,64 @@ export function LandingPage() {
                     </div>
                   </div>
                 </article>
+              </div>
 
-                {/* Curved Dashed Arrow 02 -> 03 */}
+              {/* Card 03 — Wemantche Devis (Left) */}
+              <div className="relative md:w-[48%] md:mr-auto">
+                {/* Desktop Curved Dashed Arrow from Card 02 left edge directly to Card 03 Top Pin */}
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 180 110"
+                  viewBox="0 0 240 120"
+                  preserveAspectRatio="xMinYMax meet"
                   fill="none"
-                  className="pointer-events-none hidden md:block absolute right-full top-[54%] w-[28%] h-28 text-[#93C5FD]"
+                  className="pointer-events-none hidden md:block absolute left-1/2 w-[58.5%] -top-[128px] h-[118px] z-20 overflow-visible"
                 >
                   <path
-                    d="M176 8 C 98 8, 88 94, 12 96"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeDasharray="5 5"
+                    d="M 238 16 C 98 16, 0 30, 0 112"
+                    stroke="#6EE7B7"
+                    strokeWidth="2.2"
+                    strokeDasharray="6 5"
                     strokeLinecap="round"
                   />
                   <path
-                    d="M22 88 L10 96 L22 103"
+                    d="M -7 102 L 0 114 L 7 102"
                     stroke="#059669"
-                    strokeWidth="2"
+                    strokeWidth="2.4"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-              </div>
 
-              {/* Card 03 — Wemantche Devis (Left) */}
-              <div className="relative md:w-[48%] md:mr-auto md:mt-4">
+                {/* Mobile Vertical Dashed Arrow directly to Card 03 Top Pin */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 38"
+                  fill="none"
+                  className="pointer-events-none md:hidden absolute left-1/2 -translate-x-1/2 -top-11 w-5 h-9 z-20 overflow-visible"
+                >
+                  <path
+                    d="M 10 2 L 10 34"
+                    stroke="#6EE7B7"
+                    strokeWidth="2"
+                    strokeDasharray="4 4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M 5 28 L 10 35 L 15 28"
+                    stroke="#059669"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+
                 <article className="relative rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_20px_48px_-18px_rgba(5,150,105,0.18)] p-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300">
                   {/* Top Pin Tack */}
                   <span
                     aria-hidden="true"
-                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-[#34D399] to-[#059669] ring-2 ring-white shadow-md z-10 flex items-center justify-center"
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-[#34D399] to-[#059669] ring-[3px] ring-white shadow-[0_6px_14px_rgba(5,150,105,0.38)] z-10 flex items-center justify-center"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/80 -translate-x-0.5 -translate-y-0.5" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/85 -translate-x-0.5 -translate-y-0.5" />
                   </span>
 
                   <div className="rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
