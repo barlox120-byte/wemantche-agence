@@ -995,21 +995,29 @@ export function LandingPage() {
               </p>
             </div>
 
-            <div data-reveal className="wm-reveal mt-12 sm:mt-16 flex flex-col gap-12 md:gap-14">
+            <div data-reveal className="wm-delivery-flow mt-12 sm:mt-16 flex flex-col gap-12 md:gap-14">
               {/* Card 01 — Wemantche Rédaction (Left) */}
-              <div className="relative md:w-[48%] md:mr-auto">
-                <article className="relative rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_20px_48px_-18px_rgba(11,86,164,0.18)] p-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300">
-                  {/* Top Pin Tack */}
+              <div className="wm-step-1 relative md:w-[48%] md:mr-auto">
+                <article className="group relative rounded-2xl bg-white border border-[#DCE9FD] hover:border-[#93C5FD] shadow-[0_20px_48px_-18px_rgba(11,86,164,0.18)] hover:shadow-[0_28px_60px_-18px_rgba(11,86,164,0.3)] p-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300 ease-out">
+                  {/* Top Pin Tack with Ambient Pulse Ring */}
                   <span
                     aria-hidden="true"
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-[#60A5FA] to-[#0B56A4] ring-[3px] ring-white shadow-[0_6px_14px_rgba(11,86,164,0.38)] z-10 flex items-center justify-center"
+                    className="wm-pin-ring pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[#60A5FA]/45 z-0"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-[#60A5FA] to-[#0B56A4] ring-[3px] ring-white shadow-[0_6px_14px_rgba(11,86,164,0.38)] z-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-white/85 -translate-x-0.5 -translate-y-0.5" />
                   </span>
 
-                  <div className="rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
+                  <div className="relative overflow-hidden rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#60A5FA] via-[#0B56A4] to-[#60A5FA] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+                    />
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-3xl font-extrabold text-[#0B56A4]/25 tabular-nums">
+                      <span className="font-display text-3xl font-extrabold text-[#0B56A4]/25 group-hover:text-[#0B56A4]/45 transition-colors tabular-nums">
                         01
                       </span>
                       <span className="text-[11px] font-semibold text-[#0B56A4]">
@@ -1033,7 +1041,7 @@ export function LandingPage() {
                         className="inline-flex items-center gap-1 hover:underline underline-offset-4"
                       >
                         <span>redaction.wemantche.com</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     </div>
                   </div>
@@ -1041,22 +1049,34 @@ export function LandingPage() {
               </div>
 
               {/* Card 02 — Wemantche CV (Right) */}
-              <div className="relative md:w-[48%] md:ml-auto">
+              <div className="wm-step-2 relative md:w-[48%] md:ml-auto">
                 {/* Desktop Curved Dashed Arrow from Card 01 right edge directly to Card 02 Top Pin */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 240 120"
                   preserveAspectRatio="xMaxYMax meet"
                   fill="none"
-                  className="pointer-events-none hidden md:block absolute -left-[8.5%] w-[58.5%] -top-[128px] h-[118px] z-20 overflow-visible"
+                  className="wm-flow-arrow-1 pointer-events-none hidden md:block absolute -left-[8.5%] w-[58.5%] -top-[128px] h-[118px] z-20 overflow-visible"
                 >
                   <path
+                    id="wm-flow-path-1"
                     d="M 2 16 C 142 16, 240 30, 240 112"
                     stroke="#60A5FA"
                     strokeWidth="2.2"
                     strokeDasharray="6 5"
                     strokeLinecap="round"
+                    className="wm-dash-flow"
                   />
+                  <circle r="6" fill="#60A5FA" opacity="0.28">
+                    <animateMotion dur="2.5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.42 0 0.58 1">
+                      <mpath href="#wm-flow-path-1" />
+                    </animateMotion>
+                  </circle>
+                  <circle r="3.2" fill="#1D4ED8">
+                    <animateMotion dur="2.5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.42 0 0.58 1">
+                      <mpath href="#wm-flow-path-1" />
+                    </animateMotion>
+                  </circle>
                   <path
                     d="M 233 102 L 240 114 L 247 102"
                     stroke="#1D4ED8"
@@ -1071,7 +1091,7 @@ export function LandingPage() {
                   aria-hidden="true"
                   viewBox="0 0 20 38"
                   fill="none"
-                  className="pointer-events-none md:hidden absolute left-1/2 -translate-x-1/2 -top-11 w-5 h-9 z-20 overflow-visible"
+                  className="wm-flow-arrow-1 pointer-events-none md:hidden absolute left-1/2 -translate-x-1/2 -top-11 w-5 h-9 z-20 overflow-visible"
                 >
                   <path
                     d="M 10 2 L 10 34"
@@ -1079,6 +1099,7 @@ export function LandingPage() {
                     strokeWidth="2"
                     strokeDasharray="4 4"
                     strokeLinecap="round"
+                    className="wm-dash-flow"
                   />
                   <path
                     d="M 5 28 L 10 35 L 15 28"
@@ -1089,18 +1110,26 @@ export function LandingPage() {
                   />
                 </svg>
 
-                <article className="relative rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_20px_48px_-18px_rgba(79,70,229,0.18)] p-2 md:rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300">
-                  {/* Top Pin Tack */}
+                <article className="group relative rounded-2xl bg-white border border-[#DCE9FD] hover:border-[#93C5FD] shadow-[0_20px_48px_-18px_rgba(79,70,229,0.18)] hover:shadow-[0_28px_60px_-18px_rgba(29,78,216,0.3)] p-2 md:rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300 ease-out">
+                  {/* Top Pin Tack with Staggered Pulse Ring */}
                   <span
                     aria-hidden="true"
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-[#818CF8] to-[#1D4ED8] ring-[3px] ring-white shadow-[0_6px_14px_rgba(29,78,216,0.38)] z-10 flex items-center justify-center"
+                    className="wm-pin-ring wm-pin-ring-delay-1 pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[#818CF8]/45 z-0"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-[#818CF8] to-[#1D4ED8] ring-[3px] ring-white shadow-[0_6px_14px_rgba(29,78,216,0.38)] z-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-white/85 -translate-x-0.5 -translate-y-0.5" />
                   </span>
 
-                  <div className="rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
+                  <div className="relative overflow-hidden rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#818CF8] via-[#1D4ED8] to-[#818CF8] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+                    />
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-3xl font-extrabold text-[#1D4ED8]/25 tabular-nums">
+                      <span className="font-display text-3xl font-extrabold text-[#1D4ED8]/25 group-hover:text-[#1D4ED8]/45 transition-colors tabular-nums">
                         02
                       </span>
                       <span className="text-[11px] font-semibold text-[#1D4ED8]">
@@ -1124,22 +1153,34 @@ export function LandingPage() {
               </div>
 
               {/* Card 03 — Wemantche Devis (Left) */}
-              <div className="relative md:w-[48%] md:mr-auto">
+              <div className="wm-step-3 relative md:w-[48%] md:mr-auto">
                 {/* Desktop Curved Dashed Arrow from Card 02 left edge directly to Card 03 Top Pin */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 240 120"
                   preserveAspectRatio="xMinYMax meet"
                   fill="none"
-                  className="pointer-events-none hidden md:block absolute left-1/2 w-[58.5%] -top-[128px] h-[118px] z-20 overflow-visible"
+                  className="wm-flow-arrow-2 pointer-events-none hidden md:block absolute left-1/2 w-[58.5%] -top-[128px] h-[118px] z-20 overflow-visible"
                 >
                   <path
+                    id="wm-flow-path-2"
                     d="M 238 16 C 98 16, 0 30, 0 112"
-                    stroke="#6EE7B7"
+                    stroke="#34D399"
                     strokeWidth="2.2"
                     strokeDasharray="6 5"
                     strokeLinecap="round"
+                    className="wm-dash-flow"
                   />
+                  <circle r="6" fill="#34D399" opacity="0.32">
+                    <animateMotion dur="2.5s" begin="0.8s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.42 0 0.58 1">
+                      <mpath href="#wm-flow-path-2" />
+                    </animateMotion>
+                  </circle>
+                  <circle r="3.2" fill="#059669">
+                    <animateMotion dur="2.5s" begin="0.8s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.42 0 0.58 1">
+                      <mpath href="#wm-flow-path-2" />
+                    </animateMotion>
+                  </circle>
                   <path
                     d="M -7 102 L 0 114 L 7 102"
                     stroke="#059669"
@@ -1154,14 +1195,15 @@ export function LandingPage() {
                   aria-hidden="true"
                   viewBox="0 0 20 38"
                   fill="none"
-                  className="pointer-events-none md:hidden absolute left-1/2 -translate-x-1/2 -top-11 w-5 h-9 z-20 overflow-visible"
+                  className="wm-flow-arrow-2 pointer-events-none md:hidden absolute left-1/2 -translate-x-1/2 -top-11 w-5 h-9 z-20 overflow-visible"
                 >
                   <path
                     d="M 10 2 L 10 34"
-                    stroke="#6EE7B7"
+                    stroke="#34D399"
                     strokeWidth="2"
                     strokeDasharray="4 4"
                     strokeLinecap="round"
+                    className="wm-dash-flow"
                   />
                   <path
                     d="M 5 28 L 10 35 L 15 28"
@@ -1172,18 +1214,26 @@ export function LandingPage() {
                   />
                 </svg>
 
-                <article className="relative rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_20px_48px_-18px_rgba(5,150,105,0.18)] p-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300">
-                  {/* Top Pin Tack */}
+                <article className="group relative rounded-2xl bg-white border border-[#DCE9FD] hover:border-[#6EE7B7] shadow-[0_20px_48px_-18px_rgba(5,150,105,0.18)] hover:shadow-[0_28px_60px_-18px_rgba(5,150,105,0.28)] p-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300 ease-out">
+                  {/* Top Pin Tack with Staggered Pulse Ring */}
                   <span
                     aria-hidden="true"
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-[#34D399] to-[#059669] ring-[3px] ring-white shadow-[0_6px_14px_rgba(5,150,105,0.38)] z-10 flex items-center justify-center"
+                    className="wm-pin-ring wm-pin-ring-delay-2 pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[#34D399]/45 z-0"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-[#34D399] to-[#059669] ring-[3px] ring-white shadow-[0_6px_14px_rgba(5,150,105,0.38)] z-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-white/85 -translate-x-0.5 -translate-y-0.5" />
                   </span>
 
-                  <div className="rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
+                  <div className="relative overflow-hidden rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#34D399] via-[#059669] to-[#34D399] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+                    />
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-3xl font-extrabold text-[#059669]/25 tabular-nums">
+                      <span className="font-display text-3xl font-extrabold text-[#059669]/25 group-hover:text-[#059669]/45 transition-colors tabular-nums">
                         03
                       </span>
                       <span className="text-[11px] font-semibold text-[#059669]">
