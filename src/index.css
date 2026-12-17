@@ -160,17 +160,26 @@
   background-size: 48px 48px;
 }
 
-.wm-fluted-editorial {
-  background-color: #050a38;
-  background-image:
-    radial-gradient(ellipse 36% 52% at 50% 48%, rgba(2, 6, 23, 0.72) 0%, rgba(5, 10, 56, 0) 76%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.06) 0px,
-      rgba(255, 255, 255, 0.01) 14px,
-      rgba(2, 6, 23, 0.24) 28px
-    ),
-    linear-gradient(180deg, #020617 0%, #050a38 36%, #0b56a4 68%, #3b82f6 82%, #93c5fd 92%, #dbeafe 100%);
+.wm-signpost-cobalt {
+  background-color: #0b56a4;
+  background-image: linear-gradient(155deg, #2563eb 0%, #1d4ed8 46%, #0b56a4 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -2px 0 rgba(5, 10, 56, 0.35),
+    0 18px 34px -12px rgba(11, 86, 164, 0.45);
+}
+
+.wm-steel-pole {
+  background-color: #94a3b8;
+  background-image: linear-gradient(
+    90deg,
+    #475569 0%,
+    #94a3b8 24%,
+    #f1f5f9 48%,
+    #cbd5e1 68%,
+    #475569 100%
+  );
+  box-shadow: inset 0 0 2px rgba(15, 23, 42, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

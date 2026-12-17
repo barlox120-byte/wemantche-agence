@@ -5,7 +5,6 @@ import {
   Briefcase,
   Check,
   Clock,
-  FileCheck2,
   FileText,
   Globe,
   Mail,
@@ -20,9 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
-import wemantcheWriterBlue from '../assets/images/wemantche_writer_blue_1797331339480.jpg';
 import editorialCareerSpecialist from '../assets/images/editorial_career_specialist_1797329791988.jpg';
-import wemantcheDevisEmerald from '../assets/images/wemantche_devis_emerald_1797423911244.jpg';
 
 type PoleId = 'redaction' | 'cv' | 'devis';
 type PackageId = 'redaction' | 'cv' | 'devis';
@@ -35,6 +32,7 @@ export function LandingPage() {
 
   const [activePoleId, setActivePoleId] = useState<PoleId>('cv');
   const [activePackId, setActivePackId] = useState<PackageId>('redaction');
+  const [activeSignPole, setActiveSignPole] = useState<PoleId>('redaction');
   const [openFaq, setOpenFaq] = useState<number | null>(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -49,9 +47,7 @@ export function LandingPage() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Image fallback state (Zero-Broken-Image Policy)
-  const [writerImgFailed, setWriterImgFailed] = useState(false);
   const [careerImgFailed, setCareerImgFailed] = useState(false);
-  const [devisImgFailed, setDevisImgFailed] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 16);
@@ -882,162 +878,281 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 5: Editorial Fluted-Glass Showcase (#methode) */}
+        {/* SECTION 5: Editorial Directional Signpost Showcase (#methode) */}
         <section id="methode" className="scroll-mt-24 px-3 sm:px-5 py-8 sm:py-10">
           <div
             data-reveal
-            className="wm-reveal max-w-7xl mx-auto relative overflow-hidden rounded-[28px] sm:rounded-[36px] wm-fluted-editorial text-white border border-[#DBEAFE] shadow-[0_32px_80px_-24px_rgba(5,10,56,0.48)] px-5 sm:px-10 lg:px-14 pt-7 sm:pt-9 pb-7 sm:pb-9"
+            className="wm-reveal max-w-7xl mx-auto relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-white border border-[#DCE8FA] shadow-[0_28px_72px_-32px_rgba(11,86,164,0.16)] px-5 sm:px-10 lg:px-14 pt-7 sm:pt-10 pb-10 sm:pb-12"
           >
             {/* Top Editorial Perimeter Header */}
-            <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 items-start gap-4 text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-white/80">
-              <div>
-                <div className="text-white">WEMANTCHE</div>
-                <div className="text-white/60">COTONOU · BÉNIN</div>
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/assets/wemantche-logo.png"
+                  alt="Logo WEMANTCHE"
+                  className="h-6 sm:h-7 w-auto object-contain"
+                />
+                <span className="font-display font-bold text-xs sm:text-sm tracking-tight text-[#050A38]">
+                  WEMANTCHE
+                </span>
               </div>
-              <div className="hidden sm:block text-center text-white/85">
-                {isEn ? 'TWO EXECUTION MODELS · ONE STANDARD' : 'HUMAIN & DIRECT · DEUX MODES D’EXÉCUTION'}
-              </div>
-              <div className="text-right">
-                <div className="text-white">RÉDACTION · CV · DEVIS</div>
-                <div className="text-[#BAE6FD]">{isEn ? '24–48H & INSTANT' : '24H–48H & IMMÉDIAT'}</div>
-              </div>
+              <span className="text-xs sm:text-sm font-medium text-[#4A5E7A] tabular-nums">
+                2026
+              </span>
             </div>
 
-            {/* Mid-Edge Editorial Side Anchors */}
-            <div
-              aria-hidden="true"
-              className="hidden lg:flex pointer-events-none absolute inset-x-10 top-1/2 -translate-y-1/2 items-center justify-between text-[10px] font-semibold tracking-[0.22em] uppercase text-white/55"
-            >
-              <span>{isEn ? 'HUMAN' : 'HUMAIN'}</span>
-              <span>{isEn ? 'ON-SITE' : 'EN DIRECT'}</span>
-            </div>
-
-            {/* Centerpiece Staggered Typography + Inline Rounded Image Capsules */}
-            <div className="relative z-10 max-w-5xl mx-auto py-12 sm:py-16 lg:py-20 flex flex-col items-center justify-center gap-3 sm:gap-4">
-              {/* Line 1: TEXTES HUMAINS + Capsule 1 + micro caption */}
-              <div className="w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-5">
-                <h2 className="font-display font-extrabold uppercase tracking-[-0.03em] leading-[0.95] text-white text-[1.45rem] sm:text-4xl lg:text-[3.35rem] sm:whitespace-nowrap text-center">
-                  {isEn ? 'HUMAN WRITING' : 'TEXTES HUMAINS'}
-                </h2>
-                <div className="w-24 sm:w-44 lg:w-56 h-8 sm:h-12 lg:h-14 rounded-full overflow-hidden border border-white/45 shadow-[0_14px_30px_rgba(2,6,23,0.45)] shrink-0 bg-[#0B56A4] flex items-center justify-center">
-                  {!writerImgFailed ? (
-                    <img
-                      src={wemantcheWriterBlue}
-                      alt="Wemantche Rédaction"
-                      width={224}
-                      height={56}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={() => setWriterImgFailed(true)}
-                      className="w-full h-full object-cover object-center"
-                    />
-                  ) : (
-                    <FileText className="w-5 h-5 text-white" />
-                  )}
-                </div>
-                <div className="hidden md:block text-[10px] font-semibold tracking-wider uppercase leading-tight text-white/80">
-                  <div>{isEn ? 'FIXED PRICES' : 'PRIX FIXES'}</div>
-                  <div className="text-[#BAE6FD]">24H – 48H</div>
-                </div>
-              </div>
-
-              {/* Line 2: micro caption + CV & DEVIS DIRECTS + Capsule 2 */}
-              <div className="w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-5">
-                <div className="hidden lg:block text-right text-[10px] font-semibold tracking-wider uppercase leading-tight text-white/80">
-                  <div>{isEn ? 'TASK CREDITS' : 'ACHAT DE CRÉDITS'}</div>
-                  <div className="text-[#BAE6FD]">{isEn ? 'CLIENT INPUTS' : 'DONNÉES CLIENT'}</div>
-                </div>
-                <div className="font-display font-extrabold uppercase tracking-[-0.03em] leading-[0.95] text-white text-[1.45rem] sm:text-4xl lg:text-[3.35rem] sm:whitespace-nowrap text-center">
-                  {isEn ? 'CV & QUOTES LIVE' : 'CV & DEVIS DIRECTS'}
-                </div>
-                <div className="w-24 sm:w-44 lg:w-56 h-8 sm:h-12 lg:h-14 rounded-full overflow-hidden border border-white/45 shadow-[0_14px_30px_rgba(2,6,23,0.45)] shrink-0 bg-[#1D4ED8] flex items-center justify-center">
-                  {!careerImgFailed ? (
-                    <img
-                      src={editorialCareerSpecialist}
-                      alt="Wemantche CV"
-                      width={224}
-                      height={56}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={() => setCareerImgFailed(true)}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <Briefcase className="w-5 h-5 text-white" />
-                  )}
-                </div>
-              </div>
-
-              {/* Line 3: Capsule 3 + LIVRÉS SUR SITE */}
-              <div className="w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-5">
-                <div className="w-24 sm:w-44 lg:w-56 h-8 sm:h-12 lg:h-14 rounded-full overflow-hidden border border-white/45 shadow-[0_14px_30px_rgba(2,6,23,0.45)] shrink-0 bg-[#059669] flex items-center justify-center">
-                  {!devisImgFailed ? (
-                    <img
-                      src={wemantcheDevisEmerald}
-                      alt="Wemantche Devis"
-                      width={224}
-                      height={56}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={() => setDevisImgFailed(true)}
-                      className="w-full h-full object-cover object-center"
-                    />
-                  ) : (
-                    <FileCheck2 className="w-5 h-5 text-white" />
-                  )}
-                </div>
-                <div className="font-display font-extrabold uppercase tracking-[-0.03em] leading-[0.95] text-white text-[1.45rem] sm:text-4xl lg:text-[3.35rem] sm:whitespace-nowrap text-center">
-                  {isEn ? 'SHIPPED ON SITE' : 'LIVRÉS SUR SITE'}
-                </div>
-              </div>
-
-              {/* Editorial Subtitle Underneath Composition */}
-              <p className="mt-2 text-center text-[10px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#DBEAFE]">
+            {/* Expressive Mixed Serif / Sans Editorial Headline */}
+            <div className="max-w-3xl mx-auto text-center mt-8 sm:mt-10">
+              <h2
+                className="font-display text-[1.95rem] sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight leading-[1.12] text-[#0B56A4]"
+                style={{ textWrap: 'balance' }}
+              >
+                {isEn ? (
+                  <>
+                    Working without clarity
+                    <br />
+                    is just{' '}
+                    <span
+                      className="italic font-normal"
+                      style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                    >
+                      costly guesswork
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Commander sans méthode
+                    <br />
+                    coûte{' '}
+                    <span
+                      className="italic font-normal"
+                      style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                    >
+                      temps &amp; crédibilité
+                    </span>
+                  </>
+                )}
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-[#050A38]/80 font-medium">
                 {isEn
-                  ? 'WEMANTCHE COPYWRITING / WEMANTCHE RESUMES / WEMANTCHE QUOTES'
-                  : 'WEMANTCHE RÉDACTION / WEMANTCHE CV / WEMANTCHE DEVIS'}
+                  ? 'Before you start, pick the exact WEMANTCHE direction you need.'
+                  : 'Avant de démarrer, choisissez la direction exacte adaptée à votre tâche.'}
               </p>
             </div>
 
-            {/* Bottom 3-Column Copywriting Credits Strip over Luminous Sky Horizon */}
-            <div className="relative z-10 max-w-4xl mx-auto p-4 sm:p-0 sm:pt-6 rounded-2xl sm:rounded-none bg-[#E0F2FE]/85 sm:bg-transparent backdrop-blur-sm sm:backdrop-blur-none grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-center sm:text-left">
-              <div>
-                <div className="text-[10px] font-extrabold tracking-widest uppercase text-[#050A38]/75">
-                  Wemantche Rédaction
+            {/* Centerpiece: Interactive 3-Way Cobalt Signpost on Brushed Steel Pole */}
+            <div className="relative mx-auto mt-10 sm:mt-12 max-w-[330px] sm:max-w-[490px] flex flex-col items-center">
+              {/* Central vertical steel pole shaft behind signs */}
+              <div
+                aria-hidden="true"
+                className="wm-steel-pole w-5 sm:w-6 h-[270px] sm:h-[340px] rounded-t-full relative flex flex-col items-center"
+              />
+
+              {/* Stacked Angled Directional Plaques */}
+              <div className="relative z-10 -mt-[262px] sm:-mt-[330px] w-full flex flex-col items-center">
+                {/* Sign 1: Wemantche Rédaction (tilted right-downward) */}
+                <button
+                  type="button"
+                  onClick={() => setActiveSignPole('redaction')}
+                  aria-pressed={activeSignPole === 'redaction'}
+                  className={`w-[285px] sm:w-[440px] min-h-[58px] sm:min-h-[72px] wm-signpost-cobalt rounded-xl border px-5 sm:px-7 py-3 sm:py-3.5 text-white flex items-center justify-between gap-4 rotate-[4.5deg] sm:rotate-[5.5deg] -translate-x-2 sm:-translate-x-4 transition-transform duration-200 hover:scale-[1.02] cursor-pointer ${
+                    activeSignPole === 'redaction'
+                      ? 'border-white/80 ring-2 ring-[#93C5FD] ring-offset-2 ring-offset-white'
+                      : 'border-white/25'
+                  }`}
+                >
+                  <div className="text-left min-w-0">
+                    <div className="font-display font-medium text-base sm:text-xl tracking-tight leading-tight truncate">
+                      Wemantche Rédaction
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-[#DBEAFE] truncate mt-0.5">
+                      {isEn ? 'Human writers · Fixed price · 24–48h' : 'Humains · Prix fixe · 24–48h'}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                    <span aria-hidden="true" className="w-px h-8 sm:h-10 bg-white/40" />
+                    <span
+                      aria-hidden="true"
+                      className="w-0 h-0 border-y-[8px] sm:border-y-[10px] border-y-transparent border-l-[13px] sm:border-l-[16px] border-l-white"
+                    />
+                  </div>
+                </button>
+
+                {/* Metallic Clamp 1 */}
+                <div
+                  aria-hidden="true"
+                  className="wm-steel-pole w-14 sm:w-16 h-4 sm:h-5 rounded-sm border border-[#64748B]/60 flex items-center justify-between px-1.5 my-1 rotate-[1deg]"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#334155] border border-white/60" />
+                  <span className="w-2 h-2 rounded-full bg-[#334155] border border-white/60" />
                 </div>
-                <p className="mt-1 text-xs font-bold text-[#050A38] leading-snug">
-                  {isEn
-                    ? 'Written by real human specialists at fixed prices, delivered in 24–48h.'
-                    : 'Rédigé par de vrais humains à prix fixe, livré en 24–48h.'}
-                </p>
-              </div>
-              <div>
-                <div className="text-[10px] font-extrabold tracking-widest uppercase text-[#050A38]/75">
-                  Wemantche CV
+
+                {/* Sign 2: Wemantche CV (tilted right-upward) */}
+                <button
+                  type="button"
+                  onClick={() => setActiveSignPole('cv')}
+                  aria-pressed={activeSignPole === 'cv'}
+                  className={`w-[285px] sm:w-[440px] min-h-[58px] sm:min-h-[72px] wm-signpost-cobalt rounded-xl border px-5 sm:px-7 py-3 sm:py-3.5 text-white flex items-center justify-between gap-4 -rotate-[4.5deg] sm:-rotate-[5.5deg] translate-x-2.5 sm:translate-x-5 transition-transform duration-200 hover:scale-[1.02] cursor-pointer ${
+                    activeSignPole === 'cv'
+                      ? 'border-white/80 ring-2 ring-[#93C5FD] ring-offset-2 ring-offset-white'
+                      : 'border-white/25'
+                  }`}
+                >
+                  <div className="text-left min-w-0">
+                    <div className="font-display font-medium text-base sm:text-xl tracking-tight leading-tight truncate">
+                      Wemantche CV
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-[#DBEAFE] truncate mt-0.5">
+                      {isEn ? 'Task credits · Built live on site' : 'Crédits · Généré en direct sur le site'}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                    <span aria-hidden="true" className="w-px h-8 sm:h-10 bg-white/40" />
+                    <span
+                      aria-hidden="true"
+                      className="w-0 h-0 border-y-[8px] sm:border-y-[10px] border-y-transparent border-l-[13px] sm:border-l-[16px] border-l-white"
+                    />
+                  </div>
+                </button>
+
+                {/* Metallic Clamp 2 */}
+                <div
+                  aria-hidden="true"
+                  className="wm-steel-pole w-14 sm:w-16 h-4 sm:h-5 rounded-sm border border-[#64748B]/60 flex items-center justify-between px-1.5 my-1 -rotate-[1deg]"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#334155] border border-white/60" />
+                  <span className="w-2 h-2 rounded-full bg-[#334155] border border-white/60" />
                 </div>
-                <p className="mt-1 text-xs font-bold text-[#050A38] leading-snug">
-                  {isEn
-                    ? 'Credit-based tasks built directly on site and shipped with your details.'
-                    : 'Par crédits · CV ATS généré sur le site avec vos données et livré aussitôt.'}
-                </p>
-              </div>
-              <div>
-                <div className="text-[10px] font-extrabold tracking-widest uppercase text-[#050A38]/75">
-                  Wemantche Devis
+
+                {/* Sign 3: Wemantche Devis (tilted right-downward) */}
+                <button
+                  type="button"
+                  onClick={() => setActiveSignPole('devis')}
+                  aria-pressed={activeSignPole === 'devis'}
+                  className={`w-[285px] sm:w-[440px] min-h-[58px] sm:min-h-[72px] wm-signpost-cobalt rounded-xl border px-5 sm:px-7 py-3 sm:py-3.5 text-white flex items-center justify-between gap-4 rotate-[3.5deg] sm:rotate-[4.5deg] -translate-x-1.5 sm:-translate-x-3 transition-transform duration-200 hover:scale-[1.02] cursor-pointer ${
+                    activeSignPole === 'devis'
+                      ? 'border-white/80 ring-2 ring-[#93C5FD] ring-offset-2 ring-offset-white'
+                      : 'border-white/25'
+                  }`}
+                >
+                  <div className="text-left min-w-0">
+                    <div className="font-display font-medium text-base sm:text-xl tracking-tight leading-tight truncate">
+                      Wemantche Devis
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-[#DBEAFE] truncate mt-0.5">
+                      {isEn ? 'Task credits · Instant PDF quote' : 'Crédits · Devis prêt à signer'}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                    <span aria-hidden="true" className="w-px h-8 sm:h-10 bg-white/40" />
+                    <span
+                      aria-hidden="true"
+                      className="w-0 h-0 border-y-[8px] sm:border-y-[10px] border-y-transparent border-l-[13px] sm:border-l-[16px] border-l-white"
+                    />
+                  </div>
+                </button>
+
+                {/* Base Clamp & Pole Shadow */}
+                <div
+                  aria-hidden="true"
+                  className="wm-steel-pole w-14 sm:w-16 h-4 rounded-sm border border-[#64748B]/60 flex items-center justify-between px-1.5 mt-1"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#334155] border border-white/60" />
+                  <span className="w-2 h-2 rounded-full bg-[#334155] border border-white/60" />
                 </div>
-                <p className="mt-1 text-xs font-bold text-[#050A38] leading-snug">
-                  {isEn
-                    ? 'Credit-based quotes & proformas compiled live, ready to sign immediately.'
-                    : 'Par crédits · Devis compilé en direct sur le site et livré prêt à signer.'}
-                </p>
+                <div
+                  aria-hidden="true"
+                  className="w-24 h-2.5 mt-10 sm:mt-12 rounded-full bg-[#050A38]/12 blur-sm"
+                />
               </div>
             </div>
 
-            {/* Bottom Horizon Baseline */}
-            <div className="relative z-10 mt-6 pt-3 border-t border-[#050A38]/15 text-center text-[10px] font-bold tracking-[0.2em] uppercase text-[#050A38]/85">
-              {isEn
-                ? 'PDF HD & WORD (.DOCX) / BENIN · WEST AFRICA · WORLDWIDE'
-                : 'PDF HD & WORD (.DOCX) / BÉNIN · AFRIQUE DE L’OUEST · INTERNATIONAL'}
+            {/* Clean 3-Pole Execution Breakdown */}
+            <div className="mt-8 sm:mt-10 pt-7 border-t border-[#E5EEFA] grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+              {[
+                {
+                  id: 'redaction' as PoleId,
+                  index: '01.',
+                  title: 'Wemantche Rédaction',
+                  meta: isEn ? 'Human team · Fixed prices · 24–48h' : 'Rédacteurs humains · Prix fixe · 24–48h',
+                  desc: isEn
+                    ? 'Written and proofread by real human specialists at transparent fixed prices, delivered in Word and HD PDF.'
+                    : 'Rédigé et relu par de vrais rédacteurs humains à prix fixe, livré en Word et PDF haute définition.',
+                  actionLabel: isEn ? 'Open Redaction' : 'Commander sur Rédaction',
+                  href: REDACTION_PLATFORM_URL,
+                },
+                {
+                  id: 'cv' as PoleId,
+                  index: '02.',
+                  title: 'Wemantche CV',
+                  meta: isEn ? 'Task credits · On-site generation · Instant' : 'Crédits par tâche · Généré sur site · Immédiat',
+                  desc: isEn
+                    ? 'Purchase credits per task, enter your career data directly on site, and download your ATS resume immediately.'
+                    : 'Achetez des crédits par tâche, saisissez votre parcours sur le site et téléchargez votre CV ATS aussitôt.',
+                  actionLabel: isEn ? 'Configure CV credits' : 'Configurer mes crédits CV',
+                  href: null,
+                },
+                {
+                  id: 'devis' as PoleId,
+                  index: '03.',
+                  title: 'Wemantche Devis',
+                  meta: isEn ? 'Task credits · Built live · Ready to sign' : 'Crédits par tâche · Compilé sur site · Immédiat',
+                  desc: isEn
+                    ? 'Use task credits to enter your client line items on site and generate a clean, ready-to-sign PDF quote.'
+                    : 'Achetez des crédits par tâche, entrez vos lignes chiffrées sur le site et générez votre devis prêt à signer.',
+                  actionLabel: isEn ? 'Configure quote credits' : 'Configurer mes crédits Devis',
+                  href: null,
+                },
+              ].map((pole) => {
+                const isSelected = activeSignPole === pole.id;
+                return (
+                  <div
+                    key={pole.id}
+                    className={`rounded-2xl p-5 border transition-colors ${
+                      isSelected
+                        ? 'bg-[#F4F8FF] border-[#0B56A4]/35'
+                        : 'bg-white border-[#E5EEFA]'
+                    }`}
+                  >
+                    <div className="text-xs font-medium text-[#4A5E7A]">
+                      {pole.meta}
+                    </div>
+                    <h3 className="mt-1.5 font-display text-lg font-bold text-[#050A38]">
+                      <span className="text-[#0B56A4] mr-1.5 tabular-nums">{pole.index}</span>
+                      {pole.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#3B4E68] leading-relaxed">
+                      {pole.desc}
+                    </p>
+                    <div className="mt-4">
+                      {pole.href ? (
+                        <a
+                          href={pole.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 min-h-[40px] text-xs sm:text-sm font-semibold text-[#0B56A4] hover:underline whitespace-nowrap"
+                        >
+                          <span>{pole.actionLabel}</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActivePoleId(pole.id);
+                            setActivePackId(pole.id);
+                            document.getElementById('agence')?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                          className="inline-flex items-center gap-1.5 min-h-[40px] text-xs sm:text-sm font-semibold text-[#0B56A4] hover:underline whitespace-nowrap cursor-pointer"
+                        >
+                          <span>{pole.actionLabel}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
