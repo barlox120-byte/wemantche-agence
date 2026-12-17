@@ -890,11 +890,11 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 5: Hub-and-Spoke Visual Execution Workflow (#methode) */}
+        {/* SECTION 5: Dual-Workflow Hub-and-Spoke Section (#methode) */}
         <section id="methode" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#EBF1FA]">
           <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
             <div className="text-xs font-semibold text-[#0B56A4]">
-              {isEn ? 'Structured 4-step workflow' : 'Méthode en 4 étapes maîtrisées'}
+              {isEn ? 'Tailored workflow per pole' : 'Un fonctionnement adapté à chaque pôle'}
             </div>
             <h2
               className="mt-2 font-display text-3xl sm:text-4xl lg:text-[2.55rem] font-bold tracking-tight text-[#050A38] leading-[1.14]"
@@ -902,16 +902,20 @@ export function LandingPage() {
             >
               {isEn ? (
                 <>
-                  Your files in <span className="text-[#0B56A4]">expert hands</span> always
+                  Human writers for Rédaction,{' '}
+                  <span className="text-[#0B56A4]">direct on-site creation</span> for CV &amp; Quotes
                 </>
               ) : (
                 <>
-                  Vos documents entre des <span className="text-[#0B56A4]">mains expertes</span>
+                  Rédaction humaine dédiée,{' '}
+                  <span className="text-[#0B56A4]">CV &amp; Devis créés en direct</span> sur le site
                 </>
               )}
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#4B5675]">
-              {t.howItWorks.subtitle}
+              {isEn
+                ? 'Wemantche Rédaction connects your brief to real human writers, while Wemantche CV and Wemantche Devis generate and deliver your files directly on site from your client details.'
+                : 'Wemantche Rédaction travaille avec de vrais rédacteurs humains, tandis que Wemantche CV et Wemantche Devis sont générés directement sur le site et livrés aussitôt avec vos propres données.'}
             </p>
           </div>
 
@@ -929,107 +933,171 @@ export function LandingPage() {
               <path d="M630 190 H570 V125 H535" stroke="currentColor" strokeWidth="1.5" />
             </svg>
 
-            {/* Left Column: Steps 01 & 02 */}
+            {/* Left Column: Wemantche Rédaction — 100% Human Writers */}
             <div className="lg:col-span-4 space-y-5 relative z-10">
-              {t.howItWorks.steps.slice(0, 2).map((step) => (
-                <div
-                  key={step.number}
-                  className="rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_12px_30px_-14px_rgba(11,86,164,0.14)] p-4 flex items-start gap-3.5"
-                >
-                  {!writerImgFailed ? (
-                    <img
-                      src={wemantcheWriterBlue}
-                      alt={step.title}
-                      width={40}
-                      height={40}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={() => setWriterImgFailed(true)}
-                      className="w-10 h-10 rounded-full object-cover border border-[#DCE9FD] shrink-0"
-                    />
-                  ) : (
-                    <span className="w-10 h-10 rounded-full bg-[#EFF6FE] text-[#0B56A4] font-display font-bold text-xs flex items-center justify-center shrink-0">
-                      {step.number}
-                    </span>
-                  )}
-                  <div className="space-y-1">
-                    <div className="text-xs font-bold text-[#0B56A4] tabular-nums">{step.number}</div>
-                    <h3 className="font-display text-sm font-bold text-[#050A38]">{step.title}</h3>
-                    <p className="text-xs text-[#4B5675] leading-relaxed">{step.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Center Hub: WEMANTCHE Quality Core Card */}
-            <div className="lg:col-span-4 relative z-10">
-              <div className="rounded-[26px] bg-white border border-[#DCE9FD] shadow-[0_28px_64px_-18px_rgba(11,86,164,0.22)] p-6 space-y-5">
-                <div className="flex items-center gap-3 pb-4 border-b border-[#EBF1FA]">
-                  <span className="w-10 h-10 rounded-full bg-[#050A38] text-white flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-5 h-5" />
+              <div className="rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_12px_30px_-14px_rgba(11,86,164,0.14)] p-4 flex items-start gap-3.5">
+                {!writerImgFailed ? (
+                  <img
+                    src={wemantcheWriterBlue}
+                    alt="Wemantche Rédaction"
+                    width={40}
+                    height={40}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setWriterImgFailed(true)}
+                    className="w-10 h-10 rounded-full object-cover border border-[#DCE9FD] shrink-0"
+                  />
+                ) : (
+                  <span className="w-10 h-10 rounded-full bg-[#EFF6FE] text-[#0B56A4] flex items-center justify-center shrink-0">
+                    <PenTool className="w-4 h-4" />
                   </span>
-                  <div>
-                    <div className="font-display text-sm font-bold text-[#050A38]">Studio WEMANTCHE</div>
-                    <div className="text-xs text-[#4B5675]">
-                      {isEn ? '100% human senior review' : 'Contrôle qualité 100 % humain'}
-                    </div>
+                )}
+                <div className="space-y-1">
+                  <div className="text-xs font-bold text-[#0B56A4]">
+                    Wemantche Rédaction · 01
                   </div>
+                  <h3 className="font-display text-sm font-bold text-[#050A38]">
+                    {isEn ? 'Send brief at a fixed price' : 'Commande au prix fixe'}
+                  </h3>
+                  <p className="text-xs text-[#4B5675] leading-relaxed">
+                    {isEn
+                      ? 'Submit your subject (school paper, article, web page, or formal letter) at a transparent upfront rate.'
+                      : 'Envoyez votre sujet (exposé scolaire, article, texte web ou courrier) avec un tarif fixe connu d’avance.'}
+                  </p>
                 </div>
+              </div>
 
-                <div>
-                  <div className="text-xs text-[#6E7996]">
-                    {isEn ? 'Guaranteed standard turnaround' : 'Délai moyen garanti'}
+              <div className="rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_12px_30px_-14px_rgba(11,86,164,0.14)] p-4 flex items-start gap-3.5">
+                <span className="w-10 h-10 rounded-full bg-[#EFF6FE] text-[#0B56A4] flex items-center justify-center shrink-0">
+                  <PenTool className="w-4 h-4" />
+                </span>
+                <div className="space-y-1">
+                  <div className="text-xs font-bold text-[#0B56A4]">
+                    {isEn ? 'Human writers · 02' : 'Rédacteurs humains · 02'}
                   </div>
-                  <div className="font-display text-3xl font-extrabold text-[#050A38] tabular-nums mt-0.5">
-                    24h – 48h
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#F4F8FF] border border-[#E2ECFD] p-3">
-                    <div className="text-[11px] text-[#4B5675]">Formats</div>
-                    <div className="text-xs font-bold text-[#050A38] mt-0.5">PDF &amp; Word</div>
-                  </div>
-                  <div className="rounded-xl bg-[#ECFDF5] border border-[#C3EEDB] p-3">
-                    <div className="text-[11px] text-[#059669]">{isEn ? 'Revisions' : 'Retouches'}</div>
-                    <div className="text-xs font-bold text-[#050A38] mt-0.5">
-                      {isEn ? 'Included' : 'Incluses'}
-                    </div>
-                  </div>
+                  <h3 className="font-display text-sm font-bold text-[#050A38]">
+                    {isEn ? 'Crafted & reviewed by humans' : 'Rédigé & relu par des humains'}
+                  </h3>
+                  <p className="text-xs text-[#4B5675] leading-relaxed">
+                    {isEn
+                      ? 'Dedicated human writers research, draft, and proofread your document for 24–48h delivery.'
+                      : 'Une équipe de vrais rédacteurs structure, rédige et relit votre document pour une livraison sous 24–48h.'}
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Steps 03 & 04 */}
-            <div className="lg:col-span-4 space-y-5 relative z-10">
-              {t.howItWorks.steps.slice(2, 4).map((step) => (
-                <div
-                  key={step.number}
-                  className="rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_12px_30px_-14px_rgba(11,86,164,0.14)] p-4 flex items-start gap-3.5"
-                >
-                  {!devisImgFailed ? (
+            {/* Center Hub: WEMANTCHE Dual-Track Core Card */}
+            <div className="lg:col-span-4 relative z-10">
+              <div className="rounded-[26px] bg-white border border-[#DCE9FD] shadow-[0_28px_64px_-18px_rgba(11,86,164,0.22)] p-6 space-y-5">
+                <div className="flex items-center gap-3 pb-4 border-b border-[#EBF1FA]">
+                  <span className="w-10 h-10 rounded-full bg-white border border-[#DCE9FD] p-1.5 flex items-center justify-center shrink-0 shadow-xs">
                     <img
-                      src={wemantcheDevisEmerald}
-                      alt={step.title}
-                      width={40}
-                      height={40}
+                      src="/assets/wemantche-logo.png"
+                      alt="WEMANTCHE"
+                      width={28}
+                      height={28}
                       decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={() => setDevisImgFailed(true)}
-                      className="w-10 h-10 rounded-full object-cover border border-[#DCE9FD] shrink-0"
+                      className="w-full h-full object-contain"
                     />
-                  ) : (
-                    <span className="w-10 h-10 rounded-full bg-[#ECFDF5] text-[#059669] font-display font-bold text-xs flex items-center justify-center shrink-0">
-                      {step.number}
-                    </span>
-                  )}
-                  <div className="space-y-1">
-                    <div className="text-xs font-bold text-[#0B56A4] tabular-nums">{step.number}</div>
-                    <h3 className="font-display text-sm font-bold text-[#050A38]">{step.title}</h3>
-                    <p className="text-xs text-[#4B5675] leading-relaxed">{step.description}</p>
+                  </span>
+                  <div>
+                    <div className="font-display text-sm font-bold text-[#050A38]">
+                      {isEn ? 'WEMANTCHE Ecosystem' : 'Écosystème WEMANTCHE'}
+                    </div>
+                    <div className="text-xs text-[#4B5675]">
+                      {isEn ? '2 execution modes, 1 standard' : 'Humain ou instantané selon le pôle'}
+                    </div>
                   </div>
                 </div>
-              ))}
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-xl bg-[#F4F8FF] border border-[#CFE1FD] p-3">
+                    <div className="text-[11px] font-semibold text-[#0B56A4]">
+                      {isEn ? 'Human Rédaction' : 'Rédaction humaine'}
+                    </div>
+                    <div className="font-display text-lg font-extrabold text-[#050A38] tabular-nums mt-0.5">
+                      24h – 48h
+                    </div>
+                    <div className="text-[11px] text-[#4B5675] mt-0.5">
+                      {isEn ? 'Fixed rates' : 'Prix fixes'}
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl bg-[#ECFDF5] border border-[#C3EEDB] p-3">
+                    <div className="text-[11px] font-semibold text-[#059669]">
+                      {isEn ? 'CV & Quotes' : 'CV & Devis sur site'}
+                    </div>
+                    <div className="font-display text-lg font-extrabold text-[#050A38] mt-0.5">
+                      {isEn ? 'Instant' : 'Direct'}
+                    </div>
+                    <div className="text-[11px] text-[#4B5675] mt-0.5">
+                      {isEn ? 'With your data' : 'Avec vos données'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-[#F8FAFF] border border-[#E2ECFD] px-3.5 py-2.5 flex items-center justify-between text-xs">
+                  <span className="text-[#4B5675] font-medium">
+                    {isEn ? 'Output formats' : 'Formats livrés'}
+                  </span>
+                  <span className="font-bold text-[#050A38]">PDF HD &amp; Word</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Wemantche CV & Devis — Built Directly On Site */}
+            <div className="lg:col-span-4 space-y-5 relative z-10">
+              <div className="rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_12px_30px_-14px_rgba(11,86,164,0.14)] p-4 flex items-start gap-3.5">
+                <span className="w-10 h-10 rounded-full bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center shrink-0">
+                  <Briefcase className="w-4 h-4" />
+                </span>
+                <div className="space-y-1">
+                  <div className="text-xs font-bold text-[#4F46E5]">
+                    {isEn ? 'CV & Quotes on site · 01' : 'CV & Devis sur site · 01'}
+                  </div>
+                  <h3 className="font-display text-sm font-bold text-[#050A38]">
+                    {isEn ? 'Use credits & fill your data' : 'Utilisez vos crédits & saisissez vos données'}
+                  </h3>
+                  <p className="text-xs text-[#4B5675] leading-relaxed">
+                    {isEn
+                      ? 'Purchase credits and enter your career details or quote items directly in our online builder.'
+                      : 'Achetez vos crédits et saisissez directement en ligne les informations de votre profil ou de votre devis.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_12px_30px_-14px_rgba(11,86,164,0.14)] p-4 flex items-start gap-3.5">
+                {!devisImgFailed ? (
+                  <img
+                    src={wemantcheDevisEmerald}
+                    alt="Livraison directe CV et Devis"
+                    width={40}
+                    height={40}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setDevisImgFailed(true)}
+                    className="w-10 h-10 rounded-full object-cover border border-[#C3EEDB] shrink-0"
+                  />
+                ) : (
+                  <span className="w-10 h-10 rounded-full bg-[#ECFDF5] text-[#059669] flex items-center justify-center shrink-0">
+                    <FileCheck2 className="w-4 h-4" />
+                  </span>
+                )}
+                <div className="space-y-1">
+                  <div className="text-xs font-bold text-[#059669]">
+                    {isEn ? 'Direct delivery · 02' : 'Livraison directe · 02'}
+                  </div>
+                  <h3 className="font-display text-sm font-bold text-[#050A38]">
+                    {isEn ? 'Generated & delivered immediately' : 'Généré et livré immédiatement'}
+                  </h3>
+                  <p className="text-xs text-[#4B5675] leading-relaxed">
+                    {isEn
+                      ? 'Your ATS resume or proforma quote is compiled directly on site from your client data and ready to download.'
+                      : 'Votre CV ATS ou devis proforma est généré directement sur le site avec vos données clients et prêt à télécharger.'}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
