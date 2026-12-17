@@ -380,12 +380,16 @@ export function LandingPage() {
                       with
                       <span
                         aria-hidden="true"
-                        className="inline-flex w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white text-[#0B56A4] items-center justify-center shadow-md translate-y-0.5 sm:translate-y-1"
+                        className="inline-flex w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white p-1.5 items-center justify-center shadow-md translate-y-0.5 sm:translate-y-1"
                       >
-                        <svg width="20" height="14" viewBox="0 0 28 20" fill="none">
-                          <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#0B56A4" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#050A38" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                        <img
+                          src="/assets/wemantche-logo.png"
+                          alt=""
+                          width={24}
+                          height={24}
+                          decoding="async"
+                          className="w-full h-full object-contain"
+                        />
                       </span>
                       WEMANTCHE
                     </span>
@@ -397,12 +401,16 @@ export function LandingPage() {
                       avec
                       <span
                         aria-hidden="true"
-                        className="inline-flex w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white text-[#0B56A4] items-center justify-center shadow-md translate-y-0.5 sm:translate-y-1"
+                        className="inline-flex w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white p-1.5 items-center justify-center shadow-md translate-y-0.5 sm:translate-y-1"
                       >
-                        <svg width="20" height="14" viewBox="0 0 28 20" fill="none">
-                          <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#0B56A4" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#050A38" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                        <img
+                          src="/assets/wemantche-logo.png"
+                          alt=""
+                          width={24}
+                          height={24}
+                          decoding="async"
+                          className="w-full h-full object-contain"
+                        />
                       </span>
                       WEMANTCHE
                     </span>
@@ -509,10 +517,16 @@ export function LandingPage() {
                 </div>
                 <div className="rounded-2xl bg-gradient-to-br from-[#F4F8FF] to-[#DBEAFE] border border-[#CFE1FD] p-4 space-y-5">
                   <div className="flex items-center justify-between">
-                    <svg width="24" height="16" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                      <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#0B56A4" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#050A38" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <span className="w-7 h-7 rounded-lg bg-white p-1 border border-[#DCE9FD] flex items-center justify-center shadow-xs">
+                      <img
+                        src="/assets/wemantche-logo.png"
+                        alt="WEMANTCHE"
+                        width={20}
+                        height={20}
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </span>
                     <span className="text-[11px] font-semibold text-[#0B56A4]">
                       {isEn ? 'Pay per task' : 'À la tâche'}
                     </span>
@@ -807,11 +821,15 @@ export function LandingPage() {
             {/* Header Summary Row */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#EBF1FA]">
               <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-full bg-[#0B56A4] text-white flex items-center justify-center shrink-0">
-                  <svg width="20" height="14" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                    <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#93C5FD" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                <div className="w-11 h-11 rounded-full bg-white border border-[#DCE9FD] p-2 flex items-center justify-center shadow-xs shrink-0">
+                  <img
+                    src="/assets/wemantche-logo.png"
+                    alt="WEMANTCHE"
+                    width={28}
+                    height={28}
+                    decoding="async"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div>
                   <h3 className="font-display text-base sm:text-lg font-bold text-[#050A38]">
@@ -1086,10 +1104,16 @@ export function LandingPage() {
 
                 <div className="rounded-2xl bg-gradient-to-br from-[#F4F8FF] to-[#DBEAFE] border border-[#CFE1FD] p-5 space-y-6">
                   <div className="flex items-center justify-between">
-                    <svg width="26" height="18" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                      <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#0B56A4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#050A38" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <span className="w-8 h-8 rounded-lg bg-white p-1.5 border border-[#DCE9FD] flex items-center justify-center shadow-xs">
+                      <img
+                        src="/assets/wemantche-logo.png"
+                        alt="WEMANTCHE"
+                        width={22}
+                        height={22}
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </span>
                     <span className="text-xs font-semibold text-[#050A38]">24h–48h</span>
                   </div>
                   <div className="flex items-center justify-between text-xs font-semibold text-[#050A38]">
