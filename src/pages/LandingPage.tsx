@@ -17,7 +17,6 @@ import {
   Play,
   Plus,
   Receipt,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
@@ -243,13 +242,6 @@ export function LandingPage() {
     { label: 'Cotonou · Bénin', icon: MapPin },
     { label: 'Abidjan · Dakar', icon: Globe },
     { label: 'Livraison 24h–48h', icon: Clock },
-  ];
-
-  const speedFeatures = [
-    { icon: PenTool, label: isEn ? 'Express brief in 5 min' : 'Brief express en 5 min' },
-    { icon: FileCheck2, label: isEn ? 'Human senior review' : 'Relecture humaine senior' },
-    { icon: FileText, label: isEn ? 'Print PDF & Word files' : 'Formats PDF HD & Word' },
-    { icon: ShieldCheck, label: isEn ? 'Confidential & 7/7 support' : 'Confidentialité & suivi 7j/7' },
   ];
 
   return (
@@ -1102,107 +1094,192 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 6: Asymmetric Split Speed & Deliverable Preview */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 border-t border-[#EBF1FA]">
-          <div data-reveal className="wm-reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Copy & Capability Row */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="text-xs font-semibold text-[#0B56A4]">
-                {isEn ? 'Fast agency execution' : 'Exécution rapide & soignée'}
-              </div>
+        {/* SECTION 6: 3-Card Fluid Zigzag Stepped Delivery Showcase */}
+        <section className="relative overflow-hidden wm-arch-grid border-t border-[#EBF1FA] py-16 lg:py-24">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <div data-reveal className="wm-reveal text-center max-w-2xl mx-auto">
               <h2
-                className="font-display text-3xl sm:text-4xl lg:text-[2.55rem] font-bold tracking-tight text-[#050A38] leading-[1.12]"
+                className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-[#050A38] leading-[1.12]"
                 style={{ textWrap: 'balance' }}
               >
                 {isEn ? (
                   <>
-                    Receive All Deliverables Within <span className="text-[#0B56A4]">24–48 Hours</span>
+                    How each <span className="text-[#0B56A4]">WEMANTCHE</span> pole delivers.
                   </>
                 ) : (
                   <>
-                    Recevez tous vos livrables en <span className="text-[#0B56A4]">24 à 48 heures</span>
+                    Comment chaque pôle <span className="text-[#0B56A4]">vous livre</span>, clairement.
                   </>
                 )}
               </h2>
-              <p className="text-sm sm:text-base text-[#4B5675] leading-relaxed max-w-lg">
+              <p className="mt-3 text-sm sm:text-base text-[#4B5675]">
                 {isEn
-                  ? 'Whether you need a recruiter-ready resume in Dakar, B2B proformas in Abidjan, or web articles in Cotonou, one dedicated team delivers send-ready files cleanly.'
-                  : 'Que vous soyez à Cotonou, Abidjan, Dakar, Lomé ou à l’international, une seule équipe coordonne rédaction, design de CV ATS et chiffrage de devis avec la même exigence.'}
+                  ? 'Three specialized divisions, two smooth delivery paths tailored to your exact task.'
+                  : 'Trois pôles complémentaires, chacun avec son mode de livraison fluide en PDF HD et Word.'}
               </p>
-
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                {speedFeatures.map((feat) => {
-                  const Icon = feat.icon;
-                  return (
-                    <div
-                      key={feat.label}
-                      className="rounded-xl bg-[#F8FAFF] border border-[#E2ECFD] px-3.5 py-2.5 flex items-center gap-2.5"
-                    >
-                      <span className="w-7 h-7 rounded-lg bg-[#0B56A4] text-white flex items-center justify-center shrink-0">
-                        <Icon className="w-3.5 h-3.5" />
-                      </span>
-                      <span className="text-xs font-semibold text-[#050A38] truncate">{feat.label}</span>
-                    </div>
-                  );
-                })}
-              </div>
             </div>
 
-            {/* Right Deliverable Confirmation UI Mockup */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="rounded-[24px] bg-white border border-[#DCE9FD] shadow-[0_26px_64px_-18px_rgba(11,86,164,0.18)] p-6 space-y-5">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-full bg-[#050A38] text-white flex items-center justify-center shrink-0">
-                      <FileCheck2 className="w-4 h-4" />
-                    </span>
-                    <div>
-                      <div className="text-xs font-bold text-[#050A38]">
-                        {isEn ? 'WEMANTCHE Deliverable Pack' : 'Dossier finalisé WEMANTCHE'}
-                      </div>
-                      <div className="text-[11px] text-[#4B5675]">
-                        {isEn ? 'Cotonou · West Africa · Global' : 'Cotonou · Afrique de l’Ouest · International'}
-                      </div>
+            <div data-reveal className="wm-reveal mt-12 sm:mt-16 flex flex-col gap-8 md:gap-4">
+              {/* Card 01 — Wemantche Rédaction (Left) */}
+              <div className="relative md:w-[48%] md:mr-auto">
+                <article className="relative rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_20px_48px_-18px_rgba(11,86,164,0.18)] p-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300">
+                  {/* Top Pin Tack */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-[#60A5FA] to-[#0B56A4] ring-2 ring-white shadow-md z-10 flex items-center justify-center"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/80 -translate-x-0.5 -translate-y-0.5" />
+                  </span>
+
+                  <div className="rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-3xl font-extrabold text-[#0B56A4]/25 tabular-nums">
+                        01
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#0B56A4]">
+                        {isEn ? 'Human writing · 24h–48h' : 'Rédaction humaine · 24h–48h'}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-lg sm:text-xl font-bold text-[#050A38]">
+                      Wemantche Rédaction
+                    </h3>
+                    <p className="mt-2 text-xs sm:text-sm text-[#4B5675] leading-relaxed">
+                      {isEn
+                        ? 'Your school papers, web articles, and corporate letters are written and proofread by real human writers at fixed rates, then delivered within 24 to 48 hours.'
+                        : 'Vos exposés scolaires, articles et courriers sont rédigés et relus par de vrais rédacteurs humains à prix fixe, puis livrés en PDF HD et Word sous 24 à 48h.'}
+                    </p>
+                    <div className="mt-4 pt-3 border-t border-[#EBF1FA] flex items-center justify-between text-xs font-semibold text-[#0B56A4]">
+                      <span>{isEn ? 'Fixed rate per document' : 'Tarif fixe par prestation'}</span>
+                      <a
+                        href={REDACTION_PLATFORM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:underline underline-offset-4"
+                      >
+                        <span>redaction.wemantche.com</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
                     </div>
                   </div>
-                  <div className="font-display text-lg font-extrabold text-[#0B56A4] tabular-nums">
-                    PDF &amp; DOCX
-                  </div>
-                </div>
+                </article>
 
-                <div className="rounded-2xl bg-gradient-to-br from-[#F4F8FF] to-[#DBEAFE] border border-[#CFE1FD] p-5 space-y-6">
-                  <div className="flex items-center justify-between">
-                    <span className="w-8 h-8 rounded-lg bg-white p-1.5 border border-[#DCE9FD] flex items-center justify-center shadow-xs">
-                      <img
-                        src="/assets/wemantche-logo.png"
-                        alt="WEMANTCHE"
-                        width={22}
-                        height={22}
-                        decoding="async"
-                        className="w-full h-full object-contain"
-                      />
-                    </span>
-                    <span className="text-xs font-semibold text-[#050A38]">24h–48h</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#050A38]">
-                    <span>Wemantche Rédaction · CV · Devis</span>
-                    <span className="text-[#0B56A4]">100 % Humain</span>
-                  </div>
-                </div>
+                {/* Curved Dashed Arrow 01 -> 02 */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 180 110"
+                  fill="none"
+                  className="pointer-events-none hidden md:block absolute left-full top-[54%] w-[28%] h-28 text-[#93C5FD]"
+                >
+                  <path
+                    d="M4 8 C 82 8, 92 94, 168 96"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeDasharray="5 5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M158 88 L170 96 L158 103"
+                    stroke="#0B56A4"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </div>
 
-              <div className="rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_12px_30px_-14px_rgba(11,86,164,0.14)] px-5 py-3.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-[#059669] text-white flex items-center justify-center shrink-0">
-                    <Check className="w-4 h-4" />
+              {/* Card 02 — Wemantche CV (Right) */}
+              <div className="relative md:w-[48%] md:ml-auto md:mt-4">
+                <article className="relative rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_20px_48px_-18px_rgba(79,70,229,0.18)] p-2 md:rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300">
+                  {/* Top Pin Tack */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-[#818CF8] to-[#1D4ED8] ring-2 ring-white shadow-md z-10 flex items-center justify-center"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/80 -translate-x-0.5 -translate-y-0.5" />
                   </span>
-                  <span className="text-xs sm:text-sm font-bold text-[#050A38]">
-                    {isEn ? 'Reviewed & Ready to Send' : 'Livrable relu et prêt à envoyer'}
+
+                  <div className="rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-3xl font-extrabold text-[#1D4ED8]/25 tabular-nums">
+                        02
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#1D4ED8]">
+                        {isEn ? 'Direct on site · Instant' : 'Sur le site · Livraison directe'}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-lg sm:text-xl font-bold text-[#050A38]">
+                      Wemantche CV
+                    </h3>
+                    <p className="mt-2 text-xs sm:text-sm text-[#4B5675] leading-relaxed">
+                      {isEn
+                        ? 'Spend your credits and enter your career details directly on site: your ATS-ready resume and cover letter are generated with your data and delivered immediately.'
+                        : 'Utilisez vos crédits et saisissez votre parcours directement sur le site : votre CV ATS et votre lettre sont générés avec vos données et livrés aussitôt.'}
+                    </p>
+                    <div className="mt-4 pt-3 border-t border-[#EBF1FA] flex items-center justify-between text-xs font-semibold text-[#1D4ED8]">
+                      <span>{isEn ? 'Task credit balance' : 'Système à crédits'}</span>
+                      <span>PDF HD &amp; Word</span>
+                    </div>
+                  </div>
+                </article>
+
+                {/* Curved Dashed Arrow 02 -> 03 */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 180 110"
+                  fill="none"
+                  className="pointer-events-none hidden md:block absolute right-full top-[54%] w-[28%] h-28 text-[#93C5FD]"
+                >
+                  <path
+                    d="M176 8 C 98 8, 88 94, 12 96"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeDasharray="5 5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M22 88 L10 96 L22 103"
+                    stroke="#059669"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+
+              {/* Card 03 — Wemantche Devis (Left) */}
+              <div className="relative md:w-[48%] md:mr-auto md:mt-4">
+                <article className="relative rounded-2xl bg-white border border-[#DCE9FD] shadow-[0_20px_48px_-18px_rgba(5,150,105,0.18)] p-2 md:-rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all duration-300">
+                  {/* Top Pin Tack */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-[#34D399] to-[#059669] ring-2 ring-white shadow-md z-10 flex items-center justify-center"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/80 -translate-x-0.5 -translate-y-0.5" />
                   </span>
-                </div>
-                <span className="text-xs font-semibold text-[#0B56A4]">
-                  {isEn ? '2 revisions' : '2 retouches'}
-                </span>
+
+                  <div className="rounded-xl border border-[#EBF1FA] bg-[#FCFDFE] p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-3xl font-extrabold text-[#059669]/25 tabular-nums">
+                        03
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#059669]">
+                        {isEn ? 'Direct on site · Sign-ready' : 'Sur le site · Livraison directe'}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-lg sm:text-xl font-bold text-[#050A38]">
+                      Wemantche Devis
+                    </h3>
+                    <p className="mt-2 text-xs sm:text-sm text-[#4B5675] leading-relaxed">
+                      {isEn
+                        ? 'Using your credits, fill in your client info, items, and FCFA/EUR pricing: your proforma quote is compiled live on site and delivered immediately ready to sign.'
+                        : 'Avec vos crédits, entrez vos coordonnées clients, lignes et montants en FCFA ou EUR : votre devis ou facture proforma est compilé sur site et livré immédiatement prêt à signer.'}
+                    </p>
+                    <div className="mt-4 pt-3 border-t border-[#EBF1FA] flex items-center justify-between text-xs font-semibold text-[#059669]">
+                      <span>{isEn ? 'Task credit balance' : 'Système à crédits'}</span>
+                      <span>{isEn ? 'Sign-ready PDF & Word' : 'PDF HD & Word immédiat'}</span>
+                    </div>
+                  </div>
+                </article>
               </div>
             </div>
           </div>
