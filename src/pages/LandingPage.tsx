@@ -4,12 +4,9 @@ import {
   ArrowUpRight,
   Briefcase,
   Check,
-  ChevronDown,
   Clock,
   FileText,
   Globe,
-  LayoutGrid,
-  List,
   Mail,
   MapPin,
   Menu,
@@ -20,8 +17,6 @@ import {
   Play,
   Plus,
   Receipt,
-  Search,
-  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
@@ -41,9 +36,6 @@ export function LandingPage() {
   const [activePoleId, setActivePoleId] = useState<PoleId>('cv');
   const [activePackId, setActivePackId] = useState<PackageId>('redaction');
   const [activeSignPole, setActiveSignPole] = useState<PoleId>('redaction');
-  const [agenceViewMode, setAgenceViewMode] = useState<'grid' | 'list'>('grid');
-  const [agenceBillingFilter, setAgenceBillingFilter] = useState<'all' | 'fixed' | 'credits'>('all');
-  const [agenceSearch, setAgenceSearch] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -178,71 +170,6 @@ export function LandingPage() {
       icon: Receipt,
     },
   ];
-
-  const packages: Record<
-    PackageId,
-    {
-      id: PackageId;
-      shortLabel: string;
-      title: string;
-      division: string;
-      badgeModel: string;
-      sla: string;
-      deliverables: string;
-      revisions: string;
-      ctaLabel: string;
-      href?: string;
-    }
-  > = {
-    redaction: {
-      id: 'redaction',
-      shortLabel: isEn ? 'Rédaction · Fixed' : 'Rédaction · Prix fixe',
-      title: isEn ? 'Fixed-Price Copywriting & Academic Formulas' : 'Formules Rédaction à Prix Fixe',
-      division: 'Wemantche Rédaction · redaction.wemantche.com',
-      badgeModel: isEn ? 'Fixed price' : 'Prix fixes',
-      sla: isEn ? 'Set rate per document · 24h–48h' : 'Tarif fixé à l’avance · 24h–48h',
-      deliverables: isEn
-        ? 'Transparent fixed rates for school papers, web articles, speeches, and corporate docs.'
-        : 'Tarifs fixes connus dès la commande pour exposés scolaires, articles web, discours et courriers pro.',
-      revisions: isEn
-        ? 'Senior editorial review · HD PDF & editable Word included'
-        : 'Relecture orthotypographique senior · PDF HD & Word inclus',
-      ctaLabel: isEn ? 'Order on Wemantche Rédaction' : 'Commander sur Wemantche Rédaction',
-      href: REDACTION_PLATFORM_URL,
-    },
-    cv: {
-      id: 'cv',
-      shortLabel: isEn ? 'CV · Credits' : 'Wemantche CV · Crédits',
-      title: isEn ? 'Task Credits for ATS Resumes & Career' : 'Achat de Crédits — Wemantche CV',
-      division: 'Wemantche CV',
-      badgeModel: isEn ? 'Task credits' : 'Système à crédits',
-      sla: isEn ? 'Buy once, spend per task · 24h–48h' : 'Crédits à la tâche · 24h–48h',
-      deliverables: isEn
-        ? 'Purchase credits and spend them on demand for ATS resumes, cover letters, and LinkedIn updates.'
-        : 'Achetez des crédits puis utilisez-les selon vos besoins : CV ATS, lettre de motivation et LinkedIn.',
-      revisions: isEn
-        ? 'Delivered in PDF HD & Word (.docx) with refinement rounds included'
-        : 'Livraison PDF HD & Word (.docx) avec retouches incluses sur chaque tâche',
-      ctaLabel: isEn ? 'Buy Wemantche CV credits' : 'Acheter des crédits Wemantche CV',
-    },
-    devis: {
-      id: 'devis',
-      shortLabel: isEn ? 'Devis · Credits' : 'Wemantche Devis · Crédits',
-      title: isEn ? 'Task Credits for Quotes & Proformas' : 'Achat de Crédits — Wemantche Devis',
-      division: 'Wemantche Devis',
-      badgeModel: isEn ? 'Task credits' : 'Système à crédits',
-      sla: isEn ? 'Buy once, spend per task · 24h' : 'Crédits à la tâche · 24h',
-      deliverables: isEn
-        ? 'Buy task credits and generate itemized commercial quotes, proformas, and B2B tenders whenever needed.'
-        : 'Achetez des crédits à utiliser librement pour chaque tâche : devis chiffré, proforma et offre B2B.',
-      revisions: isEn
-        ? 'Sign-ready FCFA/EUR layout in PDF & Word with priority review'
-        : 'Mise en page FCFA/EUR prête à signer (PDF & Word) avec relecture dédiée',
-      ctaLabel: isEn ? 'Buy Wemantche Devis credits' : 'Acheter des crédits Wemantche Devis',
-    },
-  };
-
-  const activePack = packages[activePackId];
 
   const trustMarkers = [
     { label: 'Wemantche Rédaction', icon: FileText },
@@ -893,20 +820,6 @@ export function LandingPage() {
               },
             ];
 
-            const normalizedQuery = agenceSearch.trim().toLowerCase();
-            const filteredFolders = folderCards.filter((card) => {
-              const matchesBilling =
-                agenceBillingFilter === 'all' || card.billingType === agenceBillingFilter;
-              if (!matchesBilling) return false;
-              if (!normalizedQuery) return true;
-              return (
-                card.title.toLowerCase().includes(normalizedQuery) ||
-                card.subtitle.toLowerCase().includes(normalizedQuery) ||
-                card.priceBadge.toLowerCase().includes(normalizedQuery) ||
-                card.slips.some((s) => s.name.toLowerCase().includes(normalizedQuery))
-              );
-            });
-
             return (
               <div
                 data-reveal
@@ -931,40 +844,10 @@ export function LandingPage() {
                         WEMANTCHE
                       </span>
                     </div>
-
-                    {/* Grid / List View Switcher */}
-                    <div className="inline-flex items-center p-1 rounded-full bg-[#F4F7FC] border border-[#E2ECFD]">
-                      <button
-                        type="button"
-                        onClick={() => setAgenceViewMode('grid')}
-                        aria-label={isEn ? 'Folder card view' : 'Vue dossiers'}
-                        aria-pressed={agenceViewMode === 'grid'}
-                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                          agenceViewMode === 'grid'
-                            ? 'bg-[#050A38] text-white shadow-xs'
-                            : 'text-[#4A5E7A] hover:text-[#050A38]'
-                        }`}
-                      >
-                        <LayoutGrid className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setAgenceViewMode('list')}
-                        aria-label={isEn ? 'Compact list view' : 'Vue liste'}
-                        aria-pressed={agenceViewMode === 'list'}
-                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                          agenceViewMode === 'list'
-                            ? 'bg-[#050A38] text-white shadow-xs'
-                            : 'text-[#4A5E7A] hover:text-[#050A38]'
-                        }`}
-                      >
-                        <List className="w-4 h-4" />
-                      </button>
-                    </div>
                   </div>
 
                   {/* Centered Section Title & Subtitle */}
-                  <div className="px-5 sm:px-8 pt-2 pb-5 text-center max-w-2xl mx-auto">
+                  <div className="px-5 sm:px-8 pt-2 pb-6 text-center max-w-2xl mx-auto">
                     <h2
                       className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
                       style={{ textWrap: 'balance' }}
@@ -978,98 +861,10 @@ export function LandingPage() {
                     </p>
                   </div>
 
-                  {/* Toolbar Row: Billing Filter + Search Input + Pole Switch */}
-                  <div className="px-5 sm:px-8 pb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                    {/* Left Billing Filter Cycle Button */}
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setAgenceBillingFilter((prev) =>
-                          prev === 'all' ? 'fixed' : prev === 'fixed' ? 'credits' : 'all',
-                        )
-                      }
-                      className="h-10 px-4 rounded-full bg-white border border-[#DCE8FA] hover:border-[#0B56A4] text-xs font-semibold text-[#050A38] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>
-                        {agenceBillingFilter === 'all'
-                          ? isEn
-                            ? 'All formulas'
-                            : 'Toutes les formules'
-                          : agenceBillingFilter === 'fixed'
-                            ? isEn
-                              ? 'Fixed price'
-                              : 'Prix fixes'
-                            : isEn
-                              ? 'Task credits'
-                              : 'Par crédits'}
-                      </span>
-                      <ChevronDown className="w-3.5 h-3.5 text-[#4A5E7A]" />
-                    </button>
-
-                    {/* Center Search Bar */}
-                    <div className="flex-1 max-w-md mx-auto w-full h-10 pl-3.5 pr-1 rounded-full bg-[#F8FAFF] border border-[#DCE8FA] focus-within:border-[#0B56A4] flex items-center gap-2 transition-colors">
-                      <Search className="w-4 h-4 text-[#64748B] shrink-0" />
-                      <input
-                        type="search"
-                        value={agenceSearch}
-                        onChange={(e) => setAgenceSearch(e.target.value)}
-                        placeholder={
-                          isEn ? 'Search a pole or task (ATS, quote...)' : 'Rechercher un pôle ou une tâche (CV, devis...)'
-                        }
-                        aria-label={isEn ? 'Search formulas' : 'Rechercher une formule'}
-                        className="w-full bg-transparent text-xs sm:text-sm text-[#050A38] placeholder:text-[#64748B] focus:outline-none"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAgenceSearch('');
-                          setAgenceBillingFilter('all');
-                        }}
-                        aria-label={isEn ? 'Reset filters' : 'Réinitialiser les filtres'}
-                        className="w-8 h-8 rounded-full bg-[#050A38] hover:bg-[#0B56A4] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                      >
-                        <SlidersHorizontal className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-
-                    {/* Right Active Pole Quick Toggle */}
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActivePackId((prev) =>
-                          prev === 'redaction' ? 'cv' : prev === 'cv' ? 'devis' : 'redaction',
-                        )
-                      }
-                      className="h-10 px-4 rounded-full bg-white border border-[#DCE8FA] hover:border-[#0B56A4] text-xs font-semibold text-[#050A38] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>{activePack.shortLabel}</span>
-                      <ChevronDown className="w-3.5 h-3.5 text-[#4A5E7A]" />
-                    </button>
-                  </div>
-
                   {/* Main Cards Area */}
                   <div className="px-5 sm:px-8 pb-8 sm:pb-10 pt-4">
-                    {filteredFolders.length === 0 ? (
-                      <div className="py-12 text-center rounded-2xl border border-dashed border-[#CBD5E1] bg-[#F8FAFF]">
-                        <p className="text-sm font-medium text-[#050A38]">
-                          {isEn
-                            ? 'No formula matches your filter.'
-                            : 'Aucune formule ne correspond à cette recherche.'}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAgenceSearch('');
-                            setAgenceBillingFilter('all');
-                          }}
-                          className="mt-3 h-9 px-4 rounded-full bg-[#050A38] text-white text-xs font-semibold cursor-pointer"
-                        >
-                          {isEn ? 'Show all formulas' : 'Afficher toutes les formules'}
-                        </button>
-                      </div>
-                    ) : agenceViewMode === 'grid' ? (
-                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-6 items-end pt-8">
-                        {filteredFolders.map((card) => {
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-6 items-end pt-8">
+                      {folderCards.map((card) => {
                           const FallbackIcon = card.fallbackIcon;
                           const isSelected = activePackId === card.id;
 
@@ -1171,70 +966,7 @@ export function LandingPage() {
                             </article>
                           );
                         })}
-                      </div>
-                    ) : (
-                      /* Compact List View Mode */
-                      <div className="space-y-3 max-w-4xl mx-auto">
-                        {filteredFolders.map((card) => {
-                          const FallbackIcon = card.fallbackIcon;
-                          const isSelected = activePackId === card.id;
-                          return (
-                            <div
-                              key={card.id}
-                              onClick={() => setActivePackId(card.id)}
-                              className={`rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer transition-colors ${
-                                isSelected
-                                  ? 'bg-[#F4F8FF] border-[#0B56A4]/40'
-                                  : 'bg-white border-[#E2ECFD] hover:border-[#93C5FD]'
-                              }`}
-                            >
-                              <div className="flex items-start sm:items-center gap-3.5">
-                                <div className={`w-11 h-11 rounded-2xl ${card.folderBg} text-white flex items-center justify-center shrink-0`}>
-                                  <FallbackIcon className="w-5 h-5" />
-                                </div>
-                                <div>
-                                  <div className="font-display text-base font-bold text-[#050A38]">
-                                    {card.title}
-                                  </div>
-                                  <p className="text-xs text-[#4B5675] mt-0.5">{card.subtitle}</p>
-                                </div>
-                              </div>
-
-                              <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-                                <span className={`font-display text-sm font-extrabold ${card.accentText}`}>
-                                  {card.priceBadge}
-                                </span>
-                                {card.ctaHref ? (
-                                  <a
-                                    href={card.ctaHref}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="h-9 px-4 rounded-full bg-[#050A38] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
-                                  >
-                                    <span>{isEn ? 'Open' : 'Ouvrir'}</span>
-                                    <ArrowUpRight className="w-3.5 h-3.5" />
-                                  </a>
-                                ) : (
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setActivePackId(card.id);
-                                      scrollToContact(card.title);
-                                    }}
-                                    className="h-9 px-4 rounded-full bg-[#050A38] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                                  >
-                                    <span>{isEn ? 'Buy credits' : 'Acheter'}</span>
-                                    <ArrowRight className="w-3.5 h-3.5" />
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
+                    </div>
                   </div>
                 </div>
               </div>
