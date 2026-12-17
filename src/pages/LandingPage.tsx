@@ -4,22 +4,31 @@ import {
   ArrowUpRight,
   Briefcase,
   Check,
+  ChevronDown,
   Clock,
+  Compass,
   FileText,
   Globe,
+  LayoutGrid,
+  List,
   Mail,
   MapPin,
   Menu,
   MessageCircle,
   Minus,
+  MoreVertical,
   PenTool,
   Play,
   Plus,
   Receipt,
+  Search,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
+import wemantcheWriterBlue from '../assets/images/wemantche_writer_blue_1797331339480.jpg';
 import editorialCareerSpecialist from '../assets/images/editorial_career_specialist_1797329791988.jpg';
+import wemantcheDevisEmerald from '../assets/images/wemantche_devis_emerald_1797423911244.jpg';
 
 type PoleId = 'redaction' | 'cv' | 'devis';
 type PackageId = 'redaction' | 'cv' | 'devis';
@@ -33,6 +42,9 @@ export function LandingPage() {
   const [activePoleId, setActivePoleId] = useState<PoleId>('cv');
   const [activePackId, setActivePackId] = useState<PackageId>('redaction');
   const [activeSignPole, setActiveSignPole] = useState<PoleId>('redaction');
+  const [agenceViewMode, setAgenceViewMode] = useState<'grid' | 'list'>('grid');
+  const [agenceBillingFilter, setAgenceBillingFilter] = useState<'all' | 'fixed' | 'credits'>('all');
+  const [agenceSearch, setAgenceSearch] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -47,7 +59,9 @@ export function LandingPage() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Image fallback state (Zero-Broken-Image Policy)
+  const [writerImgFailed, setWriterImgFailed] = useState(false);
   const [careerImgFailed, setCareerImgFailed] = useState(false);
+  const [devisImgFailed, setDevisImgFailed] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 16);
@@ -755,127 +769,586 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 4: Fixed Prices & Task-Based Credits Configurator Card */}
-        <section id="agence" className="scroll-mt-24 max-w-5xl mx-auto px-4 sm:px-6 py-16 lg:py-24 text-center">
-          <div data-reveal className="wm-reveal max-w-2xl mx-auto">
-            <div className="text-xs font-semibold text-[#0B56A4]">
-              {isEn ? 'Fixed pricing & task credits' : 'Prix fixes & crédits à la tâche'}
-            </div>
-            <h2
-              className="mt-2 font-display text-3xl sm:text-4xl lg:text-[2.55rem] font-bold tracking-tight text-[#050A38] leading-[1.14]"
-              style={{ textWrap: 'balance' }}
-            >
-              {isEn ? (
-                <>
-                  Fixed prices &amp; <span className="text-[#0B56A4]">task credits</span> adapted to each pole
-                </>
-              ) : (
-                <>
-                  Prix fixes &amp; <span className="text-[#0B56A4]">achat de crédits</span> adaptés à chaque pôle
-                </>
-              )}
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#4B5675]">
-              {t.offersSection.subtitle}
-            </p>
-          </div>
+        {/* SECTION 4: Interactive Folder-Wallet Formulas Showcase (#agence) */}
+        <section id="agence" className="scroll-mt-24 px-3 sm:px-5 py-14 lg:py-20">
+          {(() => {
+            const folderCards: Array<{
+              id: PackageId;
+              billingType: 'fixed' | 'credits';
+              title: string;
+              subtitle: string;
+              footerLabel: string;
+              priceBadge: string;
+              folderBg: string;
+              folderBorder: string;
+              accentText: string;
+              imageSrc: string;
+              imgFailed: boolean;
+              onImgError: () => void;
+              fallbackIcon: typeof FileText;
+              ctaHref?: string;
+              slips: Array<{ name: string; tag: string; widthClass: string }>;
+            }> = [
+              {
+                id: 'redaction',
+                billingType: 'fixed',
+                title: 'Wemantche Rédaction',
+                subtitle: isEn
+                  ? 'Human writers deliver school papers, web copy & letters at upfront fixed prices.'
+                  : 'Rédigé par de vrais humains à prix fixe pour exposés, articles web et courriers.',
+                footerLabel: isEn ? '3 core human tasks · 24–48h' : '3 tâches humaines · 24–48h',
+                priceBadge: isEn ? 'Fixed price' : 'Prix fixe',
+                folderBg: 'bg-[#1D4ED8]',
+                folderBorder: 'border-[#3B82F6]',
+                accentText: 'text-[#1D4ED8]',
+                imageSrc: wemantcheWriterBlue,
+                imgFailed: writerImgFailed,
+                onImgError: () => setWriterImgFailed(true),
+                fallbackIcon: FileText,
+                ctaHref: REDACTION_PLATFORM_URL,
+                slips: [
+                  {
+                    name: isEn ? 'School Paper' : 'Exposé scolaire',
+                    tag: isEn ? 'Fixed · 24h' : 'Prix fixe · 24h',
+                    widthClass: 'w-[86%]',
+                  },
+                  {
+                    name: isEn ? 'Web & SEO Copy' : 'Article Web & SEO',
+                    tag: isEn ? 'Fixed · 48h' : 'Prix fixe · 48h',
+                    widthClass: 'w-[93%]',
+                  },
+                  {
+                    name: isEn ? 'Business Report' : 'Rapport & Courrier pro',
+                    tag: isEn ? 'Fixed · 48h' : 'Prix fixe · 48h',
+                    widthClass: 'w-full',
+                  },
+                ],
+              },
+              {
+                id: 'cv',
+                billingType: 'credits',
+                title: 'Wemantche CV',
+                subtitle: isEn
+                  ? 'Buy task credits and build your ATS resume directly on site with your own details.'
+                  : 'Achetez des crédits par tâche, générez votre CV ATS sur site avec vos données.',
+                footerLabel: isEn ? 'Instant on-site PDF & Word' : 'Livré sur site · PDF & Word',
+                priceBadge: isEn ? 'Task credits' : 'Par crédits',
+                folderBg: 'bg-[#0EA5E9]',
+                folderBorder: 'border-[#38BDF8]',
+                accentText: 'text-[#0284C7]',
+                imageSrc: editorialCareerSpecialist,
+                imgFailed: careerImgFailed,
+                onImgError: () => setCareerImgFailed(true),
+                fallbackIcon: Briefcase,
+                slips: [
+                  {
+                    name: isEn ? 'Modern ATS Resume' : 'CV Moderne ATS',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-[86%]',
+                  },
+                  {
+                    name: isEn ? 'Cover Letter' : 'Lettre de motivation',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-[93%]',
+                  },
+                  {
+                    name: isEn ? 'LinkedIn Profile' : 'Profil LinkedIn',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-full',
+                  },
+                ],
+              },
+              {
+                id: 'devis',
+                billingType: 'credits',
+                title: 'Wemantche Devis',
+                subtitle: isEn
+                  ? 'Purchase credits per task to compile clean client quotes directly on site.'
+                  : 'Achetez des crédits par tâche et éditez votre devis client directement sur site.',
+                footerLabel: isEn ? 'Ready to sign immediately' : 'Prêt à signer · Immédiat',
+                priceBadge: isEn ? 'Task credits' : 'Par crédits',
+                folderBg: 'bg-[#059669]',
+                folderBorder: 'border-[#10B981]',
+                accentText: 'text-[#059669]',
+                imageSrc: wemantcheDevisEmerald,
+                imgFailed: devisImgFailed,
+                onImgError: () => setDevisImgFailed(true),
+                fallbackIcon: Receipt,
+                slips: [
+                  {
+                    name: isEn ? 'Commercial Quote' : 'Devis Chiffré FCFA/EUR',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-[86%]',
+                  },
+                  {
+                    name: isEn ? 'Proforma Invoice' : 'Facture Proforma',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-[93%]',
+                  },
+                  {
+                    name: isEn ? 'B2B Proposal' : 'Offre Commerciale B2B',
+                    tag: isEn ? '1 credit · Direct' : '1 crédit · Direct',
+                    widthClass: 'w-full',
+                  },
+                ],
+              },
+            ];
 
-          <div
-            data-reveal
-            className="wm-reveal mt-10 max-w-2xl mx-auto rounded-[24px] bg-white border border-[#DCE9FD] shadow-[0_26px_64px_-18px_rgba(11,86,164,0.18)] p-6 sm:p-8 text-left space-y-6"
-          >
-            {/* Pole Formula Selector Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-xl bg-[#F4F8FF] border border-[#E2ECFD]">
-              {(Object.keys(packages) as PackageId[]).map((pid) => {
-                const p = packages[pid];
-                const selected = activePackId === pid;
-                return (
-                  <button
-                    key={pid}
-                    type="button"
-                    onClick={() => setActivePackId(pid)}
-                    className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap truncate ${
-                      selected
-                        ? 'bg-[#050A38] text-white shadow-xs'
-                        : 'text-[#4B5675] hover:text-[#050A38]'
-                    }`}
-                  >
-                    {p.shortLabel}
-                  </button>
-                );
-              })}
-            </div>
+            const normalizedQuery = agenceSearch.trim().toLowerCase();
+            const filteredFolders = folderCards.filter((card) => {
+              const matchesBilling =
+                agenceBillingFilter === 'all' || card.billingType === agenceBillingFilter;
+              if (!matchesBilling) return false;
+              if (!normalizedQuery) return true;
+              return (
+                card.title.toLowerCase().includes(normalizedQuery) ||
+                card.subtitle.toLowerCase().includes(normalizedQuery) ||
+                card.priceBadge.toLowerCase().includes(normalizedQuery) ||
+                card.slips.some((s) => s.name.toLowerCase().includes(normalizedQuery))
+              );
+            });
 
-            {/* Header Summary Row */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#EBF1FA]">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-full bg-white border border-[#DCE9FD] p-2 flex items-center justify-center shadow-xs shrink-0">
-                  <img
-                    src="/assets/wemantche-logo.png"
-                    alt="WEMANTCHE"
-                    width={28}
-                    height={28}
-                    decoding="async"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#050A38]">
-                    {activePack.title}
-                  </h3>
-                  <div className="text-xs text-[#4B5675]">{activePack.division}</div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="font-display text-xl sm:text-2xl font-extrabold text-[#050A38]">
-                  {activePack.badgeModel}
-                </div>
-                <div className="text-xs font-medium text-[#0B56A4]">{activePack.sla}</div>
-              </div>
-            </div>
+            const triggerActivePackAction = () => {
+              if (activePack.href) {
+                window.open(activePack.href, '_blank', 'noopener,noreferrer');
+                return;
+              }
+              scrollToContact(activePack.title);
+            };
 
-            {/* Specification Tiles */}
-            <div className="grid sm:grid-cols-2 gap-3.5">
-              <div className="rounded-xl bg-[#F8FAFF] border border-[#E2ECFD] p-3.5">
-                <div className="text-[11px] font-semibold text-[#6E7996]">
-                  {isEn ? 'How billing works' : 'Fonctionnement de la formule'}
-                </div>
-                <div className="mt-1 text-xs sm:text-sm font-semibold text-[#050A38]">
-                  {activePack.deliverables}
-                </div>
-              </div>
-              <div className="rounded-xl bg-[#F8FAFF] border border-[#E2ECFD] p-3.5">
-                <div className="text-[11px] font-semibold text-[#6E7996]">
-                  {isEn ? 'Quality & deliverables' : 'Livrables & qualité'}
-                </div>
-                <div className="mt-1 text-xs sm:text-sm font-semibold text-[#050A38]">
-                  {activePack.revisions}
-                </div>
-              </div>
-            </div>
-
-            {/* Action CTA */}
-            {activePack.href ? (
-              <a
-                href={activePack.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full h-12 rounded-xl bg-[#0B56A4] hover:bg-[#094788] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-[0_12px_28px_-8px_rgba(11,86,164,0.45)]"
+            return (
+              <div
+                data-reveal
+                className="wm-reveal max-w-6xl mx-auto rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#EDF5FF] via-[#F8FBFF] to-[#E6F2FF] p-3 sm:p-5 border border-[#DCE9FD] shadow-[0_30px_80px_-28px_rgba(11,86,164,0.22)]"
               >
-                <span>{activePack.ctaLabel}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => scrollToContact(activePack.title)}
-                className="w-full h-12 rounded-xl bg-[#0B56A4] hover:bg-[#094788] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-[0_12px_28px_-8px_rgba(11,86,164,0.45)]"
-              >
-                <span>{activePack.ctaLabel}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            )}
-          </div>
+                {/* Inner Crisp White App Frame */}
+                <div className="rounded-[24px] sm:rounded-[30px] bg-white border border-[#E5EEFA] overflow-hidden shadow-[0_12px_36px_-18px_rgba(5,10,56,0.12)]">
+                  {/* Top Bar Inside App Shell */}
+                  <div className="px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-7 h-7 rounded-full bg-[#F4F8FF] border border-[#DCE9FD] p-1 flex items-center justify-center shrink-0">
+                        <img
+                          src="/assets/wemantche-logo.png"
+                          alt="WEMANTCHE"
+                          width={20}
+                          height={20}
+                          decoding="async"
+                          className="w-full h-full object-contain"
+                        />
+                      </span>
+                      <span className="font-display font-bold text-sm text-[#050A38]">
+                        WEMANTCHE
+                      </span>
+                    </div>
+
+                    {/* Grid / List View Switcher */}
+                    <div className="inline-flex items-center p-1 rounded-full bg-[#F4F7FC] border border-[#E2ECFD]">
+                      <button
+                        type="button"
+                        onClick={() => setAgenceViewMode('grid')}
+                        aria-label={isEn ? 'Folder card view' : 'Vue dossiers'}
+                        aria-pressed={agenceViewMode === 'grid'}
+                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                          agenceViewMode === 'grid'
+                            ? 'bg-[#050A38] text-white shadow-xs'
+                            : 'text-[#4A5E7A] hover:text-[#050A38]'
+                        }`}
+                      >
+                        <LayoutGrid className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAgenceViewMode('list')}
+                        aria-label={isEn ? 'Compact list view' : 'Vue liste'}
+                        aria-pressed={agenceViewMode === 'list'}
+                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                          agenceViewMode === 'list'
+                            ? 'bg-[#050A38] text-white shadow-xs'
+                            : 'text-[#4A5E7A] hover:text-[#050A38]'
+                        }`}
+                      >
+                        <List className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Centered Section Title & Subtitle */}
+                  <div className="px-5 sm:px-8 pt-2 pb-5 text-center max-w-2xl mx-auto">
+                    <h2
+                      className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#050A38]"
+                      style={{ textWrap: 'balance' }}
+                    >
+                      {isEn ? 'Our Formulas' : 'Nos Formules'}
+                    </h2>
+                    <p className="mt-2 text-xs sm:text-sm text-[#4B5675]">
+                      {isEn
+                        ? 'Fixed rates for human Copywriting · Task credits generated live on site for CV & Quotes'
+                        : 'Prix fixes pour la Rédaction humaine · Crédits à la tâche générés sur site pour CV & Devis'}
+                    </p>
+                  </div>
+
+                  {/* Toolbar Row: Billing Filter + Search Input + Pole Switch */}
+                  <div className="px-5 sm:px-8 pb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    {/* Left Billing Filter Cycle Button */}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setAgenceBillingFilter((prev) =>
+                          prev === 'all' ? 'fixed' : prev === 'fixed' ? 'credits' : 'all',
+                        )
+                      }
+                      className="h-10 px-4 rounded-full bg-white border border-[#DCE8FA] hover:border-[#0B56A4] text-xs font-semibold text-[#050A38] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <span>
+                        {agenceBillingFilter === 'all'
+                          ? isEn
+                            ? 'All formulas'
+                            : 'Toutes les formules'
+                          : agenceBillingFilter === 'fixed'
+                            ? isEn
+                              ? 'Fixed price'
+                              : 'Prix fixes'
+                            : isEn
+                              ? 'Task credits'
+                              : 'Par crédits'}
+                      </span>
+                      <ChevronDown className="w-3.5 h-3.5 text-[#4A5E7A]" />
+                    </button>
+
+                    {/* Center Search Bar */}
+                    <div className="flex-1 max-w-md mx-auto w-full h-10 pl-3.5 pr-1 rounded-full bg-[#F8FAFF] border border-[#DCE8FA] focus-within:border-[#0B56A4] flex items-center gap-2 transition-colors">
+                      <Search className="w-4 h-4 text-[#64748B] shrink-0" />
+                      <input
+                        type="search"
+                        value={agenceSearch}
+                        onChange={(e) => setAgenceSearch(e.target.value)}
+                        placeholder={
+                          isEn ? 'Search a pole or task (ATS, quote...)' : 'Rechercher un pôle ou une tâche (CV, devis...)'
+                        }
+                        aria-label={isEn ? 'Search formulas' : 'Rechercher une formule'}
+                        className="w-full bg-transparent text-xs sm:text-sm text-[#050A38] placeholder:text-[#64748B] focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAgenceSearch('');
+                          setAgenceBillingFilter('all');
+                        }}
+                        aria-label={isEn ? 'Reset filters' : 'Réinitialiser les filtres'}
+                        className="w-8 h-8 rounded-full bg-[#050A38] hover:bg-[#0B56A4] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                      >
+                        <SlidersHorizontal className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    {/* Right Active Pole Quick Toggle */}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActivePackId((prev) =>
+                          prev === 'redaction' ? 'cv' : prev === 'cv' ? 'devis' : 'redaction',
+                        )
+                      }
+                      className="h-10 px-4 rounded-full bg-white border border-[#DCE8FA] hover:border-[#0B56A4] text-xs font-semibold text-[#050A38] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <span>{activePack.shortLabel}</span>
+                      <ChevronDown className="w-3.5 h-3.5 text-[#4A5E7A]" />
+                    </button>
+                  </div>
+
+                  {/* Main Cards Area */}
+                  <div className="px-5 sm:px-8 pb-12 pt-4">
+                    {filteredFolders.length === 0 ? (
+                      <div className="py-12 text-center rounded-2xl border border-dashed border-[#CBD5E1] bg-[#F8FAFF]">
+                        <p className="text-sm font-medium text-[#050A38]">
+                          {isEn
+                            ? 'No formula matches your filter.'
+                            : 'Aucune formule ne correspond à cette recherche.'}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAgenceSearch('');
+                            setAgenceBillingFilter('all');
+                          }}
+                          className="mt-3 h-9 px-4 rounded-full bg-[#050A38] text-white text-xs font-semibold cursor-pointer"
+                        >
+                          {isEn ? 'Show all formulas' : 'Afficher toutes les formules'}
+                        </button>
+                      </div>
+                    ) : agenceViewMode === 'grid' ? (
+                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-6 items-end pt-8">
+                        {filteredFolders.map((card) => {
+                          const FallbackIcon = card.fallbackIcon;
+                          const isSelected = activePackId === card.id;
+
+                          return (
+                            <article
+                              key={card.id}
+                              onClick={() => setActivePackId(card.id)}
+                              className={`relative rounded-[28px] ${card.folderBg} border ${card.folderBorder} pt-10 px-3 pb-3 cursor-pointer transition-transform duration-200 ${
+                                isSelected
+                                  ? 'ring-4 ring-[#050A38]/20 -translate-y-1.5 shadow-[0_24px_50px_-14px_rgba(5,10,56,0.3)]'
+                                  : 'hover:-translate-y-1 shadow-[0_18px_38px_-16px_rgba(5,10,56,0.2)]'
+                              }`}
+                            >
+                              {/* Top Cutout Concave Ear & Visual Portrait Peeking Out */}
+                              <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                                <div className="w-16 h-16 rounded-2xl bg-white p-1 shadow-[0_10px_24px_-6px_rgba(5,10,56,0.28)] overflow-hidden flex items-center justify-center">
+                                  {!card.imgFailed ? (
+                                    <img
+                                      src={card.imageSrc}
+                                      alt={card.title}
+                                      width={64}
+                                      height={64}
+                                      decoding="async"
+                                      referrerPolicy="no-referrer"
+                                      onError={card.onImgError}
+                                      className="w-full h-full object-cover object-top rounded-xl"
+                                    />
+                                  ) : (
+                                    <FallbackIcon className={`w-7 h-7 ${card.accentText}`} />
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* Stepped Layered White Deliverable Slips (Zazzle / eBay / Etsy Folder Stack) */}
+                              <div className="mt-2 flex flex-col items-center space-y-[-8px]">
+                                {card.slips.map((slip) => (
+                                  <div
+                                    key={slip.name}
+                                    className={`${slip.widthClass} rounded-t-2xl bg-white border border-[#E5EEFA] px-3.5 pt-2.5 pb-4 shadow-[0_-4px_12px_rgba(5,10,56,0.06)] flex items-center justify-between gap-2`}
+                                  >
+                                    <div className="flex items-center gap-2 min-w-0">
+                                      <span className="w-5 h-5 rounded-full bg-[#F4F8FF] border border-[#DCE8FA] flex items-center justify-center shrink-0">
+                                        <FallbackIcon className={`w-3 h-3 ${card.accentText}`} />
+                                      </span>
+                                      <span className="text-xs font-semibold text-[#050A38] truncate">
+                                        {slip.name}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center gap-1 shrink-0">
+                                      <span className="text-[10px] font-medium text-[#64748B] whitespace-nowrap">
+                                        {slip.tag}
+                                      </span>
+                                      <MoreVertical className="w-3.5 h-3.5 text-[#94A3B8]" />
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+
+                              {/* Foreground White Wallet Pocket Card */}
+                              <div className="relative z-20 -mt-3 rounded-[22px] bg-white px-4 pt-5 pb-4 shadow-[0_14px_30px_-10px_rgba(5,10,56,0.22)] text-center">
+                                <h3 className="font-display text-lg sm:text-xl font-bold text-[#050A38]">
+                                  {card.title}
+                                </h3>
+                                <p className="mt-1.5 text-xs text-[#4B5675] leading-relaxed min-h-[38px]">
+                                  {card.subtitle}
+                                </p>
+
+                                <div className="mt-4 pt-3 border-t border-[#F1F5F9] flex items-center justify-between gap-2">
+                                  <span className="text-[11px] font-medium text-[#64748B] text-left">
+                                    {card.footerLabel}
+                                  </span>
+                                  {card.ctaHref ? (
+                                    <a
+                                      href={card.ctaHref}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      onClick={(e) => e.stopPropagation()}
+                                      className={`font-display text-base sm:text-lg font-extrabold ${card.accentText} hover:underline inline-flex items-center gap-1 whitespace-nowrap`}
+                                    >
+                                      <span>{card.priceBadge}</span>
+                                      <ArrowUpRight className="w-4 h-4" />
+                                    </a>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setActivePackId(card.id);
+                                        scrollToContact(card.title);
+                                      }}
+                                      className={`font-display text-base sm:text-lg font-extrabold ${card.accentText} hover:underline inline-flex items-center gap-1 whitespace-nowrap cursor-pointer`}
+                                    >
+                                      <span>{card.priceBadge}</span>
+                                      <ArrowRight className="w-4 h-4" />
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      /* Compact List View Mode */
+                      <div className="space-y-3 max-w-4xl mx-auto">
+                        {filteredFolders.map((card) => {
+                          const FallbackIcon = card.fallbackIcon;
+                          const isSelected = activePackId === card.id;
+                          return (
+                            <div
+                              key={card.id}
+                              onClick={() => setActivePackId(card.id)}
+                              className={`rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer transition-colors ${
+                                isSelected
+                                  ? 'bg-[#F4F8FF] border-[#0B56A4]/40'
+                                  : 'bg-white border-[#E2ECFD] hover:border-[#93C5FD]'
+                              }`}
+                            >
+                              <div className="flex items-start sm:items-center gap-3.5">
+                                <div className={`w-11 h-11 rounded-2xl ${card.folderBg} text-white flex items-center justify-center shrink-0`}>
+                                  <FallbackIcon className="w-5 h-5" />
+                                </div>
+                                <div>
+                                  <div className="font-display text-base font-bold text-[#050A38]">
+                                    {card.title}
+                                  </div>
+                                  <p className="text-xs text-[#4B5675] mt-0.5">{card.subtitle}</p>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                                <span className={`font-display text-sm font-extrabold ${card.accentText}`}>
+                                  {card.priceBadge}
+                                </span>
+                                {card.ctaHref ? (
+                                  <a
+                                    href={card.ctaHref}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="h-9 px-4 rounded-full bg-[#050A38] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+                                  >
+                                    <span>{isEn ? 'Open' : 'Ouvrir'}</span>
+                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                  </a>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setActivePackId(card.id);
+                                      scrollToContact(card.title);
+                                    }}
+                                    className="h-9 px-4 rounded-full bg-[#050A38] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                                  >
+                                    <span>{isEn ? 'Buy credits' : 'Acheter'}</span>
+                                    <ArrowRight className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Curved Midnight-Navy Bottom Dock with Center Saddle Cutout */}
+                  <div className="relative bg-[#050A38] text-white px-5 sm:px-8 py-4 flex items-center justify-between gap-3">
+                    {/* Left Quick-Select Circular Pole Controls */}
+                    <div className="flex items-center gap-2">
+                      {[
+                        {
+                          id: 'redaction' as PackageId,
+                          icon: FileText,
+                          label: 'Wemantche Rédaction',
+                        },
+                        {
+                          id: 'cv' as PackageId,
+                          icon: Briefcase,
+                          label: 'Wemantche CV',
+                        },
+                        {
+                          id: 'devis' as PackageId,
+                          icon: Receipt,
+                          label: 'Wemantche Devis',
+                        },
+                      ].map((dockItem) => {
+                        const DockIcon = dockItem.icon;
+                        const active = activePackId === dockItem.id;
+                        return (
+                          <button
+                            key={dockItem.id}
+                            type="button"
+                            onClick={() => setActivePackId(dockItem.id)}
+                            aria-label={dockItem.label}
+                            title={dockItem.label}
+                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-[#3B82F6] text-white'
+                                : 'bg-white text-[#050A38] hover:bg-[#DBEAFE]'
+                            }`}
+                          >
+                            <DockIcon className="w-4 h-4" />
+                          </button>
+                        );
+                      })}
+                      <a
+                        href="#methode"
+                        aria-label={isEn ? 'View execution method' : 'Voir la méthode de livraison'}
+                        title={isEn ? 'Execution method' : 'Méthode de livraison'}
+                        className="hidden sm:flex w-10 h-10 rounded-full bg-white text-[#050A38] hover:bg-[#DBEAFE] items-center justify-center transition-colors"
+                      >
+                        <Compass className="w-4 h-4" />
+                      </a>
+                    </div>
+
+                    {/* Center Raised White '+' Action Button in Curved Dome Saddle */}
+                    <div className="absolute left-1/2 -translate-x-1/2 -top-6 rounded-full bg-[#050A38] p-2">
+                      <button
+                        type="button"
+                        onClick={triggerActivePackAction}
+                        aria-label={activePack.ctaLabel}
+                        title={activePack.ctaLabel}
+                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white hover:bg-[#DBEAFE] text-[#050A38] shadow-[0_8px_20px_rgba(5,10,56,0.3)] flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+                      >
+                        <Plus className="w-5 h-5 sm:w-6 sm:h-6" />
+                      </button>
+                    </div>
+
+                    {/* Right WEMANTCHE Branded CTA Capsule */}
+                    {activePack.href ? (
+                      <a
+                        href={activePack.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="h-10 pl-1.5 pr-3.5 rounded-full bg-white hover:bg-[#DBEAFE] text-[#050A38] text-xs font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span className="w-7 h-7 rounded-full bg-[#050A38] p-1 flex items-center justify-center shrink-0">
+                          <img
+                            src="/assets/wemantche-logo.png"
+                            alt=""
+                            className="w-full h-full object-contain brightness-0 invert"
+                          />
+                        </span>
+                        <span className="hidden sm:inline">{isEn ? 'Order now' : 'Commander'}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => scrollToContact(activePack.title)}
+                        className="h-10 pl-1.5 pr-3.5 rounded-full bg-white hover:bg-[#DBEAFE] text-[#050A38] text-xs font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <span className="w-7 h-7 rounded-full bg-[#050A38] p-1 flex items-center justify-center shrink-0">
+                          <img
+                            src="/assets/wemantche-logo.png"
+                            alt=""
+                            className="w-full h-full object-contain brightness-0 invert"
+                          />
+                        </span>
+                        <span className="hidden sm:inline">{isEn ? 'Buy credits' : 'Acheter crédits'}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </section>
 
         {/* SECTION 5: Editorial Directional Signpost Showcase (#methode) */}
