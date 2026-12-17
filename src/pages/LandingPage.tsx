@@ -6,7 +6,6 @@ import {
   Check,
   ChevronDown,
   Clock,
-  Compass,
   FileText,
   Globe,
   LayoutGrid,
@@ -908,14 +907,6 @@ export function LandingPage() {
               );
             });
 
-            const triggerActivePackAction = () => {
-              if (activePack.href) {
-                window.open(activePack.href, '_blank', 'noopener,noreferrer');
-                return;
-              }
-              scrollToContact(activePack.title);
-            };
-
             return (
               <div
                 data-reveal
@@ -1057,7 +1048,7 @@ export function LandingPage() {
                   </div>
 
                   {/* Main Cards Area */}
-                  <div className="px-5 sm:px-8 pb-12 pt-4">
+                  <div className="px-5 sm:px-8 pb-8 sm:pb-10 pt-4">
                     {filteredFolders.length === 0 ? (
                       <div className="py-12 text-center rounded-2xl border border-dashed border-[#CBD5E1] bg-[#F8FAFF]">
                         <p className="text-sm font-medium text-[#050A38]">
@@ -1243,106 +1234,6 @@ export function LandingPage() {
                           );
                         })}
                       </div>
-                    )}
-                  </div>
-
-                  {/* Curved Midnight-Navy Bottom Dock with Center Saddle Cutout */}
-                  <div className="relative bg-[#050A38] text-white px-5 sm:px-8 py-4 flex items-center justify-between gap-3">
-                    {/* Left Quick-Select Circular Pole Controls */}
-                    <div className="flex items-center gap-2">
-                      {[
-                        {
-                          id: 'redaction' as PackageId,
-                          icon: FileText,
-                          label: 'Wemantche Rédaction',
-                        },
-                        {
-                          id: 'cv' as PackageId,
-                          icon: Briefcase,
-                          label: 'Wemantche CV',
-                        },
-                        {
-                          id: 'devis' as PackageId,
-                          icon: Receipt,
-                          label: 'Wemantche Devis',
-                        },
-                      ].map((dockItem) => {
-                        const DockIcon = dockItem.icon;
-                        const active = activePackId === dockItem.id;
-                        return (
-                          <button
-                            key={dockItem.id}
-                            type="button"
-                            onClick={() => setActivePackId(dockItem.id)}
-                            aria-label={dockItem.label}
-                            title={dockItem.label}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                              active
-                                ? 'bg-[#3B82F6] text-white'
-                                : 'bg-white text-[#050A38] hover:bg-[#DBEAFE]'
-                            }`}
-                          >
-                            <DockIcon className="w-4 h-4" />
-                          </button>
-                        );
-                      })}
-                      <a
-                        href="#methode"
-                        aria-label={isEn ? 'View execution method' : 'Voir la méthode de livraison'}
-                        title={isEn ? 'Execution method' : 'Méthode de livraison'}
-                        className="hidden sm:flex w-10 h-10 rounded-full bg-white text-[#050A38] hover:bg-[#DBEAFE] items-center justify-center transition-colors"
-                      >
-                        <Compass className="w-4 h-4" />
-                      </a>
-                    </div>
-
-                    {/* Center Raised White '+' Action Button in Curved Dome Saddle */}
-                    <div className="absolute left-1/2 -translate-x-1/2 -top-6 rounded-full bg-[#050A38] p-2">
-                      <button
-                        type="button"
-                        onClick={triggerActivePackAction}
-                        aria-label={activePack.ctaLabel}
-                        title={activePack.ctaLabel}
-                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white hover:bg-[#DBEAFE] text-[#050A38] shadow-[0_8px_20px_rgba(5,10,56,0.3)] flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer"
-                      >
-                        <Plus className="w-5 h-5 sm:w-6 sm:h-6" />
-                      </button>
-                    </div>
-
-                    {/* Right WEMANTCHE Branded CTA Capsule */}
-                    {activePack.href ? (
-                      <a
-                        href={activePack.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="h-10 pl-1.5 pr-3.5 rounded-full bg-white hover:bg-[#DBEAFE] text-[#050A38] text-xs font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <span className="w-7 h-7 rounded-full bg-[#050A38] p-1 flex items-center justify-center shrink-0">
-                          <img
-                            src="/assets/wemantche-logo.png"
-                            alt=""
-                            className="w-full h-full object-contain brightness-0 invert"
-                          />
-                        </span>
-                        <span className="hidden sm:inline">{isEn ? 'Order now' : 'Commander'}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => scrollToContact(activePack.title)}
-                        className="h-10 pl-1.5 pr-3.5 rounded-full bg-white hover:bg-[#DBEAFE] text-[#050A38] text-xs font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                      >
-                        <span className="w-7 h-7 rounded-full bg-[#050A38] p-1 flex items-center justify-center shrink-0">
-                          <img
-                            src="/assets/wemantche-logo.png"
-                            alt=""
-                            className="w-full h-full object-contain brightness-0 invert"
-                          />
-                        </span>
-                        <span className="hidden sm:inline">{isEn ? 'Buy credits' : 'Acheter crédits'}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
                     )}
                   </div>
                 </div>
