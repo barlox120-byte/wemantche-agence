@@ -26,7 +26,7 @@ import editorialCareerSpecialist from '../assets/images/editorial_career_special
 import wemantcheDevisEmerald from '../assets/images/wemantche_devis_emerald_1797423911244.jpg';
 
 type PoleId = 'redaction' | 'cv' | 'devis';
-type PackageId = 'cv-express' | 'career-full' | 'redaction-pro' | 'business-devis';
+type PackageId = 'redaction' | 'cv' | 'devis';
 
 const REDACTION_PLATFORM_URL = 'https://redaction.wemantche.com/';
 
@@ -35,7 +35,7 @@ export function LandingPage() {
   const isEn = locale === 'en';
 
   const [activePoleId, setActivePoleId] = useState<PoleId>('cv');
-  const [activePackId, setActivePackId] = useState<PackageId>('career-full');
+  const [activePackId, setActivePackId] = useState<PackageId>('redaction');
   const [openFaq, setOpenFaq] = useState<number | null>(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -140,9 +140,9 @@ export function LandingPage() {
       tabLabel: 'Wemantche Rédaction',
       name: 'Wemantche Rédaction',
       subtitle: isEn
-        ? 'Publish-ready web pages, long-form articles, executive speeches, and formal letters aligned with your brand tone.'
-        : 'Rédaction d’articles de fond, pages web, dossiers professionnels et courriers officiels prêts à convaincre.',
-      metric: isEn ? 'From 25,000 FCFA · 24h–48h' : 'Dès 25 000 FCFA · 24h–48h',
+        ? 'Publish-ready web pages, school papers, long-form articles, and formal letters at upfront fixed prices.'
+        : 'Rédaction d’articles, exposés scolaires, textes web et courriers officiels avec tarifs à prix fixe.',
+      metric: isEn ? 'Fixed prices · 24h–48h' : 'Tarifs à prix fixe · 24h–48h',
       cta: isEn ? 'Open platform' : 'Accéder au pôle',
       href: REDACTION_PLATFORM_URL,
       icon: FileText,
@@ -152,10 +152,10 @@ export function LandingPage() {
       tabLabel: 'Wemantche CV',
       name: 'Wemantche CV',
       subtitle: isEn
-        ? 'ATS-compliant executive resumes, tailored cover letters, and LinkedIn positioning built to win callbacks.'
-        : 'Conception de CV modernes compatibles ATS, lettres de motivation ciblées et optimisation LinkedIn sous 48h.',
-      metric: isEn ? 'From 10,000 FCFA · PDF & Word' : 'Dès 10 000 FCFA · PDF & Word',
-      cta: isEn ? 'Order CV' : 'Commander un CV',
+        ? 'ATS-compliant executive resumes, tailored cover letters, and LinkedIn positioning—buy credits and use them on each task.'
+        : 'CV modernes compatibles ATS, lettres de motivation et profils LinkedIn : achetez vos crédits selon vos tâches.',
+      metric: isEn ? 'Task credits · PDF & Word' : 'Achat de crédits · PDF & Word',
+      cta: isEn ? 'Buy CV credits' : 'Acheter des crédits CV',
       icon: Briefcase,
     },
     {
@@ -163,10 +163,10 @@ export function LandingPage() {
       tabLabel: 'Wemantche Devis',
       name: 'Wemantche Devis',
       subtitle: isEn
-        ? 'Itemized FCFA/EUR commercial quotes, structured proforma invoices, and clear B2B proposals built to close deals.'
-        : 'Montage de devis chiffrés en FCFA/EUR, factures proformas structurées et offres B2B prêtes à signer.',
-      metric: isEn ? 'From 35,000 FCFA · Sign-ready' : 'Dès 35 000 FCFA · Prêt à signer',
-      cta: isEn ? 'Request quote' : 'Demander un devis',
+        ? 'Itemized FCFA/EUR commercial quotes, structured proforma invoices, and B2B offers funded with task credits.'
+        : 'Montage de devis chiffrés, factures proformas et offres B2B financés par achat de crédits à la tâche.',
+      metric: isEn ? 'Task credits · Sign-ready' : 'Achat de crédits · Prêt à signer',
+      cta: isEn ? 'Buy Quote credits' : 'Acheter des crédits Devis',
       icon: Receipt,
     },
   ];
@@ -178,53 +178,59 @@ export function LandingPage() {
       shortLabel: string;
       title: string;
       division: string;
-      price: string;
+      badgeModel: string;
       sla: string;
       deliverables: string;
       revisions: string;
+      ctaLabel: string;
       href?: string;
     }
   > = {
-    'cv-express': {
-      id: 'cv-express',
-      shortLabel: isEn ? 'Express CV' : 'CV Express',
-      title: isEn ? 'Express ATS Resume Pack' : 'Formule CV Express ATS',
-      division: 'Wemantche CV',
-      price: '10 000 FCFA',
-      sla: isEn ? 'Delivered in 48h' : 'Livré sous 48h',
-      deliverables: isEn ? 'Modern ATS Resume (PDF HD + Word)' : 'CV moderne ATS (PDF HD + Word)',
-      revisions: isEn ? '1 refinement round included' : '1 série de retouches incluse',
-    },
-    'career-full': {
-      id: 'career-full',
-      shortLabel: isEn ? 'Full Career' : 'Pack Carrière',
-      title: isEn ? 'Complete Career Pack' : 'Pack Carrière Complet',
-      division: 'Wemantche CV',
-      price: '18 000 FCFA',
-      sla: isEn ? 'Delivered in 24h–48h' : 'Livré sous 24h–48h',
-      deliverables: isEn ? 'ATS Resume + Targeted Cover Letter + LinkedIn' : 'CV ATS + Lettre ciblée + Optimisation LinkedIn',
-      revisions: isEn ? '2 refinement rounds included' : '2 séries de retouches incluses',
-    },
-    'redaction-pro': {
-      id: 'redaction-pro',
-      shortLabel: isEn ? 'Copywriting' : 'Rédaction Pro',
-      title: isEn ? 'Pro Copywriting Pack (3 Deliverables)' : 'Pack Rédaction Pro (3 Contenus)',
-      division: 'Wemantche Rédaction',
-      price: '25 000 FCFA',
-      sla: isEn ? 'On redaction.wemantche.com' : 'Sur redaction.wemantche.com',
-      deliverables: isEn ? '3 structured web articles or corporate docs' : '3 articles web ou courriers pro structurés',
-      revisions: isEn ? 'Senior proofreading & SEO calibration' : 'Relecture senior & calibrage SEO inclus',
+    redaction: {
+      id: 'redaction',
+      shortLabel: isEn ? 'Rédaction · Fixed' : 'Rédaction · Prix fixe',
+      title: isEn ? 'Fixed-Price Copywriting & Academic Formulas' : 'Formules Rédaction à Prix Fixe',
+      division: 'Wemantche Rédaction · redaction.wemantche.com',
+      badgeModel: isEn ? 'Fixed price' : 'Prix fixes',
+      sla: isEn ? 'Set rate per document · 24h–48h' : 'Tarif fixé à l’avance · 24h–48h',
+      deliverables: isEn
+        ? 'Transparent fixed rates for school papers, web articles, speeches, and corporate docs.'
+        : 'Tarifs fixes connus dès la commande pour exposés scolaires, articles web, discours et courriers pro.',
+      revisions: isEn
+        ? 'Senior editorial review · HD PDF & editable Word included'
+        : 'Relecture orthotypographique senior · PDF HD & Word inclus',
+      ctaLabel: isEn ? 'Order on Wemantche Rédaction' : 'Commander sur Wemantche Rédaction',
       href: REDACTION_PLATFORM_URL,
     },
-    'business-devis': {
-      id: 'business-devis',
-      shortLabel: isEn ? 'B2B Quotes' : 'Business & Devis',
-      title: isEn ? 'Business & B2B Quotes Pack' : 'Pack Business & Devis Pro',
+    cv: {
+      id: 'cv',
+      shortLabel: isEn ? 'CV · Credits' : 'Wemantche CV · Crédits',
+      title: isEn ? 'Task Credits for ATS Resumes & Career' : 'Achat de Crédits — Wemantche CV',
+      division: 'Wemantche CV',
+      badgeModel: isEn ? 'Task credits' : 'Système à crédits',
+      sla: isEn ? 'Buy once, spend per task · 24h–48h' : 'Crédits à la tâche · 24h–48h',
+      deliverables: isEn
+        ? 'Purchase credits and spend them on demand for ATS resumes, cover letters, and LinkedIn updates.'
+        : 'Achetez des crédits puis utilisez-les selon vos besoins : CV ATS, lettre de motivation et LinkedIn.',
+      revisions: isEn
+        ? 'Delivered in PDF HD & Word (.docx) with refinement rounds included'
+        : 'Livraison PDF HD & Word (.docx) avec retouches incluses sur chaque tâche',
+      ctaLabel: isEn ? 'Buy Wemantche CV credits' : 'Acheter des crédits Wemantche CV',
+    },
+    devis: {
+      id: 'devis',
+      shortLabel: isEn ? 'Devis · Credits' : 'Wemantche Devis · Crédits',
+      title: isEn ? 'Task Credits for Quotes & Proformas' : 'Achat de Crédits — Wemantche Devis',
       division: 'Wemantche Devis',
-      price: '35 000 FCFA',
-      sla: isEn ? 'Priority 24h turnaround' : 'Traitement prioritaire 24h',
-      deliverables: isEn ? 'Proforma templates + Full B2B offer deck' : 'Modèles proformas + Offre commerciale complète',
-      revisions: isEn ? '2 priority revisions · PDF & Word' : '2 retouches prioritaires · PDF & Word',
+      badgeModel: isEn ? 'Task credits' : 'Système à crédits',
+      sla: isEn ? 'Buy once, spend per task · 24h' : 'Crédits à la tâche · 24h',
+      deliverables: isEn
+        ? 'Buy task credits and generate itemized commercial quotes, proformas, and B2B tenders whenever needed.'
+        : 'Achetez des crédits à utiliser librement pour chaque tâche : devis chiffré, proforma et offre B2B.',
+      revisions: isEn
+        ? 'Sign-ready FCFA/EUR layout in PDF & Word with priority review'
+        : 'Mise en page FCFA/EUR prête à signer (PDF & Word) avec relecture dédiée',
+      ctaLabel: isEn ? 'Buy Wemantche Devis credits' : 'Acheter des crédits Wemantche Devis',
     },
   };
 
@@ -446,7 +452,7 @@ export function LandingPage() {
 
             {/* Bottom 3-Card Dashboard Triptych Anchored Inside Hero */}
             <div className="relative z-10 max-w-5xl mx-auto mt-10 sm:mt-14 px-3 sm:px-8 grid md:grid-cols-12 gap-4 items-end wm-fade-up-delay-2">
-              {/* Left Card: Wemantche Rédaction */}
+              {/* Left Card: Wemantche Rédaction (Fixed Prices) */}
               <div className="hidden md:block md:col-span-4 rounded-t-[22px] bg-white/95 backdrop-blur-md text-[#050A38] p-5 border border-b-0 border-white shadow-[0_20px_48px_-14px_rgba(5,10,56,0.28)] space-y-4">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EBF1FA]">
                   <div className="flex items-center gap-2.5">
@@ -460,27 +466,27 @@ export function LandingPage() {
                   </div>
                   <span className="text-[11px] font-semibold text-[#0B56A4]">24h–48h</span>
                 </div>
-                <div className="flex items-end justify-between">
+                <div className="flex items-end justify-between gap-2">
                   <div>
                     <div className="text-[11px] text-[#6E7996]">
-                      {isEn ? 'Pro Copywriting Pack' : 'Pack Rédaction Pro'}
+                      {isEn ? 'Clear fixed-rate formulas' : 'Formules à tarif connu d’avance'}
                     </div>
                     <div className="font-display text-lg font-bold text-[#050A38]">
-                      {isEn ? '3 Web & Business Docs' : '3 Contenus & Courriers'}
+                      {isEn ? 'Papers, Web & Letters' : 'Exposés, Textes & Courriers'}
                     </div>
                   </div>
-                  <div className="font-display text-xl font-extrabold text-[#0B56A4] tabular-nums">
-                    25 000 <span className="text-xs font-semibold">FCFA</span>
+                  <div className="font-display text-base font-extrabold text-[#0B56A4] whitespace-nowrap">
+                    {isEn ? 'Fixed price' : 'Prix fixes'}
                   </div>
                 </div>
                 <div className="flex items-center gap-4 text-[11px] font-medium text-[#4B5675] pt-1">
-                  <span>{isEn ? 'SEO calibrated' : 'Calibrage SEO'}</span>
+                  <span>{isEn ? 'No hidden fees' : 'Tarif fixe garanti'}</span>
                   <span aria-hidden="true">·</span>
                   <span>{isEn ? 'Senior review' : 'Relecture senior'}</span>
                 </div>
               </div>
 
-              {/* Center Elevated Focus Card: Wemantche Devis */}
+              {/* Center Elevated Focus Card: Wemantche Devis (Credit-based) */}
               <div className="md:col-span-4 rounded-t-[24px] bg-white text-[#050A38] p-5 sm:p-6 border border-b-0 border-white shadow-[0_28px_64px_-12px_rgba(5,10,56,0.34)] space-y-4">
                 <div className="flex items-center gap-3">
                   <span className="w-9 h-9 rounded-full bg-[#050A38] text-white flex items-center justify-center shrink-0">
@@ -494,11 +500,11 @@ export function LandingPage() {
                   </div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl sm:text-[1.65rem] font-extrabold text-[#050A38] tabular-nums">
-                    35 000 <span className="text-xs font-bold text-[#0B56A4]">FCFA</span>
+                  <div className="font-display text-2xl sm:text-[1.55rem] font-extrabold text-[#050A38]">
+                    {isEn ? 'Task Credits' : 'Achat de crédits'}
                   </div>
                   <div className="text-[11px] text-[#059669] font-semibold mt-0.5">
-                    {isEn ? 'Sign-ready PDF & Word · 24h' : 'Prêt à signer PDF & Word · 24h'}
+                    {isEn ? 'Spend credits per quote · Sign-ready 24h' : 'Utilisez vos crédits par tâche · Livré 24h'}
                   </div>
                 </div>
                 <div className="rounded-2xl bg-gradient-to-br from-[#F4F8FF] to-[#DBEAFE] border border-[#CFE1FD] p-4 space-y-5">
@@ -507,16 +513,18 @@ export function LandingPage() {
                       <path d="M2 16L6.5 4L11 11.5L15.5 4L20 16" stroke="#0B56A4" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                       <path d="M8 4L12.5 16L17 8.5L21.5 16L26 4" stroke="#050A38" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-                    <span className="text-[11px] font-semibold text-[#0B56A4]">#2026-B2B</span>
+                    <span className="text-[11px] font-semibold text-[#0B56A4]">
+                      {isEn ? 'Pay per task' : 'À la tâche'}
+                    </span>
                   </div>
                   <div className="flex items-center justify-between text-[11px] font-medium text-[#4B5675]">
-                    <span>{isEn ? '4 itemized scopes' : '4 postes détaillés'}</span>
-                    <span className="font-bold text-[#050A38]">FCFA / EUR</span>
+                    <span>{isEn ? 'Quotes, proformas & decks' : 'Devis, proformas & B2B'}</span>
+                    <span className="font-bold text-[#050A38]">PDF &amp; Word</span>
                   </div>
                 </div>
               </div>
 
-              {/* Right Card: Wemantche CV */}
+              {/* Right Card: Wemantche CV (Credit-based) */}
               <div className="hidden md:block md:col-span-4 rounded-t-[22px] bg-white/95 backdrop-blur-md text-[#050A38] p-5 border border-b-0 border-white shadow-[0_20px_48px_-14px_rgba(5,10,56,0.28)] space-y-4">
                 <div className="flex items-center gap-3 pb-3 border-b border-[#EBF1FA]">
                   {!careerImgFailed ? (
@@ -542,17 +550,19 @@ export function LandingPage() {
                     </div>
                   </div>
                 </div>
-                <div className="font-display text-2xl font-extrabold text-[#050A38] tabular-nums">
-                  18 000 <span className="text-xs font-bold text-[#4F46E5]">FCFA</span>
+                <div className="font-display text-2xl font-extrabold text-[#050A38]">
+                  {isEn ? 'Task Credits' : 'Achat de crédits'}
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="rounded-xl bg-[#F4F7FC] p-2.5 text-[11px]">
-                    <div className="text-[#6E7996]">{isEn ? 'Formats' : 'Formats'}</div>
-                    <div className="font-bold text-[#050A38] mt-0.5">PDF &amp; Word</div>
+                    <div className="text-[#6E7996]">{isEn ? 'Usage' : 'Mode'}</div>
+                    <div className="font-bold text-[#050A38] mt-0.5">
+                      {isEn ? 'Per task' : 'Selon vos tâches'}
+                    </div>
                   </div>
                   <div className="rounded-xl bg-[#EEF2FF] p-2.5 text-[11px]">
-                    <div className="text-[#4F46E5]">{isEn ? 'Revisions' : 'Retouches'}</div>
-                    <div className="font-bold text-[#050A38] mt-0.5">2 incluses</div>
+                    <div className="text-[#4F46E5]">{isEn ? 'Formats' : 'Livrables'}</div>
+                    <div className="font-bold text-[#050A38] mt-0.5">PDF &amp; Word</div>
                   </div>
                 </div>
               </div>
@@ -743,11 +753,11 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 4: Transparent FCFA Packages Configurator Card */}
+        {/* SECTION 4: Fixed Prices & Task-Based Credits Configurator Card */}
         <section id="agence" className="scroll-mt-24 max-w-5xl mx-auto px-4 sm:px-6 py-16 lg:py-24 text-center">
           <div data-reveal className="wm-reveal max-w-2xl mx-auto">
             <div className="text-xs font-semibold text-[#0B56A4]">
-              {isEn ? 'Clear pricing in FCFA' : 'Formules transparentes en FCFA'}
+              {isEn ? 'Fixed pricing & task credits' : 'Prix fixes & crédits à la tâche'}
             </div>
             <h2
               className="mt-2 font-display text-3xl sm:text-4xl lg:text-[2.55rem] font-bold tracking-tight text-[#050A38] leading-[1.14]"
@@ -755,11 +765,11 @@ export function LandingPage() {
             >
               {isEn ? (
                 <>
-                  Deliverables built with <span className="text-[#0B56A4]">clarity &amp; value</span> on every brief
+                  Fixed prices &amp; <span className="text-[#0B56A4]">task credits</span> adapted to each pole
                 </>
               ) : (
                 <>
-                  Des formules claires et <span className="text-[#0B56A4]">rentables</span> pour chaque besoin
+                  Prix fixes &amp; <span className="text-[#0B56A4]">achat de crédits</span> adaptés à chaque pôle
                 </>
               )}
             </h2>
@@ -772,8 +782,8 @@ export function LandingPage() {
             data-reveal
             className="wm-reveal mt-10 max-w-2xl mx-auto rounded-[24px] bg-white border border-[#DCE9FD] shadow-[0_26px_64px_-18px_rgba(11,86,164,0.18)] p-6 sm:p-8 text-left space-y-6"
           >
-            {/* Package Selector Buttons */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-xl bg-[#F4F8FF] border border-[#E2ECFD]">
+            {/* Pole Formula Selector Buttons */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-xl bg-[#F4F8FF] border border-[#E2ECFD]">
               {(Object.keys(packages) as PackageId[]).map((pid) => {
                 const p = packages[pid];
                 const selected = activePackId === pid;
@@ -782,7 +792,7 @@ export function LandingPage() {
                     key={pid}
                     type="button"
                     onClick={() => setActivePackId(pid)}
-                    className={`py-2 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap truncate ${
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap truncate ${
                       selected
                         ? 'bg-[#050A38] text-white shadow-xs'
                         : 'text-[#4B5675] hover:text-[#050A38]'
@@ -811,8 +821,8 @@ export function LandingPage() {
                 </div>
               </div>
               <div className="text-right">
-                <div className="font-display text-2xl font-extrabold text-[#050A38] tabular-nums">
-                  {activePack.price}
+                <div className="font-display text-xl sm:text-2xl font-extrabold text-[#050A38]">
+                  {activePack.badgeModel}
                 </div>
                 <div className="text-xs font-medium text-[#0B56A4]">{activePack.sla}</div>
               </div>
@@ -822,7 +832,7 @@ export function LandingPage() {
             <div className="grid sm:grid-cols-2 gap-3.5">
               <div className="rounded-xl bg-[#F8FAFF] border border-[#E2ECFD] p-3.5">
                 <div className="text-[11px] font-semibold text-[#6E7996]">
-                  {isEn ? 'Included deliverables' : 'Contenu inclus'}
+                  {isEn ? 'How billing works' : 'Fonctionnement de la formule'}
                 </div>
                 <div className="mt-1 text-xs sm:text-sm font-semibold text-[#050A38]">
                   {activePack.deliverables}
@@ -830,7 +840,7 @@ export function LandingPage() {
               </div>
               <div className="rounded-xl bg-[#F8FAFF] border border-[#E2ECFD] p-3.5">
                 <div className="text-[11px] font-semibold text-[#6E7996]">
-                  {isEn ? 'Quality & revisions' : 'Suivi & retouches'}
+                  {isEn ? 'Quality & deliverables' : 'Livrables & qualité'}
                 </div>
                 <div className="mt-1 text-xs sm:text-sm font-semibold text-[#050A38]">
                   {activePack.revisions}
@@ -846,7 +856,7 @@ export function LandingPage() {
                 rel="noopener noreferrer"
                 className="w-full h-12 rounded-xl bg-[#0B56A4] hover:bg-[#094788] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-[0_12px_28px_-8px_rgba(11,86,164,0.45)]"
               >
-                <span>{isEn ? 'Order on Wemantche Rédaction' : 'Commander sur Wemantche Rédaction'}</span>
+                <span>{activePack.ctaLabel}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             ) : (
@@ -855,7 +865,7 @@ export function LandingPage() {
                 onClick={() => scrollToContact(activePack.title)}
                 className="w-full h-12 rounded-xl bg-[#0B56A4] hover:bg-[#094788] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-[0_12px_28px_-8px_rgba(11,86,164,0.45)]"
               >
-                <span>{t.offersSection.selectButton}</span>
+                <span>{activePack.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}
@@ -1346,7 +1356,7 @@ export function LandingPage() {
                   href="#agence"
                   className="inline-block text-xs sm:text-sm font-medium text-[#BAE6FD] hover:text-white underline underline-offset-4 transition-colors"
                 >
-                  {isEn ? 'Compare FCFA packages' : 'Voir les formules FCFA'}
+                  {isEn ? 'Fixed rates & task credits' : 'Prix fixes & achat de crédits'}
                 </a>
               </div>
             </div>

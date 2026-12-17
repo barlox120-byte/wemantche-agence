@@ -73,19 +73,19 @@ export const fr: TranslationDictionary = {
       { label: 'Wemantche CV', value: 'Compatible ATS' },
       { label: 'Wemantche Devis', value: 'Prêt à signer' },
     ],
-    card2Title: 'Des tarifs transparents en FCFA, sans surprise',
+    card2Title: 'Prix fixes en rédaction, crédits souples pour CV & Devis',
     card2Desc:
-      'Choisissez une formule clé en main adaptée à votre urgence ou demandez un devis sur mesure pour vos besoins récurrents.',
+      'Wemantche Rédaction fonctionne à prix fixe par prestation, tandis que Wemantche CV et Wemantche Devis fonctionnent par achat de crédits selon vos tâches.',
     card2Items: [
       {
-        tag: 'Carrière & Recrutement',
-        status: 'Dès 10 000 FCFA',
-        title: 'CV moderne ATS + Lettre ciblée',
+        tag: 'Wemantche Rédaction',
+        status: 'Prix fixe',
+        title: 'Exposés, textes web & courriers au forfait clair',
       },
       {
-        tag: 'Entreprises & B2B',
-        status: 'Sur mesure',
-        title: 'Rédaction web, proformas & offres',
+        tag: 'Wemantche CV & Devis',
+        status: 'Par crédits',
+        title: 'Achat de crédits à utiliser selon chaque tâche',
       },
     ],
     card3Title: 'Traçabilité complète sur chaque mission',
@@ -167,9 +167,9 @@ export const fr: TranslationDictionary = {
       },
       {
         number: '02.',
-        title: 'Validez votre formule',
+        title: 'Validez le tarif fixe ou vos crédits',
         description:
-          'Choisissez l’un de nos packs transparents en FCFA (dès 10 000 FCFA) ou recevez un devis personnalisé gratuit sous quelques heures.',
+          'Profitez de prix fixes clairs sur Wemantche Rédaction, ou achetez des crédits dédiés à vos tâches sur Wemantche CV et Wemantche Devis.',
       },
       {
         number: '03.',
@@ -196,11 +196,11 @@ export const fr: TranslationDictionary = {
     },
   },
   offersSection: {
-    heading: 'Formules claires & tarifs transparents',
+    heading: 'Prix fixes & achat de crédits selon chaque pôle',
     subtitle:
-      'Investissez dans des livrables durables à prix fixe en FCFA, avec accompagnement dédié et zéro frais cachés.',
-    selectButton: 'Choisir cette formule',
-    note: 'Paiement et commande accessibles depuis le Bénin, l’Afrique de l’Ouest et l’international · Devis gratuit sur demande',
+      'Wemantche Rédaction propose des tarifs fixes transparents ; Wemantche CV et Wemantche Devis fonctionnent par achat de crédits pour exécuter vos tâches à la demande.',
+    selectButton: 'Démarrer avec ce pôle',
+    note: 'Commandes et crédits accessibles depuis le Bénin, l’Afrique de l’Ouest et l’international · Aucun frais caché',
   },
   testimonialsSection: {
     heading: 'Des résultats concrets pour nos clients',
@@ -254,9 +254,9 @@ export const fr: TranslationDictionary = {
           'Basée à Cotonou au Bénin, WEMANTCHE accompagne élèves, étudiants, particuliers et entreprises partout en Afrique francophone de l’Ouest (Côte d’Ivoire, Sénégal, Togo, Burkina Faso, Mali) ainsi qu’en Europe, en Amérique du Nord et partout dans le monde grâce à un suivi 100 % à distance.',
       },
       {
-        question: 'Quels sont les tarifs des prestations WEMANTCHE ?',
+        question: 'Comment fonctionnent les tarifs et les crédits chez WEMANTCHE ?',
         answer:
-          'Nos formules démarrent à 10 000 FCFA pour un CV Express ATS, 18 000 FCFA pour le Pack Carrière Complet (CV + lettre + LinkedIn), 25 000 FCFA pour le Pack Rédaction Pro et 35 000 FCFA pour le Pack Business & Devis. Pour tout exposé scolaire ou besoin spécifique, l’estimation est gratuite.',
+          'Chaque pôle adopte la formule la plus adaptée : Wemantche Rédaction (sur redaction.wemantche.com) fonctionne avec des prix fixes connus d’avance selon le type de texte ou d’exposé scolaire. Wemantche CV et Wemantche Devis fonctionnent par achat de crédits : vous achetez des crédits et les utilisez au fur et à mesure pour vos tâches (CV ATS, lettre de motivation, devis proforma ou offre commerciale).',
       },
       {
         question: 'Vos CV sont-ils compatibles avec les logiciels de recrutement ATS ?',

@@ -73,19 +73,19 @@ export const en: TranslationDictionary = {
       { label: 'Wemantche CV', value: 'ATS-optimized' },
       { label: 'Wemantche Devis', value: 'Sign-ready quotes' },
     ],
-    card2Title: 'Clear XOF packages with zero hidden fees',
+    card2Title: 'Fixed rates for Copywriting, flexible credits for Resumes & Quotes',
     card2Desc:
-      'Choose a fixed-price package for immediate delivery or request a tailored proposal for ongoing corporate work.',
+      'Wemantche Rédaction uses transparent fixed prices per deliverable, while Wemantche CV and Wemantche Devis run on task credits you purchase as needed.',
     card2Items: [
       {
-        tag: 'Career & Executive',
-        status: 'From 10,000 FCFA',
-        title: 'ATS Resume + Targeted Cover Letter',
+        tag: 'Wemantche Rédaction',
+        status: 'Fixed price',
+        title: 'Articles, school papers & corporate docs at set rates',
       },
       {
-        tag: 'Business & B2B',
-        status: 'Tailored',
-        title: 'Web copy, proformas & proposals',
+        tag: 'Wemantche CV & Devis',
+        status: 'Task credits',
+        title: 'Purchase credits and spend them on each task',
       },
     ],
     card3Title: 'Structured tracking on every assignment',
@@ -167,9 +167,9 @@ export const en: TranslationDictionary = {
       },
       {
         number: '02.',
-        title: 'Confirm your package',
+        title: 'Confirm fixed price or credits',
         description:
-          'Choose one of our transparent XOF packages (starting at 10,000 FCFA) or receive a free tailored quote within hours.',
+          'Benefit from upfront fixed prices on Wemantche Rédaction, or purchase task credits for Wemantche CV and Wemantche Devis.',
       },
       {
         number: '03.',
@@ -196,11 +196,11 @@ export const en: TranslationDictionary = {
     },
   },
   offersSection: {
-    heading: 'Transparent packages & clear pricing',
+    heading: 'Fixed prices & task credits by division',
     subtitle:
-      'Fixed-rate FCFA deliverables built for speed and quality, with dedicated support and zero surprises.',
-    selectButton: 'Select this package',
-    note: 'Available across Benin, Francophone West Africa & worldwide · Free custom quote upon request',
+      'Wemantche Rédaction works on clear fixed rates; Wemantche CV and Wemantche Devis use credit packs you spend on each task.',
+    selectButton: 'Get started with this pole',
+    note: 'Available across Benin, Francophone West Africa & worldwide · Zero hidden fees',
   },
   testimonialsSection: {
     heading: 'Measurable outcomes from our clients',
@@ -254,9 +254,9 @@ export const en: TranslationDictionary = {
           'Headquartered in Cotonou, Benin, WEMANTCHE serves students, individuals, and organizations across Francophone West Africa (Côte d’Ivoire, Senegal, Togo, Burkina Faso, Mali) as well as Europe, North America, and worldwide through seamless remote delivery.',
       },
       {
-        question: 'How much do WEMANTCHE packages cost?',
+        question: 'How do pricing and credits work at WEMANTCHE?',
         answer:
-          'Fixed-price packages start at 10,000 FCFA (Express ATS Resume), 18,000 FCFA (Complete Career Pack with resume, cover letter & LinkedIn), 25,000 FCFA (Pro Copywriting Pack), and 35,000 FCFA (Business & Quotes Pack). Custom estimates for school presentations or bespoke assignments are always free.',
+          'Each division uses the most practical model: Wemantche Rédaction (at redaction.wemantche.com) operates with clear fixed prices per document or academic paper. Wemantche CV and Wemantche Devis operate on task credits—you purchase credits and spend them on demand for each resume, cover letter, proforma, or commercial quote.',
       },
       {
         question: 'Are your resumes compatible with ATS recruitment software?',
