@@ -160,6 +160,19 @@
   background-size: 48px 48px;
 }
 
+.wm-fluted-editorial {
+  background-color: #050a38;
+  background-image:
+    radial-gradient(ellipse 36% 52% at 50% 48%, rgba(2, 6, 23, 0.72) 0%, rgba(5, 10, 56, 0) 76%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.01) 14px,
+      rgba(2, 6, 23, 0.24) 28px
+    ),
+    linear-gradient(180deg, #020617 0%, #050a38 36%, #0b56a4 68%, #3b82f6 82%, #93c5fd 92%, #dbeafe 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
