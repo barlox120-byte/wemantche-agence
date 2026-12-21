@@ -241,7 +241,7 @@ export const fr: TranslationDictionary = {
       {
         question: 'Quels services propose exactement l’agence WEMANTCHE ?',
         answer:
-          'WEMANTCHE réunit trois pôles spécialisés : Wemantche Rédaction (sur redaction.wemantche.com, assuré par de vrais rédacteurs humains pour exposés scolaires, mémoires, articles web, discours et courriers), Wemantche CV (génération directe sur le site de CV ATS, lettres et profils LinkedIn avec vos données) et Wemantche Devis (compilation directe sur site de devis chiffrés FCFA/EUR et proformas prêts à signer).',
+          'WEMANTCHE réunit trois pôles spécialisés : Wemantche Rédaction (sur redaction.wemantche.com, assuré par de vrais rédacteurs humains pour exposés scolaires, mémoires, articles web, discours et courriers), Wemantche CV (sur cv.wemantche.com, génération directe de CV ATS, lettres et profils LinkedIn avec vos données) et Wemantche Devis (compilation directe sur site de devis chiffrés FCFA/EUR et proformas prêts à signer).',
       },
       {
         question: 'WEMANTCHE propose-t-elle un service de rédacteur d’exposés scolaires au Bénin et à l’international ?',
@@ -256,22 +256,22 @@ export const fr: TranslationDictionary = {
       {
         question: 'Comment fonctionnent les tarifs et les crédits chez WEMANTCHE ?',
         answer:
-          'Chaque pôle suit un modèle clair : Wemantche Rédaction (sur redaction.wemantche.com) applique des prix fixes connus d’avance pour les textes et exposés confiés à nos rédacteurs humains. Wemantche CV et Wemantche Devis fonctionnent par achat de crédits par tâche : vous achetez des crédits et les utilisez au moment de générer votre CV ATS ou votre devis directement sur le site.',
+          'Chaque pôle suit un modèle clair : Wemantche Rédaction (sur redaction.wemantche.com) applique des prix fixes connus d’avance pour les textes et exposés confiés à nos rédacteurs humains. Wemantche CV (sur cv.wemantche.com) et Wemantche Devis fonctionnent par achat de crédits par tâche : vous achetez des crédits et les utilisez au moment de générer votre CV ATS ou votre devis directement sur le site.',
       },
       {
         question: 'Vos CV sont-ils compatibles avec les logiciels de recrutement ATS ?',
         answer:
-          'Oui. Chaque CV généré sur Wemantche CV respecte une architecture sémantique lisible par les filtres automatiques (ATS) tout en offrant une présentation soignée pour les recruteurs, livrée en PDF HD et Word (.docx).',
+          'Oui. Chaque CV généré sur Wemantche CV (cv.wemantche.com) respecte une architecture sémantique lisible par les filtres automatiques (ATS) tout en offrant une présentation soignée pour les recruteurs, livrée en PDF HD et Word (.docx).',
       },
       {
         question: 'Quels sont les délais de livraison pour chaque pôle ?',
         answer:
-          'Sur Wemantche CV et Wemantche Devis, votre document est généré directement sur le site avec vos données et livré immédiatement en PDF HD et Word. Sur Wemantche Rédaction, vos exposés et contenus rédigés par nos rédacteurs humains sont livrés sous 24 à 48 heures ouvrées.',
+          'Sur Wemantche CV (cv.wemantche.com) et Wemantche Devis, votre document est généré directement sur le site avec vos données et livré immédiatement en PDF HD et Word. Sur Wemantche Rédaction, vos exposés et contenus rédigés par nos rédacteurs humains sont livrés sous 24 à 48 heures ouvrées.',
       },
       {
         question: 'Comment commander un document ou contacter WEMANTCHE ?',
         answer:
-          'Pour un exposé scolaire ou un texte rédigé par nos humains, commandez à prix fixe sur https://redaction.wemantche.com/. Pour acheter des crédits CV ou Devis ou poser une question, contactez-nous sur WhatsApp au +229 01 49 48 98 71, par e-mail à contact@wemantche.com ou via le formulaire en bas de page (réponse sous 24h, 7j/7).',
+          'Pour un exposé scolaire ou un texte rédigé par nos humains, commandez à prix fixe sur https://redaction.wemantche.com/. Pour créer un CV ATS avec vos crédits, rendez-vous sur https://cv.wemantche.com/. Pour Wemantche Devis ou toute question, contactez-nous sur WhatsApp au +229 01 49 48 98 71, par e-mail à contact@wemantche.com ou via le formulaire en bas de page (réponse sous 24h, 7j/7).',
       },
     ],
   },

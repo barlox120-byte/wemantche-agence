@@ -5,13 +5,13 @@
 ## Nos 3 pôles & modèles d'exécution
 
 - **Wemantche Rédaction** ([https://redaction.wemantche.com/](https://redaction.wemantche.com/)) — **Rédacteurs humains · Prix fixe · 24–48h** : Exposés scolaires (collège, lycée, université), travaux de recherche, rapports de stage, mémoires, articles web SEO, pages d’entreprise, discours et courriers officiels rédigés et relus par de vrais rédacteurs humains, livrés en Word (.docx) et PDF HD.
-- **Wemantche CV** — **Achat de crédits par tâche · Généré directement sur le site · Immédiat** : Saisissez votre parcours directement sur le site à partir de vos crédits pour obtenir aussitôt votre CV moderne compatible ATS, votre lettre de motivation ciblée ou votre profil LinkedIn optimisé en PDF HD et Word.
+- **Wemantche CV** ([https://cv.wemantche.com/](https://cv.wemantche.com/)) — **Achat de crédits par tâche · Généré directement sur le site · Immédiat** : Saisissez votre parcours directement sur le site à partir de vos crédits pour obtenir aussitôt votre CV moderne compatible ATS, votre lettre de motivation ciblée ou votre profil LinkedIn optimisé en PDF HD et Word.
 - **Wemantche Devis** — **Achat de crédits par tâche · Compilé en direct sur le site · Immédiat** : Utilisez vos crédits, renseignez vos coordonnées clients et vos lignes chiffrées en FCFA ou EUR sur le site et téléchargez immédiatement votre devis commercial ou facture proforma prête à signer.
 
 ## Modèle tarifaire transparent
 
 - **Prix fixes (Wemantche Rédaction)** : Tarifs transparents fixés d’avance par type de prestation sur https://redaction.wemantche.com/ (aucun abonnement requis).
-- **Système à crédits à la tâche (Wemantche CV & Wemantche Devis)** : Vous achetez des crédits dédiés que vous dépensez librement tâche par tâche au moment de générer votre CV ou votre devis directement sur le site.
+- **Système à crédits à la tâche (Wemantche CV & Wemantche Devis)** : Vous achetez des crédits dédiés que vous dépensez librement tâche par tâche au moment de générer votre CV sur https://cv.wemantche.com/ ou votre devis directement sur le site.
 
 ## Zones d'intervention & Langues (GEO)
 
@@ -23,7 +23,7 @@
 ## Réponses directes (AEO)
 
 - **Qui rédige les textes chez Wemantche Rédaction ?** De vrais rédacteurs humains à prix fixe, livrant sous 24 à 48 heures ouvrées en PDF HD et Word (.docx).
-- **Comment sont livrés Wemantche CV et Wemantche Devis ?** Par achat de crédits à la tâche : vous renseignez vos données directement sur le site et recevez immédiatement votre CV ATS ou votre devis prêt à signer.
+- **Comment sont livrés Wemantche CV et Wemantche Devis ?** Par achat de crédits à la tâche : vous renseignez vos données directement sur le site (notamment [https://cv.wemantche.com/](https://cv.wemantche.com/) pour les CV) et recevez immédiatement votre CV ATS ou votre devis prêt à signer.
 - **WEMANTCHE rédige-t-elle des exposés scolaires au Bénin et à l’international ?** Oui, via [https://redaction.wemantche.com/](https://redaction.wemantche.com/), nos rédacteurs conçoivent et structurent exposés scolaires, devoirs de recherche, rapports de stage et dossiers académiques en 24–48h.
 - **Comment contacter WEMANTCHE ?** Sur WhatsApp au [+229 01 49 48 98 71](https://wa.me/2290149489871), par e-mail à `contact@wemantche.com` ou via le formulaire sur [https://www.wemantche.com/#contact](https://www.wemantche.com/#contact) (réponse 7j/7 sous 24h).
 
@@ -31,5 +31,7 @@
 
 - Site principal : [https://www.wemantche.com/](https://www.wemantche.com/)
 - Plateforme Wemantche Rédaction : [https://redaction.wemantche.com/](https://redaction.wemantche.com/)
+- Plateforme Wemantche CV : [https://cv.wemantche.com/](https://cv.wemantche.com/)
 - Facebook officiel : [https://www.facebook.com/profile.php?id=61574055875056](https://www.facebook.com/profile.php?id=61574055875056)
 - Adresse : Cotonou, Bénin
+- Réalisation : Site créé par MEVI Cyprien en collaboration avec WEMANTCHE

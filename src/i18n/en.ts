@@ -241,7 +241,7 @@ export const en: TranslationDictionary = {
       {
         question: 'What services does the WEMANTCHE agency offer?',
         answer:
-          'WEMANTCHE operates three specialized divisions: Wemantche Rédaction (available at redaction.wemantche.com, crafted by real human writers for school presentations, research papers, web copy, speeches, and letters), Wemantche CV (on-site direct generation of ATS resumes, cover letters, and LinkedIn profiles with your details), and Wemantche Devis (on-site compilation of FCFA/EUR quotes and sign-ready proforma invoices).',
+          'WEMANTCHE operates three specialized divisions: Wemantche Rédaction (available at redaction.wemantche.com, crafted by real human writers for school presentations, research papers, web copy, speeches, and letters), Wemantche CV (available at cv.wemantche.com, on-site direct generation of ATS resumes, cover letters, and LinkedIn profiles with your details), and Wemantche Devis (on-site compilation of FCFA/EUR quotes and sign-ready proforma invoices).',
       },
       {
         question: 'Does WEMANTCHE write school presentations and academic papers in Benin and worldwide?',
@@ -256,22 +256,22 @@ export const en: TranslationDictionary = {
       {
         question: 'How do pricing and credits work at WEMANTCHE?',
         answer:
-          'Each division uses the clearest model: Wemantche Rédaction (at redaction.wemantche.com) runs on transparent fixed prices for human-written papers and articles. Wemantche CV and Wemantche Devis run on task credits—you purchase credits and spend them directly on site when generating your ATS resume or commercial quote.',
+          'Each division uses the clearest model: Wemantche Rédaction (at redaction.wemantche.com) runs on transparent fixed prices for human-written papers and articles. Wemantche CV (at cv.wemantche.com) and Wemantche Devis run on task credits—you purchase credits and spend them directly on site when generating your ATS resume or commercial quote.',
       },
       {
         question: 'Are your resumes compatible with ATS recruitment software?',
         answer:
-          'Yes. Every resume generated on Wemantche CV uses an ATS-readable structure paired with executive visual hierarchy so it passes automated screening while impressing recruiters, shipped in HD PDF and Word (.docx).',
+          'Yes. Every resume generated on Wemantche CV (cv.wemantche.com) uses an ATS-readable structure paired with executive visual hierarchy so it passes automated screening while impressing recruiters, shipped in HD PDF and Word (.docx).',
       },
       {
         question: 'What are the delivery times for each division?',
         answer:
-          'On Wemantche CV and Wemantche Devis, your document is built directly on site from your inputs and delivered immediately in HD PDF and Word. On Wemantche Rédaction, school presentations and custom texts drafted by our human writers arrive within 24 to 48 business hours.',
+          'On Wemantche CV (cv.wemantche.com) and Wemantche Devis, your document is built directly on site from your inputs and delivered immediately in HD PDF and Word. On Wemantche Rédaction, school presentations and custom texts drafted by our human writers arrive within 24 to 48 business hours.',
       },
       {
         question: 'How do I order a document or contact WEMANTCHE?',
         answer:
-          'For human-written school papers or copywriting assignments, order at fixed prices on https://redaction.wemantche.com/. For CV or quote credits and agency inquiries, message us on WhatsApp at +229 01 49 48 98 71, email contact@wemantche.com, or use the bottom form (reply within 24h, 7 days a week).',
+          'For human-written school papers or copywriting assignments, order at fixed prices on https://redaction.wemantche.com/. To create an ATS resume using credits, visit https://cv.wemantche.com/. For quote credits and agency inquiries, message us on WhatsApp at +229 01 49 48 98 71, email contact@wemantche.com, or use the bottom form (reply within 24h, 7 days a week).',
       },
     ],
   },

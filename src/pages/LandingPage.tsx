@@ -26,6 +26,7 @@ type PoleId = 'redaction' | 'cv' | 'devis';
 type PackageId = 'redaction' | 'cv' | 'devis';
 
 const REDACTION_PLATFORM_URL = 'https://redaction.wemantche.com/';
+const CV_PLATFORM_URL = 'https://cv.wemantche.com/';
 
 export function LandingPage() {
   const { t, locale, setLocale } = useI18n();
@@ -151,7 +152,8 @@ export function LandingPage() {
         ? 'ATS-compliant executive resumes, tailored cover letters, and LinkedIn positioning—buy credits and use them on each task.'
         : 'CV modernes compatibles ATS, lettres de motivation et profils LinkedIn : achetez vos crédits selon vos tâches.',
       metric: isEn ? 'Task credits · PDF & Word' : 'Achat de crédits · PDF & Word',
-      cta: isEn ? 'Buy CV credits' : 'Acheter des crédits CV',
+      cta: isEn ? 'Open platform' : 'Accéder au pôle',
+      href: CV_PLATFORM_URL,
       icon: Briefcase,
     },
     {
@@ -483,9 +485,14 @@ export function LandingPage() {
                   )}
                   <div>
                     <div className="text-xs font-bold text-[#050A38]">Wemantche CV</div>
-                    <div className="text-[11px] text-[#4B5675]">
-                      {isEn ? 'ATS Resume + Cover Letter' : 'CV ATS + Lettre ciblée'}
-                    </div>
+                    <a
+                      href={CV_PLATFORM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] text-[#0B56A4] hover:underline"
+                    >
+                      cv.wemantche.com
+                    </a>
                   </div>
                 </div>
                 <div className="font-display text-2xl font-extrabold text-[#050A38]">
@@ -902,8 +909,8 @@ export function LandingPage() {
                   desc: isEn
                     ? 'Purchase credits per task, enter your career data directly on site, and download your ATS resume immediately.'
                     : 'Achetez des crédits par tâche, saisissez votre parcours sur le site et téléchargez votre CV ATS aussitôt.',
-                  actionLabel: isEn ? 'Configure CV credits' : 'Configurer mes crédits CV',
-                  href: null,
+                  actionLabel: isEn ? 'Open Wemantche CV' : 'Accéder à cv.wemantche.com',
+                  href: CV_PLATFORM_URL,
                 },
                 {
                   id: 'devis' as PoleId,
@@ -1146,7 +1153,15 @@ export function LandingPage() {
                     </p>
                     <div className="mt-4 pt-3 border-t border-[#EBF1FA] flex items-center justify-between text-xs font-semibold text-[#1D4ED8]">
                       <span>{isEn ? 'Task credit balance' : 'Système à crédits'}</span>
-                      <span>PDF HD &amp; Word</span>
+                      <a
+                        href={CV_PLATFORM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:underline underline-offset-4"
+                      >
+                        <span>cv.wemantche.com</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -1321,6 +1336,7 @@ export function LandingPage() {
                 logoBorder: 'border-[#BAE6FD]',
                 accentText: 'text-[#0284C7]',
                 fallbackIcon: Briefcase,
+                ctaHref: CV_PLATFORM_URL,
                 slips: [
                   {
                     name: isEn ? 'Modern ATS Resume' : 'CV Moderne ATS',
@@ -1745,8 +1761,14 @@ export function LandingPage() {
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-[#BAE6FD] transition-colors">
-                    Wemantche CV
+                  <a
+                    href={CV_PLATFORM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#BAE6FD] transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span>Wemantche CV</span>
+                    <ArrowUpRight className="w-4 h-4 opacity-80" />
                   </a>
                 </li>
                 <li>
@@ -1807,11 +1829,11 @@ export function LandingPage() {
                   rel="noopener noreferrer"
                   className="block hover:text-[#BAE6FD] transition-colors"
                 >
-                  {isEn ? 'Send us a WhatsApp*' : 'Écrire sur WhatsApp*'}
+                  {isEn ? 'Send us a WhatsApp' : 'Écrire sur WhatsApp'}
                 </a>
               </div>
               <p className="text-[11px] font-medium text-white/80">
-                *{t.footer.contactWhatsapp} ·{' '}
+                {t.footer.contactWhatsapp} ·{' '}
                 {isEn ? 'Reply under 24h, 7 days a week.' : 'Réponse sous 24h, 7j/7.'}
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -1820,6 +1842,7 @@ export function LandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
+                  title="WhatsApp"
                   className="w-8 h-8 rounded-lg bg-white hover:bg-[#DBEAFE] text-[#0B56A4] flex items-center justify-center shadow-sm transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
@@ -1829,6 +1852,7 @@ export function LandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t.footer.contactFacebookLabel}
+                  title={t.footer.contactFacebookLabel}
                   className="w-8 h-8 rounded-lg bg-white hover:bg-[#DBEAFE] text-[#0B56A4] flex items-center justify-center shadow-sm transition-colors font-display font-extrabold text-xs"
                 >
                   f
@@ -1836,6 +1860,7 @@ export function LandingPage() {
                 <a
                   href={`mailto:${t.footer.contactEmail}`}
                   aria-label={t.footer.contactEmail}
+                  title={t.footer.contactEmail}
                   className="w-8 h-8 rounded-lg bg-white hover:bg-[#DBEAFE] text-[#0B56A4] flex items-center justify-center shadow-sm transition-colors"
                 >
                   <Mail className="w-4 h-4" />
@@ -1845,9 +1870,20 @@ export function LandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Wemantche Rédaction"
+                  title="Wemantche Rédaction"
                   className="w-8 h-8 rounded-lg bg-white hover:bg-[#DBEAFE] text-[#0B56A4] flex items-center justify-center shadow-sm transition-colors"
                 >
                   <Globe className="w-4 h-4" />
+                </a>
+                <a
+                  href={CV_PLATFORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Wemantche CV"
+                  title="Wemantche CV"
+                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#DBEAFE] text-[#0B56A4] flex items-center justify-center shadow-sm transition-colors"
+                >
+                  <Briefcase className="w-4 h-4" />
                 </a>
                 <button
                   type="button"
@@ -1924,7 +1960,7 @@ export function LandingPage() {
               </svg>
             </div>
 
-            {/* Bottom Corner Legal Badge */}
+            {/* Bottom Corner Legal Badge & Creator Signature */}
             <div className="relative z-20 px-5 sm:px-8 pb-4 pt-2 flex flex-wrap items-center justify-between gap-3">
               <a
                 href="#faq"
@@ -1932,6 +1968,11 @@ export function LandingPage() {
               >
                 {t.nav.faq} · {t.footer.legalLinks.quality}
               </a>
+              <p className="text-[11px] font-medium text-white/90 text-center">
+                {isEn
+                  ? 'Site created by MEVI Cyprien in collaboration with WEMANTCHE'
+                  : 'Site créé par MEVI Cyprien en collaboration avec WEMANTCHE'}
+              </p>
               <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#050A38] text-white text-[11px] font-semibold shadow-sm">
                 {t.footer.copyright}
               </span>
