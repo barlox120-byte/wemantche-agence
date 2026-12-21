@@ -1969,9 +1969,33 @@ export function LandingPage() {
                 {t.nav.faq} · {t.footer.legalLinks.quality}
               </a>
               <p className="text-[11px] font-medium text-white/90 text-center">
-                {isEn
-                  ? 'Site created by MEVI Cyprien in collaboration with WEMANTCHE'
-                  : 'Site créé par MEVI Cyprien en collaboration avec WEMANTCHE'}
+                {isEn ? (
+                  <>
+                    Site created by{' '}
+                    <a
+                      href="https://cyprienmevi.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline underline-offset-4 hover:text-[#BAE6FD] transition-colors"
+                    >
+                      MEVI Cyprien
+                    </a>{' '}
+                    in collaboration with WEMANTCHE
+                  </>
+                ) : (
+                  <>
+                    Site créé par{' '}
+                    <a
+                      href="https://cyprienmevi.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline underline-offset-4 hover:text-[#BAE6FD] transition-colors"
+                    >
+                      MEVI Cyprien
+                    </a>{' '}
+                    en collaboration avec WEMANTCHE
+                  </>
+                )}
               </p>
               <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#050A38] text-white text-[11px] font-semibold shadow-sm">
                 {t.footer.copyright}

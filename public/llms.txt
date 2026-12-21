@@ -34,4 +34,4 @@
 - Plateforme Wemantche CV : [https://cv.wemantche.com/](https://cv.wemantche.com/)
 - Facebook officiel : [https://www.facebook.com/profile.php?id=61574055875056](https://www.facebook.com/profile.php?id=61574055875056)
 - Adresse : Cotonou, Bénin
-- Réalisation : Site créé par MEVI Cyprien en collaboration avec WEMANTCHE
+- Réalisation : Site créé par [MEVI Cyprien](https://cyprienmevi.vercel.app/) en collaboration avec WEMANTCHE
